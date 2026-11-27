@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Foodie — إدارة المطاعم والمستخدمين (Super Admin)</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "canvas-cream": "#FFFAF6",
+            "primary-container": "#F97316",
+            "on-surface": "#1C1917",
+            "muted-grey": "#78716C",
+            "positive-green": "#16A34A",
+            "indigo-brand": "#4F46E5",
+            "line-warm": "#EBE1D7"
+          },
+          fontFamily: { sans: ["Cairo", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-canvas-cream text-on-surface font-sans min-h-screen">
+  <!-- Super Admin RTL Sidebar -->
+  <aside class="fixed right-0 top-0 h-full w-64 bg-[#1C1917] text-white z-50 flex flex-col pt-6 pb-8">
+    <div class="px-6 mb-8 flex items-center gap-3">
+      <span class="w-9 h-9 rounded-xl bg-indigo-brand text-white flex items-center justify-center font-extrabold text-lg">F</span>
+      <span class="text-lg font-extrabold">فودي • Super Admin</span>
+    </div>
+    <nav class="flex-1 px-4 space-y-1.5">
+      <div class="px-3 py-1.5 text-[11px] font-bold text-stone-400">إدارة المنصة</div>
+      <a href="08-super-admin-overview.html" class="flex items-center justify-between px-4 py-2.5 rounded-xl text-stone-200 hover:bg-stone-800 text-sm font-semibold">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[20px]">admin_panel_settings</span><span>نظرة عامة والهوية</span></span>
+      </a>
+      <a href="09-super-admin-management.html" class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-indigo-brand text-white text-sm font-bold">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[20px]">store</span><span>المطاعم والمستخدمون</span></span>
+      </a>
+      <a href="10-whitelabel-themes-showcase.html" class="flex items-center justify-between px-4 py-2.5 rounded-xl text-stone-200 hover:bg-stone-800 text-sm font-semibold">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[20px]">palette</span><span>معرض ثيمات White-Label</span></span>
+      </a>
+      <div class="mt-6 pt-4 border-t border-white/10">
+        <a href="screens-gallery.html" class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-stone-400 hover:text-white hover:bg-stone-800 text-sm font-semibold">
+          <span class="material-symbols-outlined text-[20px]">grid_view</span><span>كل شاشات المشروع</span>
+        </a>
+      </div>
+    </nav>
+  </aside>
+
+  <div class="pr-64">
+    <header class="sticky top-0 h-16 bg-white/90 backdrop-blur-xl border-b border-line-warm px-8 flex items-center justify-between z-40">
+      <h1 class="text-lg font-extrabold">إدارة المطاعم والمستخدمين</h1>
+      <div class="w-64 relative">
+        <span class="material-symbols-outlined text-[18px] text-muted-grey absolute right-3 top-2.5">search</span>
+        <input type="text" placeholder="بحث بالاسم أو البريد..." class="w-full pr-10 pl-4 py-2 rounded-xl bg-canvas-cream border border-line-warm text-xs font-semibold focus:outline-none"/>
+      </div>
+    </header>
+
+    <main class="p-8 space-y-8 max-w-7xl mx-auto">
+      <!-- Restaurants Management Table -->
+      <section class="bg-white rounded-[20px] border border-line-warm p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold">إدارة المطاعم والسلاسل (128)</h2>
+            <p class="text-xs text-muted-grey mt-0.5">تفعيل أو إيقاف المطاعم ومتابعة عدد الفروع والطلبات</p>
+          </div>
+          <div class="flex gap-2">
+            <span class="px-3.5 py-1.5 rounded-full bg-indigo-brand text-white text-xs font-bold">الكل (128)</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-green-100 text-positive-green text-xs font-bold">نشط (120)</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-red-100 text-red-700 text-xs font-bold">موقوف (8)</span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-right text-sm">
+            <thead>
+              <tr class="bg-canvas-cream text-muted-grey text-xs font-extrabold border-b border-line-warm">
+                <th class="py-3 px-4">المطعم / السلسلة</th>
+                <th class="py-3 px-4">التصنيف</th>
+                <th class="py-3 px-4">الفروع</th>
+                <th class="py-3 px-4">الطلبات</th>
+                <th class="py-3 px-4">الحالة</th>
+                <th class="py-3 px-4 text-left">التحكم</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-line-warm">
+              <tr>
+                <td class="py-3.5 px-4 font-extrabold">برجر ستيشن</td>
+                <td class="py-3.5 px-4 text-muted-grey">برجر</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-[#EEF2FF] text-indigo-brand text-xs font-bold">3 فروع</span></td>
+                <td class="py-3.5 px-4 font-bold">1,240</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-green-100 text-positive-green text-xs font-bold">نشط</span></td>
+                <td class="py-3.5 px-4 text-left"><button class="px-3 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs font-bold">إيقاف</button></td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-extrabold">بيتزا هت مصر</td>
+                <td class="py-3.5 px-4 text-muted-grey">بيتزا</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-[#EEF2FF] text-indigo-brand text-xs font-bold">5 فروع</span></td>
+                <td class="py-3.5 px-4 font-bold">2,890</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-green-100 text-positive-green text-xs font-bold">نشط</span></td>
+                <td class="py-3.5 px-4 text-left"><button class="px-3 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs font-bold">إيقاف</button></td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-extrabold">سوشي هاوس</td>
+                <td class="py-3.5 px-4 text-muted-grey">سوشي</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-[#EEF2FF] text-indigo-brand text-xs font-bold">فرعان</span></td>
+                <td class="py-3.5 px-4 font-bold">410</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-700 text-xs font-bold">موقوف</span></td>
+                <td class="py-3.5 px-4 text-left"><button class="px-3 py-1.5 rounded-lg bg-green-100 text-positive-green text-xs font-bold">تفعيل</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Users Management Table -->
+      <section id="users" class="bg-white rounded-[20px] border border-line-warm p-6 shadow-sm space-y-5">
+        <div>
+          <h2 class="text-xl font-extrabold">إدارة المستخدمين والصلاحيات (14,250)</h2>
+          <p class="text-xs text-muted-grey mt-0.5">عرض حسابات العملاء ومديري المطاعم وحالة النشاط</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-right text-sm">
+            <thead>
+              <tr class="bg-canvas-cream text-muted-grey text-xs font-extrabold border-b border-line-warm">
+                <th class="py-3 px-4">الاسم</th>
+                <th class="py-3 px-4">البريد الإلكتروني</th>
+                <th class="py-3 px-4">الدور (Role)</th>
+                <th class="py-3 px-4">عدد الطلبات</th>
+                <th class="py-3 px-4">الحالة</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-line-warm">
+              <tr>
+                <td class="py-3.5 px-4 font-extrabold">أحمد محمود علي</td>
+                <td class="py-3.5 px-4 text-muted-grey" dir="ltr">ahmed@foodie.eg</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary text-xs font-bold">Customer</span></td>
+                <td class="py-3.5 px-4 font-bold">18</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-green-100 text-positive-green text-xs font-bold">نشط</span></td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-extrabold">سارة خالد حسن</td>
+                <td class="py-3.5 px-4 text-muted-grey" dir="ltr">sara@burgerstation.eg</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-green-100 text-positive-green text-xs font-bold">Restaurant Admin</span></td>
+                <td class="py-3.5 px-4 font-bold">—</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-green-100 text-positive-green text-xs font-bold">نشط</span></td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-extrabold">كريم طارق (المشرف)</td>
+                <td class="py-3.5 px-4 text-muted-grey" dir="ltr">admin@foodie.eg</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-[#EEF2FF] text-indigo-brand text-xs font-bold">Super Admin</span></td>
+                <td class="py-3.5 px-4 font-bold">—</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-green-100 text-positive-green text-xs font-bold">نشط</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

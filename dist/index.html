@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Foodie — واجهة مبدئية تفاعلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#F97316; --primary-dark:#EA580C; --primary-soft:#FFF1E7;
+  --ink:#1C1917; --muted:#78716C; --bg:#FFFAF6; --card:#FFFFFF;
+  --line:#F2E7DC; --green:#16A34A; --green-soft:#DCFCE7;
+  --red:#DC2626; --red-soft:#FEE2E2; --amber:#D97706; --amber-soft:#FEF3C7;
+  --shadow:0 12px 34px rgba(120,53,15,.09); --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+::selection{background:var(--primary);color:#fff}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{height:70px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-size:24px;font-weight:900;letter-spacing:-.5px;color:var(--primary-dark);flex-shrink:0}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--primary),#F43F5E);display:grid;place-items:center;color:#fff;font-size:20px;box-shadow:0 6px 16px rgba(249,115,22,.3)}
+.brand span{color:var(--ink)}
+.role-switch{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px;margin-inline-start:10px}
+.role-btn{padding:7px 15px;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;transition:.2s}
+.role-btn:hover{color:var(--ink)}
+.role-btn.active{background:#fff;color:var(--primary-dark);box-shadow:0 3px 10px rgba(120,53,15,.1)}
+.top-links{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
+.top-link{padding:8px 13px;border-radius:12px;font-size:14px;font-weight:700;color:var(--muted);transition:.2s}
+.top-link:hover,.top-link.active{background:var(--primary-soft);color:var(--primary-dark)}
+.icon-btn{width:42px;height:42px;border-radius:13px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:18px;position:relative;transition:.2s}
+.icon-btn:hover{border-color:var(--primary);transform:translateY(-1px)}
+.cart-count{position:absolute;top:-6px;inset-inline-start:-6px;min-width:20px;height:20px;border-radius:999px;background:var(--primary);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px;border:2px solid #fff}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#FDBA74,#F97316);display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+
+/* ---------- Common ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:13px;font-weight:800;font-size:14px;transition:.2s;white-space:nowrap}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(249,115,22,.25)}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#000;transform:translateY(-2px)}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary-dark)}
+.btn-sm{padding:7px 13px;font-size:12px;border-radius:10px}
+.btn-block{width:100%}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:38px 0 18px;flex-wrap:wrap}
+.section-title{font-size:23px;font-weight:900;letter-spacing:-.4px}
+.section-sub{font-size:13px;color:var(--muted);margin-top:3px}
+.link{color:var(--primary-dark);font-weight:800;font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.6}
+.pill-orange{background:var(--primary-soft);color:var(--primary-dark)}
+.pill-green{background:var(--green-soft);color:#15803D}
+.pill-red{background:var(--red-soft);color:var(--red)}
+.pill-amber{background:var(--amber-soft);color:var(--amber)}
+.pill-gray{background:#F5F5F4;color:var(--muted)}
+.emoji-fallback{display:grid;place-items:center;font-size:46px;background:linear-gradient(135deg,#FFEDD5,#FFE4E6)}
+.media{position:relative;overflow:hidden;background:linear-gradient(135deg,#FFEDD5,#FFE4E6)}
+.media .emoji-fallback{position:absolute;inset:0}
+.media img{position:relative;z-index:1}
+.stars{color:#F59E0B;font-size:13px}
+.muted{color:var(--muted)}
+.tiny{font-size:12px}
+
+/* ---------- Hero ---------- */
+.hero{margin-top:24px;border-radius:28px;background:linear-gradient(120deg,#F97316 0%,#FB7185 100%);color:#fff;padding:46px 48px;position:relative;overflow:hidden;display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center;box-shadow:0 20px 45px rgba(249,115,22,.24)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.1)}
+.hero:before{width:300px;height:300px;top:-140px;inset-inline-end:-60px}
+.hero:after{width:200px;height:200px;bottom:-120px;inset-inline-start:30%}
+.hero-copy{position:relative;z-index:2}
+.hero-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);padding:6px 13px;border-radius:999px;font-size:12px;font-weight:800;margin-bottom:16px}
+.hero h1{font-size:42px;line-height:1.25;font-weight:900;letter-spacing:-1px;margin-bottom:12px}
+.hero h1 em{font-style:normal;color:#FFF7D6}
+.hero p{font-size:15px;line-height:1.9;opacity:.92;max-width:540px;margin-bottom:24px}
+.search-box{background:#fff;border-radius:16px;padding:7px 8px 7px 7px;display:flex;align-items:center;gap:8px;max-width:560px;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+.search-box .s-ico{width:38px;text-align:center;font-size:18px;color:var(--muted)}
+.search-box input{flex:1;border:0;outline:0;font-size:14px;color:var(--ink);background:transparent;min-width:0}
+.hero-stats{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap}
+.hero-stat b{display:block;font-size:20px;font-weight:900}
+.hero-stat small{font-size:12px;opacity:.85}
+.hero-art{position:relative;z-index:2}
+.hero-art-img{height:260px;border-radius:24px;border:5px solid rgba(255,255,255,.35);box-shadow:0 20px 40px rgba(0,0,0,.2);transform:rotate(3deg)}
+.float-card{position:absolute;background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;box-shadow:0 10px 25px rgba(0,0,0,.18);display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800}
+.float-card.one{bottom:-10px;inset-inline-start:-18px}
+.float-card.two{top:12px;inset-inline-end:-14px}
+.float-ico{width:32px;height:32px;border-radius:10px;background:var(--green-soft);display:grid;place-items:center;color:var(--green);font-size:16px}
+
+/* ---------- Chips & filters ---------- */
+.chips{display:flex;gap:9px;overflow-x:auto;padding:3px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:800;color:var(--muted);white-space:nowrap;transition:.2s}
+.chip:hover{border-color:var(--primary);color:var(--primary-dark)}
+.chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 18px}
+.filter-select{padding:9px 14px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:var(--ink);outline:0}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;user-select:none}
+.toggle input{appearance:none;width:38px;height:22px;border-radius:999px;background:#D6D3D1;position:relative;transition:.2s;cursor:pointer;flex-shrink:0}
+.toggle input:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;inset-inline-start:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle input:checked{background:var(--green)}
+.toggle input:checked:after{transform:translateX(16px)}
+.count-note{font-size:13px;color:var(--muted);margin-inline-start:auto}
+
+/* ---------- Restaurant cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:20px}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.25s;cursor:pointer}
+.rcard:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#FCD9BC}
+.rcard-img{height:158px}
+.rcard-body{padding:15px 16px 17px}
+.rcard-top{display:flex;justify-content:space-between;gap:8px;align-items:start;margin-bottom:5px}
+.rcard-name{font-size:17px;font-weight:900}
+.rcard-cuisine{font-size:12px;color:var(--muted);margin-bottom:12px}
+.rcard-meta{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;color:var(--muted);flex-wrap:wrap}
+.rcard-meta span{display:inline-flex;align-items:center;gap:4px}
+.card-badge{position:absolute;top:12px;inset-inline-start:12px;z-index:2;background:rgba(255,255,255,.95);border-radius:9px;padding:5px 10px;font-size:11px;font-weight:900;color:var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.time-badge{position:absolute;bottom:10px;inset-inline-end:10px;z-index:2;background:rgba(28,25,23,.8);color:#fff;border-radius:8px;padding:4px 9px;font-size:11px;font-weight:800}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted)}
+.empty-icon{font-size:48px;margin-bottom:10px}
+
+/* ---------- Restaurant detail ---------- */
+.back-btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--muted);margin:22px 0 14px}
+.back-btn:hover{color:var(--primary-dark)}
+.detail-hero{border-radius:24px;overflow:hidden;position:relative;height:250px}
+.detail-hero .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent 70%);z-index:2}
+.detail-hero-text{position:absolute;bottom:22px;inset-inline-start:26px;z-index:3;color:#fff}
+.detail-hero-text h2{font-size:30px;font-weight:900;margin-bottom:5px}
+.detail-info{display:flex;gap:18px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-top:16px;font-size:13px;font-weight:700}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:26px 0 18px}
+.tab{padding:12px 18px;font-size:14px;font-weight:800;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab.active{color:var(--primary-dark);border-color:var(--primary)}
+.menu-layout{display:grid;grid-template-columns:210px 1fr;gap:22px;align-items:start}
+.menu-cats{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;position:sticky;top:90px}
+.menu-cat{display:block;width:100%;text-align:start;padding:10px 13px;border-radius:10px;font-size:13px;font-weight:800;color:var(--muted)}
+.menu-cat:hover{background:var(--bg)}
+.menu-cat.active{background:var(--primary-soft);color:var(--primary-dark)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.mitem{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;display:flex;gap:13px;transition:.2s}
+.mitem:hover{border-color:#FCD9BC;box-shadow:var(--shadow)}
+.mitem-img{width:88px;height:88px;border-radius:12px;flex-shrink:0;overflow:hidden}
+.mitem-info{flex:1;min-width:0}
+.mitem-name{font-size:14px;font-weight:900;margin-bottom:3px}
+.mitem-desc{font-size:11px;color:var(--muted);line-height:1.7;margin-bottom:9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mitem-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.price{font-size:15px;font-weight:900;color:var(--primary-dark)}
+.qty-ctrl{display:flex;align-items:center;gap:9px;background:var(--primary-soft);border-radius:9px;padding:3px}
+.qty-ctrl button{width:25px;height:25px;border-radius:7px;background:#fff;color:var(--primary-dark);font-weight:900;font-size:16px;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.qty-ctrl span{font-size:13px;font-weight:900;min-width:14px;text-align:center}
+.add-btn{width:32px;height:32px;border-radius:9px;background:var(--primary);color:#fff;font-size:20px;font-weight:700;display:grid;place-items:center;line-height:1}
+.add-btn:hover{background:var(--primary-dark)}
+
+/* ---------- Cart drawer & modal ---------- */
+.overlay{position:fixed;inset:0;background:rgba(28,25,23,.45);backdrop-filter:blur(2px);z-index:100;opacity:0;visibility:hidden;transition:.25s}
+.overlay.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(410px,92vw);background:#fff;z-index:101;transform:translateX(-102%);transition:.3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:12px 0 40px rgba(0,0,0,.15)}
+.drawer.open{transform:translateX(0)}
+.drawer-head{padding:20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.drawer-head h3{font-size:19px;font-weight:900}
+.drawer-body{flex:1;overflow-y:auto;padding:16px 20px}
+.cart-row{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.cart-row img,.cart-row .emoji-fallback{width:56px;height:56px;border-radius:11px;flex-shrink:0}
+.cart-row-main{flex:1;min-width:0}
+.cart-row-name{font-size:13px;font-weight:800;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-row-price{font-size:12px;color:var(--muted);font-weight:700}
+.cart-foot{padding:18px 20px 22px;border-top:1px solid var(--line);background:#fff}
+.total-line{display:flex;justify-content:space-between;font-size:13px;margin-bottom:9px;color:var(--muted);font-weight:700}
+.total-line.final{font-size:17px;color:var(--ink);font-weight:900;border-top:1px dashed var(--line);padding-top:12px;margin-top:12px;margin-bottom:16px}
+.modal-wrap{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:.2s}
+.modal-wrap.open{opacity:1;visibility:visible}
+.modal{background:#fff;border-radius:22px;width:min(520px,100%);max-height:90vh;overflow-y:auto;box-shadow:0 30px 70px rgba(0,0,0,.25);transform:translateY(16px);transition:.25s}
+.modal-wrap.open .modal{transform:translateY(0)}
+.modal-head{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.modal-head h3{font-size:19px;font-weight:900}
+.modal-body{padding:22px 24px}
+.modal-foot{padding:16px 24px 24px;display:flex;gap:10px}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:12px;font-weight:800;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:13px;outline:0;background:#fff}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pay-opts{display:flex;gap:10px}
+.pay-opt{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;font-size:13px;font-weight:800;cursor:pointer}
+.pay-opt.sel{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-dark)}
+.toast{position:fixed;bottom:26px;inset-inline-start:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;font-size:13px;font-weight:800;z-index:200;opacity:0;visibility:hidden;transition:.25s;box-shadow:0 12px 30px rgba(0,0,0,.25);white-space:nowrap}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* ---------- Orders (customer) ---------- */
+.order-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px}
+.order-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.order-id{font-size:15px;font-weight:900}
+.order-date{font-size:12px;color:var(--muted);margin-top:2px}
+.order-items{font-size:13px;color:var(--muted);margin:8px 0}
+.progress{display:flex;align-items:center;gap:0;margin-top:18px}
+.pstep{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap}
+.pdot{width:26px;height:26px;border-radius:50%;background:#F5F5F4;display:grid;place-items:center;font-size:12px}
+.pstep.done{color:var(--green)}
+.pstep.done .pdot{background:var(--green);color:#fff}
+.pline{height:2px;background:#E7E5E4;flex:1;margin:0 8px;min-width:14px}
+.pline.done{background:var(--green)}
+
+/* ---------- Dashboards ---------- */
+.dash{display:grid;grid-template-columns:236px 1fr;min-height:calc(100vh - 70px)}
+.side{background:#fff;border-inline-end:1px solid var(--line);padding:22px 14px;position:sticky;top:70px;height:calc(100vh - 70px)}
+.side-label{font-size:11px;font-weight:800;color:#A8A29E;padding:0 12px;margin:0 0 10px}
+.side-link{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:12px;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:5px;transition:.2s;width:100%;text-align:start}
+.side-link:hover{background:var(--bg);color:var(--ink)}
+.side-link.active{background:var(--primary-soft);color:var(--primary-dark)}
+.side-link .si{font-size:17px;width:22px;text-align:center}
+.side-foot{margin-top:24px;padding:14px;border-radius:14px;background:linear-gradient(135deg,#FFF7ED,#FFEDD5);font-size:12px;line-height:1.8;color:#9A3412;font-weight:700}
+.dash-main{padding:26px 30px 50px;min-width:0}
+.dash-title{font-size:25px;font-weight:900;letter-spacing:-.5px}
+.dash-sub{font-size:13px;color:var(--muted);margin-top:3px;margin-bottom:22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px}
+.stat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.stat-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px}
+.stat-label{font-size:12px;color:var(--muted);font-weight:700}
+.stat-val{font-size:26px;font-weight:900;margin-top:2px}
+.stat-trend{font-size:11px;font-weight:800;color:var(--green);margin-top:6px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:20px}
+.panel-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.panel-title{font-size:16px;font-weight:900}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
+th{text-align:start;padding:13px 18px;background:#FFFCFA;color:var(--muted);font-size:11px;font-weight:800;white-space:nowrap}
+td{padding:14px 18px;border-top:1px solid var(--line);vertical-align:middle;font-weight:600}
+tr:hover td{background:#FFFCFA}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}
+.name-cell{display:flex;align-items:center;gap:10px;font-weight:800}
+.name-cell .mini{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:17px;background:var(--primary-soft);flex-shrink:0}
+.prod-thumb{width:44px;height:44px;border-radius:10px;overflow:hidden;flex-shrink:0}
+.dash-callout{background:linear-gradient(120deg,#1C1917,#44403C);color:#fff;border-radius:18px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.dash-callout h4{font-size:17px;font-weight:900;margin-bottom:4px}
+.dash-callout p{font-size:12px;opacity:.75}
+
+/* ---------- Footer / responsive ---------- */
+.footer{text-align:center;padding:34px 20px 26px;color:#A8A29E;font-size:12px;font-weight:700}
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;padding:34px 26px}
+  .hero-art{display:none}
+  .hero h1{font-size:32px}
+  .dash{grid-template-columns:1fr}
+  .side{position:static;height:auto;display:flex;gap:6px;overflow-x:auto;border-inline-end:0;border-bottom:1px solid var(--line);padding:12px}
+  .side-label,.side-foot{display:none}
+  .side-link{white-space:nowrap;margin:0}
+  .dash-main{padding:22px 18px 40px}
+  .menu-layout{grid-template-columns:1fr}
+  .menu-cats{position:static;display:flex;overflow-x:auto;gap:4px}
+  .menu-cat{white-space:nowrap}
+}
+@media(max-width:640px){
+  .topbar-inner{height:auto;min-height:64px;flex-wrap:wrap;padding:10px 0;gap:10px}
+  .role-switch{order:3;width:100%;margin:0;justify-content:space-between}
+  .role-btn{flex:1;padding:7px 6px;font-size:12px}
+  .top-links{margin-inline-start:auto}
+  .top-link{display:none}
+  .hero{margin-top:16px;border-radius:20px;padding:28px 20px}
+  .hero h1{font-size:27px}
+  .hero-stats{gap:16px}
+  .section-title{font-size:20px}
+  .cards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .progress{flex-wrap:wrap;gap:8px}
+  .pline{display:none}
+  .modal-foot{flex-direction:column-reverse}
+  .modal-foot .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="#" data-action="home"><span class="brand-mark">🍴</span>Foodie<span>.</span></a>
+    <div class="role-switch" id="role-switch"></div>
+    <nav class="top-links" id="top-links"></nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<div class="overlay" id="overlay" data-action="close-overlays"></div>
+
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>🛒 سلة الطلب</h3>
+    <button class="icon-btn" data-action="close-overlays" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="drawer-body" id="cart-body"></div>
+  <div class="cart-foot" id="cart-foot"></div>
+</aside>
+
+<div class="modal-wrap" id="checkout-modal">
+  <div class="modal">
+    <div class="modal-head"><h3>📍 بيانات التوصيل</h3><button class="icon-btn" data-action="close-overlays">✕</button></div>
+    <div class="modal-body">
+      <div class="field-row">
+        <div class="field"><label>الاسم الكامل</label><input id="co-name" placeholder="مثال: أحمد محمد" /></div>
+        <div class="field"><label>رقم الهاتف</label><input id="co-phone" placeholder="01xxxxxxxxx" /></div>
+      </div>
+      <div class="field"><label>العنوان بالتفصيل</label><input id="co-address" placeholder="الشارع، المبنى، الدور، المدينة" /></div>
+      <div class="field"><label>ملاحظات (اختياري)</label><textarea id="co-note" rows="2" placeholder="مثال: الباب الأيسر، بدون بصل"></textarea></div>
+      <div class="field"><label>طريقة الدفع</label>
+        <div class="pay-opts">
+          <div class="pay-opt sel" data-action="pay-select" data-val="cash">💵 نقدًا عند الاستلام</div>
+          <div class="pay-opt" data-action="pay-select" data-val="card">💳 بطاقة (تجريبي)</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" data-action="close-overlays">إلغاء</button>
+      <button class="btn btn-primary btn-block" data-action="place-order">تأكيد الطلب</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-wrap" id="product-modal">
+  <div class="modal">
+    <div class="modal-head"><h3>➕ إضافة منتج جديد</h3><button class="icon-btn" data-action="close-overlays">✕</button></div>
+    <div class="modal-body">
+      <div class="field"><label>اسم المنتج</label><input id="p-name" placeholder="مثال: برجر دبل جبنة" /></div>
+      <div class="field-row">
+        <div class="field"><label>السعر (ج.م)</label><input id="p-price" type="number" placeholder="0" /></div>
+        <div class="field"><label>التصنيف</label><input id="p-cat" placeholder="الوجبات الرئيسية" /></div>
+      </div>
+      <div class="field"><label>الوصف</label><textarea id="p-desc" rows="2" placeholder="وصف مختصر للمنتج"></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" data-action="close-overlays">إلغاء</button>
+      <button class="btn btn-primary btn-block" data-action="add-product">حفظ المنتج</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   FOODIE — Initial interactive UI prototype (vanilla JS)
+   Data is local/demo only. No backend required.
+   ========================================================= */
+
+const IMG = {
+  burger:  'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80',
+  pizza:   'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=80',
+  sushi:   'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800&q=80',
+  cake:    'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800&q=80',
+  grill:   'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=800&q=80',
+  salad:   'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=80',
+  hero:    'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1000&q=80',
+  fries:   'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500&q=80',
+  cola:    'https://images.unsplash.com/photo-1554866585-cd94860890b7?w=500&q=80',
+  pasta:   'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=500&q=80',
+  bowl:    'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80'
+};
+
+const state = {
+  role: 'customer',          // customer | restaurant | admin
+  view: 'home',              // customer: home|detail|orders | restaurant: overview|orders|menu | admin: overview|restaurants|users|requests
+  restaurantId: null,
+  menuCat: 'الكل',
+  search: '',
+  category: 'الكل',
+  sort: 'rating',
+  freeOnly: false,
+  cart: [],                  // {id, name, price, qty, img, emoji}
+  payment: 'cash',
+  toastTimer: null
+};
+
+const restaurants = [
+  { id:'r1', name:'برجر هاوس', cat:'برجر', cuisine:'برجر • أمريكي', rating:4.8, reviews:320, time:'25-35 د', fee:0,  img:IMG.burger, emoji:'🍔', tag:'الأكثر طلبًا', desc:'وجبات برجر طازجة من لحم بقري 100%.' },
+  { id:'r2', name:'بيتزا نابولي', cat:'بيتزا', cuisine:'بيتزا • إيطالي', rating:4.7, reviews:210, time:'30-40 د', fee:10, img:IMG.pizza,  emoji:'🍕', tag:'توصيل مجاني', desc:'بيتزا مخبوزة على الحجر بعجينة أصلية.' },
+  { id:'r3', name:'سوشي تايم', cat:'سوشي', cuisine:'سوشي • ياباني', rating:4.9, reviews:180, time:'35-45 د', fee:15, img:IMG.sushi,  emoji:'🍣', tag:'تقييم عالي', desc:'سوشي طازج يُحضّر يوميًا بأيدي طهاة متخصصين.' },
+  { id:'r4', name:'حلويات السرايا', cat:'حلويات', cuisine:'حلويات • مخبوزات', rating:4.6, reviews:95, time:'20-30 د', fee:0, img:IMG.cake, emoji:'🍰', tag:'توصيل مجاني', desc:'كيك وتارتات وحلويات شرقية وغربية.' },
+  { id:'r5', name:'مشويات البلد', cat:'مشويات', cuisine:'مشويات • مصري', rating:4.5, reviews:260, time:'30-45 د', fee:8,  img:IMG.grill,  emoji:'🍢', tag:'', desc:'شاورما وكباب مشوي على الفحم.' },
+  { id:'r6', name:'جرين بول', cat:'صحي', cuisine:'صحي • سلطات', rating:4.4, reviews:74,  time:'20-25 د', fee:0,  img:IMG.salad,  emoji:'🥗', tag:'توصيل مجاني', desc:'بولات صحية متوازنة وسلطات طازجة.' }
+];
+
+let menuItems = [
+  { id:'m1', rid:'r1', name:'برجر كلاسيك', price:85,  img:IMG.burger, emoji:'🍔', cat:'الوجبات', desc:'لحم بقري 180جم، جبنة شيدر، خس وطماطم' },
+  { id:'m2', rid:'r1', name:'برجر دبل جبنة', price:115, img:IMG.burger, emoji:'🍔', cat:'الوجبات', desc:'قطعتان لحم، مزدوج شيدر، صوص خاص' },
+  { id:'m3', rid:'r1', name:'بطاطس مقرمشة', price:35,  img:IMG.fries,  emoji:'🍟', cat:'إضافات', desc:'بطاطس مقطعة طازجة مع ملح وبهارات' },
+  { id:'m4', rid:'r1', name:'كولا 330مل', price:20,   img:IMG.cola,   emoji:'🥤', cat:'مشروبات', desc:'مشروب غازي مثلج' },
+  { id:'m5', rid:'r2', name:'بيتزا مارجريتا', price:130, img:IMG.pizza, emoji:'🍕', cat:'الوجبات', desc:'صلصة طماطم، موزاريلا، ريحان طازج' },
+  { id:'m6', rid:'r2', name:'بيتزا بيبروني', price:155, img:IMG.pizza, emoji:'🍕', cat:'الوجبات', desc:'بيبروني حار وجبنة موزاريلا' },
+  { id:'m7', rid:'r2', name:'باستا ألفريدو', price:110, img:IMG.pasta, emoji:'🍝', cat:'الوجبات', desc:'كريمة وجبنة بارميزان وثوم' },
+  { id:'m8', rid:'r3', name:'سوشي بوكس 12 قطعة', price:260, img:IMG.sushi, emoji:'🍣', cat:'الوجبات', desc:'تشكيلة سلمون وتونة وكاليفورنيا' },
+  { id:'m9', rid:'r3', name:'تونة نيجيري', price:95,  img:IMG.sushi, emoji:'🍣', cat:'الوجبات', desc:'تونة طازجة على أرز مضغوط' },
+  { id:'m10', rid:'r4', name:'تارت الفراولة', price:75, img:IMG.cake, emoji:'🍰', cat:'الحلويات', desc:'كريم Custard وفراولة طازجة' },
+  { id:'m11', rid:'r4', name:'كيك الشوكولاتة', price:85, img:IMG.cake, emoji:'🍫', cat:'الحلويات', desc:'طبقات شوكولاتة غنية بجانب آيس كريم' },
+  { id:'m12', rid:'r5', name:'شاورما دجاج', price:70, img:IMG.grill, emoji:'🌯', cat:'الوجبات', desc:'دجاج متبل مشوي مع ثوم وخل' },
+  { id:'m13', rid:'r5', name:'كباب مشوي', price:120, img:IMG.grill, emoji:'🍢', cat:'الوجبات', desc:'لحم مفروم مشوي على الفحم' },
+  { id:'m14', rid:'r6', name:'بول صحي مشكل', price:95, img:IMG.bowl, emoji:'🥗', cat:'الوجبات', desc:'كينوا، دجاج، أفوكادو وخضار طازج' },
+  { id:'m15', rid:'r6', name:'سلطة سيزر', price:75, img:IMG.salad, emoji:'🥬', cat:'الوجبات', desc:'خس روماني، بارميزان، صوص سيزر' }
+].map(m => ({ ...m, available:true }));
+
+let orders = [
+  { id:'FD-1052', rid:'r1', restaurant:'برجر هاوس', customer:'أحمد محمد', items:'2× برجر كلاسيك، 1× بطاطس', total:205, status:'new',       time:'الآن',     phone:'0123456789', address:'12 شارع النيل، مدينة نصر', mine:true },
+  { id:'FD-1051', rid:'r2', restaurant:'بيتزا نابولي', customer:'سارة علي', items:'1× بيتزا مارجريتا', total:140, status:'preparing', time:'منذ 8 د',  phone:'0109876543', address:'5 شارع التحرير، الدقي', mine:false },
+  { id:'FD-1050', rid:'r1', restaurant:'برجر هاوس', customer:'محمود حسن', items:'1× برجر دبل، 1× كولا', total:135, status:'onway',     time:'منذ 20 د', phone:'0111122233', address:'8 شارع الهرم، الجيزة', mine:false },
+  { id:'FD-1049', rid:'r3', restaurant:'سوشي تايم', customer:'نور الدين', items:'1× سوشي بوكس', total:260, status:'delivered', time:'منذ 45 د', phone:'0155566677', address:'3 شارع الزمالك', mine:false },
+  { id:'FD-1048', rid:'r1', restaurant:'برجر هاوس', customer:'أنت', items:'1× برجر كلاسيك، 1× كولا', total:105, status:'onway', time:'منذ 12 د', phone:'0100000000', address:'عنوانك المحفوظ', mine:true }
+];
+
+const statusMap = {
+  new:{ label:'جديد', cls:'pill-orange', icon:'🆕' },
+  preparing:{ label:'قيد التحضير', cls:'pill-amber', icon:'👨‍🍳' },
+  onway:{ label:'في الطريق', cls:'pill-green', icon:'🛵' },
+  delivered:{ label:'تم التوصيل', cls:'pill-gray', icon:'✅' },
+  rejected:{ label:'مرفوض', cls:'pill-red', icon:'✖️' }
+};
+
+let adminRestaurants = restaurants.map((r,i) => ({ ...r, status:i===4 ? 'suspended':'active', owner:['خالد منصور','مريم فؤاد','تيمور منصور','ليلى سالم','أكرم فتحي','سارة خالد'][i] }));
+let joinRequests = [
+  { id:'j1', name:'كافيه النخلة', owner:'محمد رشاد', type:'مقهى • حلويات', date:'20 نوفمبر 2026' },
+  { id:'j2', name:'بيت الشاورما', owner:'عمر السيد', type:'شاورما • مشويات', date:'19 نوفمبر 2026' },
+  { id:'j3', name:'سلطات بلس', owner:'رنا إبراهيم', type:'صحي • سلطات', date:'18 نوفمبر 2026' }
+];
+const adminUsers = [
+  { name:'أحمد محمد', email:'ahmed@example.com', role:'عميل', status:'نشط', orders:12 },
+  { name:'سارة علي', email:'sara@example.com', role:'عميل', status:'نشط', orders:8 },
+  { name:'خالد منصور', email:'khaled@burgerhouse.com', role:'مطعم', status:'نشط', orders:64 },
+  { name:'مريم فؤاد', email:'maryam@napoli.com', role:'مطعم', status:'نشط', orders:41 },
+  { name:'أكرم فتحي', email:'akram@grill.com', role:'مطعم', status:'موقوف', orders:23 }
+];
+
+/* ---------- Helpers ---------- */
+const $ = s => document.querySelector(s);
+const money = n => `${n} ج.م`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function media(src, emoji, cls=''){
+  return `<div class="media ${cls}"><span class="emoji-fallback">${emoji}</span><img src="${src}" alt="" loading="lazy" onerror="this.style.display='none'"></div>`;
+}
+function shortMedia(src, emoji, cls=''){
+  return `<div class="${cls}" style="position:relative;overflow:hidden;background:linear-gradient(135deg,#FFEDD5,#FFE4E6)"><span class="emoji-fallback" style="position:absolute;inset:0;font-size:24px">${emoji}</span><img src="${src}" alt="" loading="lazy" onerror="this.style.display='none'" style="position:relative;z-index:1"></div>`;
+}
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(state.toastTimer); state.toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function cartQty(id){ const i = state.cart.find(x => x.id === id); return i ? i.qty : 0; }
+function cartTotal(){ return state.cart.reduce((s,i) => s + i.price*i.qty, 0); }
+function openModal(id){ $('#'+id).classList.add('open'); $('#overlay').classList.add('open'); }
+function closeOverlays(){ $('#overlay').classList.remove('open'); $('#drawer').classList.remove('open'); $('#checkout-modal').classList.remove('open'); $('#product-modal').classList.remove('open'); }
+
+/* ---------- Cart ---------- */
+function addToCart(id){
+  const item = menuItems.find(m => m.id === id); if(!item) return;
+  if(!item.available){ toast('هذا المنتج غير متاح حاليًا'); return; }
+  const inCart = state.cart.find(c => c.id === id);
+  if(inCart) inCart.qty++; else state.cart.push({ id, name:item.name, price:item.price, img:item.img, emoji:item.emoji, qty:1 });
+  renderCart(); renderMenuItems(); toast(`تمت إضافة «${item.name}» للسلة`);
+}
+function changeQty(id, delta){
+  const i = state.cart.find(c => c.id === id); if(!i) return;
+  i.qty += delta;
+  if(i.qty <= 0) state.cart = state.cart.filter(c => c.id !== id);
+  renderCart(); renderMenuItems();
+}
+function renderCart(){
+  $('#cart-body').innerHTML = state.cart.length ? state.cart.map(i => `
+    <div class="cart-row">
+      ${shortMedia(i.img, i.emoji, '')}
+      <div class="cart-row-main">
+        <div class="cart-row-name">${esc(i.name)}</div>
+        <div class="cart-row-price">${money(i.price)} × ${i.qty} = <b>${money(i.price*i.qty)}</b></div>
+      </div>
+      <div class="qty-ctrl">
+        <button data-action="qty" data-id="${i.id}" data-val="-1">−</button>
+        <span>${i.qty}</span>
+        <button data-action="qty" data-id="${i.id}" data-val="1">+</button>
+      </div>
+    </div>`).join('') : `<div class="empty"><div class="empty-icon">🛒</div><b>سلتك فارغة</b><p class="tiny">تصفّح المطاعم وأضف ما يشتهيك.</p></div>`;
+  const total = cartTotal(), fee = total >= 100 ? 0 : 15;
+  $('#cart-foot').innerHTML = state.cart.length ? `
+    <div class="total-line"><span>المجموع الفرعي</span><span>${money(total)}</span></div>
+    <div class="total-line"><span>رسوم التوصيل</span><span>${fee ? money(fee) : 'مجاني 🎉'}</span></div>
+    <div class="total-line final"><span>الإجمالي</span><span>${money(total+fee)}</span></div>
+    <button class="btn btn-primary btn-block" data-action="checkout">إتمام الطلب ←</button>` : '';
+  $('#cart-count').textContent = state.cart.reduce((s,i)=>s+i.qty,0);
+}
+
+/* ---------- Customer: home ---------- */
+function filteredRestaurants(){
+  let list = restaurants.filter(r => {
+    const q = state.search.trim();
+    const matchQ = !q || r.name.includes(q) || r.cuisine.includes(q) || menuItems.some(m => m.rid===r.id && m.name.includes(q));
+    const matchC = state.category==='الكل' || r.cat===state.category;
+    return matchQ && matchC && (!state.freeOnly || r.fee===0);
+  });
+  if(state.sort==='rating') list.sort((a,b)=>b.rating-a.rating);
+  if(state.sort==='time') list.sort((a,b)=>parseInt(a.time)-parseInt(b.time));
+  if(state.sort==='reviews') list.sort((a,b)=>b.reviews-a.reviews);
+  return list;
+}
+function restaurantCard(r){
+  const badge = r.tag ? `<span class="card-badge">${r.tag}</span>` : '';
+  return `<article class="rcard" data-action="open-restaurant" data-id="${r.id}">
+    <div class="rcard-img">
+      ${media(r.img, r.emoji)}
+      ${badge}<span class="time-badge">🕒 ${r.time}</span>
+    </div>
+    <div class="rcard-body">
+      <div class="rcard-top"><h3 class="rcard-name">${r.name}</h3><span class="stars">★ ${r.rating}</span></div>
+      <div class="rcard-cuisine">${r.cuisine} · ${r.reviews} تقييم</div>
+      <div class="rcard-meta">
+        <span>🛵 ${r.fee ? money(r.fee) : '<span style="color:var(--green)">توصيل مجاني</span>'}</span>
+        <span>⭐ ${r.rating}</span>
+        <span style="color:var(--primary-dark)">عرض المنيو ←</span>
+      </div>
+    </div>
+  </article>`;
+}
+function renderHome(){
+  const cats = ['الكل','برجر','بيتزا','سوشي','حلويات','مشويات','صحي'];
+  $('#app').innerHTML = `
+  <div class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="hero-tag">🔥 توصيل سريع من مطاعمك المفضلة</span>
+        <h1>أكل تحبه،<br><em>توصيل أسرع</em> لبيبتك.</h1>
+        <p>تصفّح عشرات المطاعم، قارن المنيو والأسعار، واطلب في دقائق. كل مطاعمك المفضلة في مكان واحد.</p>
+        <div class="search-box">
+          <span class="s-ico">🔍</span>
+          <input id="search-input" value="${esc(state.search)}" placeholder="ابحث عن مطعم أو وجبة (برجر، بيتزا، سوشي...)" oninput="onSearch(this.value)" />
+          <button class="btn btn-primary" data-action="focus-search">بحث</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>6+</b><small>مطعم شريك</small></div>
+          <div class="hero-stat"><b>25 د</b><small>متوسط التوصيل</small></div>
+          <div class="hero-stat"><b>4.7 ★</b><small>متوسط التقييم</small></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-art-img">${media(IMG.hero,'🍽️')}</div>
+        <div class="float-card one"><span class="float-ico">🛵</span> طلبك في الطريق</div>
+        <div class="float-card two"><span class="float-ico">⭐</span> 4.7 من 5</div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <div><div class="section-title">تصفّح المطاعم</div><div class="section-sub">اختر ما يناسب مزاجك اليوم</div></div>
+      <div class="count-note" id="results-count"></div>
+    </div>
+    <div class="chips" id="chips">
+      ${cats.map(c=>`<button class="chip ${state.category===c?'active':''}" data-action="category" data-val="${c}">${c==='الكل'?'🍽️':'•'} ${c}</button>`).join('')}
+    </div>
+    <div class="filters">
+      <select class="filter-select" onchange="setSort(this.value)">
+        <option value="rating" ${state.sort==='rating'?'selected':''}>⭐ الأعلى تقييمًا</option>
+        <option value="time" ${state.sort==='time'?'selected':''}>🕒 الأسرع توصيلًا</option>
+        <option value="reviews" ${state.sort==='reviews'?'selected':''}>💬 الأكثر طلبًا</option>
+      </select>
+      <label class="toggle"><input type="checkbox" ${state.freeOnly?'checked':''} onchange="setFreeOnly(this.checked)" /> توصيل مجاني فقط</label>
+    </div>
+    <div class="cards" id="restaurant-grid"></div>
+  </div>
+  <footer class="footer">Foodie © 2026 — واجهة استعراضية مبدئية · تم تصميمها كنموذج أولي للمشروع</footer>`;
+  renderGrid();
+}
+function renderGrid(){
+  const list = filteredRestaurants();
+  const grid = $('#restaurant-grid'); if(!grid) return;
+  grid.innerHTML = list.length ? list.map(restaurantCard).join('') :
+    `<div class="empty"><div class="empty-icon">🔍</div><b>لا توجد نتائج مطابقة</b><p class="tiny">جرّب كلمة بحث أخرى أو غيّر التصفية.</p></div>`;
+  $('#results-count').textContent = `${list.length} مطعم متاح`;
+}
+function onSearch(v){ state.search=v; renderGrid(); }
+function setSort(v){ state.sort=v; renderGrid(); }
+function setFreeOnly(v){ state.freeOnly=v; renderGrid(); }
+function focusSearch(){ $('#search-input')?.focus(); }
+
+/* ---------- Customer: restaurant detail ---------- */
+function renderDetail(){
+  const r = restaurants.find(x => x.id===state.restaurantId); if(!r) return renderHome();
+  const itemCats = ['الكل', ...new Set(menuItems.filter(m=>m.rid===r.id).map(m=>m.cat))];
+  const shown = menuItems.filter(m => m.rid===r.id && (state.menuCat==='الكل'||m.cat===state.menuCat));
+  $('#app').innerHTML = `
+  <div class="container">
+    <button class="back-btn" data-action="home">← العودة للمطاعم</button>
+    <div class="detail-hero">
+      ${media(r.img, r.emoji)}
+      <div class="shade"></div>
+      <div class="detail-hero-text">
+        <span class="pill pill-orange" style="margin-bottom:8px">${r.tag||'مطعم شريك'}</span>
+        <h2>${r.name}</h2>
+        <div style="font-size:13px;opacity:.9">${r.cuisine} · ${r.desc}</div>
+      </div>
+    </div>
+    <div class="detail-info">
+      <span>⭐ <b>${r.rating}</b> (${r.reviews} تقييم)</span>
+      <span>🕒 التوصيل: <b>${r.time}</b></span>
+      <span>🛵 ${r.fee ? 'رسوم التوصيل '+money(r.fee) : '<b style="color:var(--green)">توصيل مجاني</b>'}</span>
+      <span>✅ طلب موثوق</span>
+    </div>
+    <div class="tabs">
+      <button class="tab active">المنيو</button>
+      <button class="tab" data-action="tab-soon">التقييمات</button>
+      <button class="tab" data-action="tab-soon">معلومات المطعم</button>
+    </div>
+    <div class="menu-layout">
+      <div class="menu-cats" id="menu-cats">
+        ${itemCats.map(c=>`<button class="menu-cat ${state.menuCat===c?'active':''}" data-action="menu-cat" data-val="${c}">${c}</button>`).join('')}
+      </div>
+      <div class="menu-grid" id="menu-grid"></div>
+    </div>
+  </div>
+  <footer class="footer">Foodie © 2026 — واجهة استعراضية مبدئية</footer>`;
+  renderMenuItems();
+}
+function renderMenuItems(){
+  const grid = $('#menu-grid'); if(!grid) return;
+  const list = menuItems.filter(m => m.rid===state.restaurantId && (state.menuCat==='الكل'||m.cat===state.menuCat));
+  grid.innerHTML = list.length ? list.map(m => {
+    const q = cartQty(m.id);
+    return `<div class="mitem">
+      ${shortMedia(m.img, m.emoji, 'mitem-img')}
+      <div class="mitem-info">
+        <div class="mitem-name">${esc(m.name)} ${m.available?'':'<span class="pill pill-red tiny">غير متاح</span>'}</div>
+        <div class="mitem-desc">${esc(m.desc)}</div>
+        <div class="mitem-bottom">
+          <span class="price">${money(m.price)}</span>
+          ${!m.available ? '' : q ? `<div class="qty-ctrl">
+              <button data-action="qty" data-id="${m.id}" data-val="-1">−</button><span>${q}</span>
+              <button data-action="qty" data-id="${m.id}" data-val="1">+</button>
+            </div>` : `<button class="add-btn" data-action="add" data-id="${m.id}" aria-label="إضافة">+</button>`}
+        </div>
+      </div>
+    </div>`;
+  }).join('') : `<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🍽️</div>لا توجد منتجات في هذا التصنيف</div>`;
+}
+
+/* ---------- Customer: my orders ---------- */
+function renderCustomerOrders(){
+  const mine = orders.filter(o => o.mine);
+  $('#app').innerHTML = `
+  <div class="container">
+    <div class="section-head"><div><div class="section-title">طلباتي</div><div class="section-sub">تابع حالة طلباتك من التحضير حتى التوصيل</div></div></div>
+    ${mine.map(o => {
+      const steps = ['new','preparing','onway','delivered'];
+      const idx = steps.indexOf(o.status);
+      const labels = [['تم الطلب','🧾'],['قيد التحضير','👨‍🍳'],['في الطريق','🛵'],['تم التوصيل','✅']];
+      return `<div class="order-card">
+        <div class="order-top">
+          <div><div class="order-id">#${o.id} · ${o.restaurant}</div><div class="order-date">${o.time} · ${o.items}</div></div>
+          <span class="pill ${statusMap[o.status].cls}">${statusMap[o.status].icon} ${statusMap[o.status].label}</span>
+        </div>
+        <div class="progress">${labels.map((l,i)=>`
+          ${i?`<div class="pline ${i<=idx?'done':''}"></div>`:''}
+          <div class="pstep ${i<=idx?'done':''}"><span class="pdot">${l[1]}</span>${l[0]}</div>`).join('')}
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap;gap:10px">
+          <span class="tiny muted">📍 ${o.address}</span><b>${money(o.total)}</b>
+        </div>
+      </div>`;
+    }).join('')}
+    <div style="text-align:center;margin-top:20px"><button class="btn btn-ghost" data-action="home">← تصفّح مطاعم أخرى</button></div>
+  </div>
+  <footer class="footer">Foodie © 2026 — واجهة استعراضية مبدئية</footer>`;
+}
+
+/* ---------- Restaurant dashboard ---------- */
+function renderRestaurantDash(){
+  const nav = [
+    ['overview','📊','نظرة عامة'], ['orders','🧾','الطلبات الواردة'], ['menu','🍔','إدارة المنيو'], ['settings','⚙️','إعدادات المطعم']
+  ];
+  const incoming = orders.filter(o => o.rid==='r1' && o.status!=='delivered');
+  const newCount = incoming.filter(o=>o.status==='new').length;
+  let body = '';
+
+  if(state.view==='overview'){
+    body = `
+    <div class="dash-callout"><div><h4>مرحبًا بعودتك، برجر هاوس 👋</h4><p>لديك ${newCount} طلب جديد يحتاج إلى رد. راجع الطلبات الواردة الآن.</p></div>
+      <button class="btn btn-primary" data-action="nav" data-val="orders">عرض الطلبات ←</button></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-top"><span class="stat-ico" style="background:var(--primary-soft);color:var(--primary-dark)">🧾</span></div><div class="stat-label">طلبات جديدة</div><div class="stat-val">${newCount}</div><div class="stat-trend">تحتاج إجراءً فوريًا</div></div>
+      <div class="stat"><div class="stat-top"><span class="stat-ico" style="background:var(--green-soft);color:var(--green)">💰</span></div><div class="stat-label">مبيعات اليوم</div><div class="stat-val">1,840</div><div class="stat-trend">↑ 12% عن أمس</div></div>
+      <div class="stat"><div class="stat-top"><span class="stat-ico" style="background:#DBEAFE;color:#1D4ED8">🍽️</span></div><div class="stat-label">منتجات المنيو</div><div class="stat-val">${menuItems.filter(m=>m.rid==='r1').length}</div><div class="stat-trend">منتج متاح للطلب</div></div>
+      <div class="stat"><div class="stat-top"><span class="stat-ico" style="background:var(--amber-soft);color:var(--amber)">⭐</span></div><div class="stat-label">تقييم المطعم</div><div class="stat-val">4.8</div><div class="stat-trend">من 320 تقييم</div></div>
+    </div>
+    <div class="panel"><div class="panel-head"><span class="panel-title">آخر الطلبات</span><button class="btn btn-ghost btn-sm" data-action="nav" data-val="orders">عرض الكل</button></div>
+      <div class="table-wrap"><table><thead><tr><th>رقم الطلب</th><th>العميل</th><th>الوجبات</th><th>الإجمالي</th><th>الحالة</th></tr></thead><tbody>
+      ${orders.filter(o=>o.rid==='r1').slice(0,4).map(o=>`<tr><td><b>#${o.id}</b><div class="tiny muted">${o.time}</div></td><td>${o.customer}</td><td class="tiny">${o.items}</td><td><b>${money(o.total)}</b></td><td><span class="pill ${statusMap[o.status].cls}">${statusMap[o.status].label}</span></td></tr>`).join('')}
+      </tbody></table></div></div>`;
+  } else if(state.view==='orders'){
+    body = `<div class="panel"><div class="panel-head"><span class="panel-title">📦 الطلبات الواردة (${incoming.length})</span><span class="tiny muted">قبول / رفض / تحديث الحالة</span></div>
+      <div style="padding:16px 20px;display:grid;gap:12px">
+      ${incoming.length ? incoming.map(o=>`
+        <div style="border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b>#${o.id}</b><span class="pill ${statusMap[o.status].cls}">${statusMap[o.status].icon} ${statusMap[o.status].label}</span><span class="tiny muted">${o.time}</span></div>
+            <div style="font-size:13px;margin-top:8px">👤 ${o.customer} · 📞 ${o.phone}</div>
+            <div class="tiny muted" style="margin-top:4px">🍽️ ${o.items}</div>
+            <div class="tiny muted" style="margin-top:4px">📍 ${o.address}</div>
+          </div>
+          <div style="text-align:center">
+            <div class="price" style="margin-bottom:10px">${money(o.total)}</div>
+            <div class="row-actions" style="justify-content:center">
+              ${o.status==='new'?`<button class="btn btn-primary btn-sm" data-action="order-action" data-id="${o.id}" data-val="accept">✔ قبول</button>
+                <button class="btn btn-ghost btn-sm" data-action="order-action" data-id="${o.id}" data-val="reject">✖ رفض</button>`
+                :`<button class="btn btn-dark btn-sm" data-action="order-action" data-id="${o.id}" data-val="advance">تحديث الحالة ←</button>`}
+            </div>
+          </div>
+        </div>`).join('') : `<div class="empty"><div class="empty-icon">🎉</div>لا توجد طلبات تحتاج إجراءً الآن</div>`}
+      </div></div>`;
+  } else if(state.view==='menu'){
+    const mine = menuItems.filter(m=>m.rid==='r1');
+    body = `<div class="panel"><div class="panel-head"><span class="panel-title">🍔 منتجات المطعم (${mine.length})</span><button class="btn btn-primary btn-sm" data-action="open-product">+ إضافة منتج</button></div>
+      <div class="table-wrap"><table><thead><tr><th>المنتج</th><th>التصنيف</th><th>السعر</th><th>متاح</th><th>إجراءات</th></tr></thead><tbody>
+      ${mine.map(m=>`<tr>
+        <td><div class="name-cell">${shortMedia(m.img,m.emoji,'prod-thumb')}<div><div>${esc(m.name)}</div><div class="tiny muted">${esc(m.desc)}</div></div></div></td>
+        <td><span class="pill pill-gray">${m.cat}</span></td><td><b>${money(m.price)}</b></td>
+        <td><button class="toggle" data-action="toggle-item" data-id="${m.id}"><input type="checkbox" ${m.available?'checked':''} readonly /></button></td>
+        <td><div class="row-actions"><button class="btn btn-ghost btn-sm" data-action="edit-soon">تعديل</button><button class="btn btn-ghost btn-sm" data-action="delete-soon">حذف</button></div></td>
+      </tr>`).join('')}
+      </tbody></table></div></div>`;
+  } else {
+    body = `<div class="panel"><div class="panel-head"><span class="panel-title">⚙️ إعدادات المطعم</span></div>
+      <div class="modal-body" style="max-width:560px">
+        <div class="field"><label>اسم المطعم</label><input value="برجر هاوس" /></div>
+        <div class="field"><label>رقم الهاتف</label><input value="0123456789" /></div>
+        <div class="field"><label>عنوان المطعم</label><input value="12 شارع النيل، مدينة نصر" /></div>
+        <div class="field"><label>ساعات العمل</label><input value="من 11 صباحًا إلى 12 منتصف الليل" /></div>
+        <button class="btn btn-primary" data-action="toast-save">حفظ التغييرات</button>
+      </div></div>`;
+  }
+
+  $('#app').innerHTML = `<div class="dash">
+    <aside class="side"><div class="side-label">لوحة المطعم</div>
+      ${nav.map(([v,ic,label])=>`<button class="side-link ${state.view===v?'active':''}" data-action="nav" data-val="${v}"><span class="si">${ic}</span>${label}${v==='orders'&&newCount?`<span class="pill pill-orange" style="margin-inline-start:auto">${newCount}</span>`:''}</button>`).join('')}
+      <div class="side-foot">💡 هذه لوحة تجريبية للمطعم. تحديث حالة الطلب ينعكس فورًا على واجهة العميل في هذه النسخة.</div>
+    </aside>
+    <div class="dash-main"><div class="dash-title">لوحة تحكم المطعم</div><div class="dash-sub">برجر هاوس — إدارة الطلبات والمنيو</div>${body}</div>
+  </div>`;
+}
+
+/* ---------- Super admin dashboard ---------- */
+function renderAdminDash(){
+  const nav = [['overview','📊','نظرة عامة'],['restaurants','🏪','المطاعم'],['users','👥','المستخدمون'],['requests','📥','طلبات الانضمام']];
+  let body='';
+  if(state.view==='overview'){
+    body = `<div class="dash-callout"><div><h4>لوحة التحكم الرئيسية 👑</h4><p>تابع نشاط المنصة وإدارة المطاعم والمستخدمين من مكان واحد.</p></div><button class="btn btn-primary" data-action="nav" data-val="requests">مراجعة الطلبات ←</button></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-top"><span class="stat-ico" style="background:var(--primary-soft);color:var(--primary-dark)">🏪</span></div><div class="stat-label">المطاعم النشطة</div><div class="stat-val">${adminRestaurants.filter(r=>r.status==='active').length}</div><div class="stat-trend">+2 هذا الشهر</div></div>
+      <div class="stat"><div class="stat-top"><span class="stat-ico" style="background:#DBEAFE;color:#1D4ED8">👥</span></div><div class="stat-label">إجمالي المستخدمين</div><div class="stat-val">1,248</div><div class="stat-trend">↑ 8% هذا الأسبوع</div></div>
+      <div class="stat"><div class="stat-top"><span class="stat-ico" style="background:var(--green-soft);color:var(--green)">🧾</span></div><div class="stat-label">طلبات اليوم</div><div class="stat-val">${orders.length}</div><div class="stat-trend">مستقر</div></div>
+      <div class="stat"><div class="stat-top"><span class="stat-ico" style="background:var(--amber-soft);color:var(--amber)">📥</span></div><div class="stat-label">طلبات انضمام معلقة</div><div class="stat-val">${joinRequests.length}</div><div class="stat-trend">تحتاج مراجعة</div></div>
+    </div>
+    <div class="panel"><div class="panel-head"><span class="panel-title">أحدث المطاعم</span><button class="btn btn-ghost btn-sm" data-action="nav" data-val="restaurants">إدارة المطاعم</button></div>
+      <div class="table-wrap"><table><thead><tr><th>المطعم</th><th>المالك</th><th>التقييم</th><th>الحالة</th></tr></thead><tbody>
+      ${adminRestaurants.slice(0,5).map(r=>`<tr><td><div class="name-cell"><span class="mini">${r.emoji}</span>${r.name}</div></td><td>${r.owner}</td><td>⭐ ${r.rating}</td><td><span class="pill ${r.status==='active'?'pill-green':'pill-red'}">${r.status==='active'?'نشط':'موقوف'}</span></td></tr>`).join('')}
+      </tbody></table></div></div>`;
+  } else if(state.view==='restaurants'){
+    body = `<div class="panel"><div class="panel-head"><span class="panel-title">🏪 إدارة المطاعم</span><span class="tiny muted">${adminRestaurants.length} مطعم مسجل</span></div>
+      <div class="table-wrap"><table><thead><tr><th>المطعم</th><th>المالك</th><th>التصنيف</th><th>التقييم</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>
+      ${adminRestaurants.map(r=>`<tr><td><div class="name-cell"><span class="mini">${r.emoji}</span>${r.name}</div></td><td>${r.owner}</td><td class="tiny">${r.cuisine}</td><td>⭐ ${r.rating}</td>
+        <td><span class="pill ${r.status==='active'?'pill-green':'pill-red'}">${r.status==='active'?'نشط':'موقوف'}</span></td>
+        <td><button class="btn btn-ghost btn-sm" data-action="toggle-rest" data-id="${r.id}">${r.status==='active'?'إيقاف':'تفعيل'}</button></td></tr>`).join('')}
+      </tbody></table></div></div>`;
+  } else if(state.view==='users'){
+    body = `<div class="panel"><div class="panel-head"><span class="panel-title">👥 إدارة المستخدمين</span><span class="tiny muted">عرض تجريبي لأحدث المستخدمين</span></div>
+      <div class="table-wrap"><table><thead><tr><th>الاسم</th><th>البريد</th><th>الدور</th><th>الطلبات</th><th>الحالة</th></tr></thead><tbody>
+      ${adminUsers.map(u=>`<tr><td><div class="name-cell"><span class="mini">👤</span>${u.name}</div></td><td class="tiny muted" dir="ltr">${u.email}</td><td><span class="pill pill-gray">${u.role}</span></td><td>${u.orders}</td><td><span class="pill ${u.status==='نشط'?'pill-green':'pill-red'}">${u.status}</span></td></tr>`).join('')}
+      </tbody></table></div></div>`;
+  } else {
+    body = `<div class="panel"><div class="panel-head"><span class="panel-title">📥 طلبات انضمام المطاعم (${joinRequests.length})</span></div>
+      ${joinRequests.length ? `<div style="padding:16px 20px;display:grid;gap:12px">${joinRequests.map(j=>`
+        <div style="border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+          <div><b>🏪 ${j.name}</b><div class="tiny muted" style="margin-top:5px">المالك: ${j.owner} · ${j.type} · ${j.date}</div></div>
+          <div class="row-actions"><button class="btn btn-primary btn-sm" data-action="request" data-id="${j.id}" data-val="approve">✔ الموافقة</button><button class="btn btn-ghost btn-sm" data-action="request" data-id="${j.id}" data-val="reject">✖ رفض</button></div>
+        </div>`).join('')}</div>` : `<div class="empty"><div class="empty-icon">✅</div>تمت مراجعة كل الطلبات</div>`}</div>`;
+  }
+  $('#app').innerHTML = `<div class="dash">
+    <aside class="side"><div class="side-label">الإدارة العامة</div>
+      ${nav.map(([v,ic,label])=>`<button class="side-link ${state.view===v?'active':''}" data-action="nav" data-val="${v}"><span class="si">${ic}</span>${label}${v==='requests'&&joinRequests.length?`<span class="pill pill-orange" style="margin-inline-start:auto">${joinRequests.length}</span>`:''}</button>`).join('')}
+      <div class="side-foot">👑 هذه اللوحة مخصصة لـ Super Admin فقط — إدارة المطاعم والمستخدمين والمنصة.</div>
+    </aside>
+    <div class="dash-main"><div class="dash-title">لوحة Super Admin</div><div class="dash-sub">إدارة منصة Foodie والمطاعم والمستخدمين</div>${body}</div>
+  </div>`;
+}
+
+/* ---------- Router ---------- */
+function renderChrome(){
+  const roles = [['customer','🛒','العميل'],['restaurant','🏪','المطعم'],['admin','👑','Super Admin']];
+  $('#role-switch').innerHTML = roles.map(([r,ic,label])=>`<button class="role-btn ${state.role===r?'active':''}" data-action="role" data-val="${r}">${ic} ${label}</button>`).join('');
+  $('#top-links').innerHTML = state.role==='customer' ? `
+      ${state.view==='orders'?'':`<button class="top-link ${state.view==='home'?'active':''}" data-action="home">الرئيسية</button>`}
+      <button class="top-link ${state.view==='orders'?'active':''}" data-action="orders">طلباتي</button>
+      <button class="icon-btn" data-action="open-cart" aria-label="السلة">🛒<span class="cart-count" id="cart-count">0</span></button>
+      <div class="avatar">أ</div>` : `<button class="icon-btn" aria-label="إشعارات">🔔</button><div class="avatar">${state.role==='admin'?'👑':'🏪'}</div>`;
+}
+function render(){
+  renderChrome();
+  if(state.role==='customer'){
+    if(state.view==='detail') renderDetail();
+    else if(state.view==='orders') renderCustomerOrders();
+    else renderHome();
+  } else if(state.role==='restaurant') renderRestaurantDash();
+  else renderAdminDash();
+  renderCart();
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+/* ---------- Actions ---------- */
+function handleAction(action, id, val){
+  switch(action){
+    case 'role':
+      state.role = val;
+      state.view = val==='customer'?'home':(val==='restaurant'?'overview':'overview');
+      render(); break;
+    case 'home': state.role='customer'; state.view='home'; state.restaurantId=null; render(); break;
+    case 'orders': state.view='orders'; render(); break;
+    case 'open-restaurant': state.view='detail'; state.restaurantId=id; state.menuCat='الكل'; render(); break;
+    case 'category': state.category=val; document.querySelectorAll('#chips .chip').forEach(c=>c.classList.toggle('active',c.dataset.val===val)); renderGrid(); break;
+    case 'menu-cat': state.menuCat=val; document.querySelectorAll('#menu-cats .menu-cat').forEach(c=>c.classList.toggle('active',c.dataset.val===val)); renderMenuItems(); break;
+    case 'focus-search': focusSearch(); break;
+    case 'add': addToCart(id); break;
+    case 'qty': changeQty(id, Number(val)); break;
+    case 'open-cart': $('#drawer').classList.add('open'); $('#overlay').classList.add('open'); break;
+    case 'checkout': closeOverlays(); openModal('checkout-modal'); break;
+    case 'pay-select':
+      document.querySelectorAll('.pay-opt').forEach(p=>p.classList.toggle('sel',p.dataset.val===val)); state.payment=val; break;
+    case 'place-order': {
+      const name=$('#co-name').value.trim(), phone=$('#co-phone').value.trim(), address=$('#co-address').value.trim();
+      if(!name||!phone||!address){ toast('يرجى إكمال بيانات التوصيل'); return; }
+      const names=[...new Set(state.cart.map(i=>i.name))].join('، ');
+      const total=cartTotal()+(cartTotal()>=100?0:15);
+      orders.unshift({ id:'FD-'+Math.floor(2000+Math.random()*8000), rid:'r1', restaurant:'برجر هاوس', customer:name, items:names, total, status:'new', time:'الآن', phone, address, mine:true });
+      state.cart=[]; closeOverlays(); state.view='orders'; render();
+      toast('🎉 تم تأكيد طلبك بنجاح!');
+      break;
+    }
+    case 'nav': state.view=val; render(); break;
+    case 'order-action': {
+      const o=orders.find(x=>x.id===id); if(!o) return;
+      if(val==='accept'){ o.status='preparing'; toast('تم قبول الطلب وتحويله للتحضير'); }
+      if(val==='reject'){ o.status='rejected'; toast('تم رفض الطلب'); }
+      if(val==='advance'){
+        o.status = o.status==='preparing'?'onway':'delivered';
+        toast(o.status==='onway'?'🚀 الطلب خرج للتوصيل':'✅ تم تسليم الطلب');
+      }
+      render(); break;
+    }
+    case 'toggle-item': {
+      const m=menuItems.find(x=>x.id===id); if(m){ m.available=!m.available; render(); toast(m.available?'المنتج متاح الآن':'تم إخفاء المنتج'); }
+      break;
+    }
+    case 'open-product': openModal('product-modal'); break;
+    case 'add-product': {
+      const name=$('#p-name').value.trim(), price=Number($('#p-price').value);
+      if(!name||!price){ toast('أدخل اسم المنتج والسعر'); return; }
+      menuItems.push({ id:'m'+Date.now(), rid:'r1', name, price, img:IMG.burger, emoji:'🍔', cat:$('#p-cat').value.trim()||'الوجبات', desc:$('#p-desc').value.trim()||'منتج جديد', available:true });
+      closeOverlays(); render(); toast('✅ تمت إضافة المنتج للمنيو'); break;
+    }
+    case 'toggle-rest': {
+      const r=adminRestaurants.find(x=>x.id===id); if(r){ r.status=r.status==='active'?'suspended':'active'; render(); toast(r.status==='active'?'تم تفعيل المطعم':'تم إيقاف المطعم'); }
+      break;
+    }
+    case 'request': {
+      const i=joinRequests.findIndex(x=>x.id===id); if(i<0) return;
+      const [j]=joinRequests.splice(i,1);
+      if(val==='approve'){ adminRestaurants.push({ id:'r'+Date.now(), name:j.name, cat:'مطعم جديد', cuisine:j.type, rating:0, reviews:0, time:'30-45 د', fee:0, img:IMG.salad, emoji:'🏪', tag:'جديد', desc:'مطعم انضم حديثًا', owner:j.owner, status:'active' }); toast('✅ تمت الموافقة على انضمام المطعم'); }
+      else toast('تم رفض طلب الانضمام');
+      render(); break;
+    }
+    case 'close-overlays': closeOverlays(); break;
+    case 'tab-soon': toast('هذا التبويب سيُفعل في النسخة الكاملة'); break;
+    case 'edit-soon': toast('سيُضاف نموذج التعديل في النسخة الكاملة'); break;
+    case 'delete-soon': toast('سيُضاف تأكيد الحذف في النسخة الكاملة'); break;
+    case 'toast-save': toast('💾 تم حفظ الإعدادات (تجريبي)'); break;
+  }
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-action]');
+  if(!el) return;
+  if(el.tagName==='A') e.preventDefault();
+  handleAction(el.dataset.action, el.dataset.id, el.dataset.val);
+});
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeOverlays(); });
+
+render();
+</script>
+</body>
+</html>

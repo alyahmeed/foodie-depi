@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Foodie UI Kit — معرض الشاشات الكامل لـ Figma و Figcraft</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ["Cairo", "sans-serif"] } } } };
+  </script>
+</head>
+<body class="bg-[#FFFAF6] text-[#1C1917] font-sans min-h-screen p-8">
+  <div class="max-w-6xl mx-auto space-y-10">
+    <header class="bg-[#1C1917] text-white rounded-[28px] p-8 flex flex-wrap items-center justify-between gap-6">
+      <div class="space-y-2">
+        <span class="inline-flex px-3.5 py-1 rounded-full bg-[#2D1D14] border border-[#F97316] text-[#FDBA74] text-xs font-bold">Foodie Design System • 10 Complete Screens (RTL)</span>
+        <h1 class="text-3xl font-extrabold">معرض واجهات مشروع Foodie (جاهز للعرض والاستيراد على Figma / Figcraft)</h1>
+        <p class="text-sm text-stone-300">كل صفحة مبنية بملف HTML مستقل ومتكامل بنفس الـ Design Tokens وخط Cairo والاتجاه RTL.</p>
+      </div>
+      <div class="text-xs bg-[#292524] border border-stone-700 rounded-2xl p-4 space-y-1.5 max-w-xs">
+        <p class="font-extrabold text-[#FDBA74]">طريقة الرفع على Figma / Figcraft:</p>
+        <p class="text-stone-300">1. شغّل سيرفر محلي داخل مجلد <code dir="ltr">foodie-ui</code> أو افتح أي ملف.</p>
+        <p class="text-stone-300">2. استورده عبر إضافة <code dir="ltr">html.to.design</code> في Figma أو عبر Figcraft.</p>
+      </div>
+    </header>
+
+    <!-- Role 1: Customer & Auth -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-extrabold text-[#EA580C]">1. واجهات العميل والمصادقة (Customer &amp; Auth — 5 شاشات)</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <a href="index.html" class="block bg-white rounded-[20px] border border-[#EBE1D7] p-5 hover:border-[#F97316] hover:shadow-md transition-all">
+          <span class="text-xs font-extrabold text-[#F97316]">01 • Customer Home</span>
+          <h3 class="text-base font-extrabold mt-1">الرئيسية والبحث والفلاتر</h3>
+          <p class="text-xs text-[#78716C] mt-1">هيرو + 6 تصنيفات + 3 فلاتر ذكية + بطاقات المطاعم</p>
+        </a>
+        <a href="02-restaurant-detail.html" class="block bg-white rounded-[20px] border border-[#EBE1D7] p-5 hover:border-[#F97316] hover:shadow-md transition-all">
+          <span class="text-xs font-extrabold text-[#F97316]">02 • Restaurant Detail</span>
+          <h3 class="text-base font-extrabold mt-1">صفحة المطعم ومحدد الفرع</h3>
+          <p class="text-xs text-[#78716C] mt-1">اختيار الفرع + التبويبات + المنيو + السلة الجانبية</p>
+        </a>
+        <a href="03-checkout.html" class="block bg-white rounded-[20px] border border-[#EBE1D7] p-5 hover:border-[#F97316] hover:shadow-md transition-all">
+          <span class="text-xs font-extrabold text-[#F97316]">03 • Checkout</span>
+          <h3 class="text-base font-extrabold mt-1">إتمام الطلب والدفع</h3>
+          <p class="text-xs text-[#78716C] mt-1">بيانات التوصيل + الفرع الأقرب + الدفع + ملخص الطلب</p>
+        </a>
+        <a href="04-my-orders.html" class="block bg-white rounded-[20px] border border-[#EBE1D7] p-5 hover:border-[#F97316] hover:shadow-md transition-all">
+          <span class="text-xs font-extrabold text-[#F97316]">04 • My Orders</span>
+          <h3 class="text-base font-extrabold mt-1">طلباتي والتتبع الحي</h3>
+          <p class="text-xs text-[#78716C] mt-1">شريط الحالة الرباعي RTL + حالة الفارغ Empty State</p>
+        </a>
+        <a href="05-auth-login-register.html" class="block bg-white rounded-[20px] border border-[#EBE1D7] p-5 hover:border-[#F97316] hover:shadow-md transition-all">
+          <span class="text-xs font-extrabold text-[#F97316]">05 • Auth</span>
+          <h3 class="text-base font-extrabold mt-1">تسجيل الدخول وإنشاء الحساب</h3>
+          <p class="text-xs text-[#78716C] mt-1">اختيار الدور RBAC + التحقق Validation</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Role 2: Restaurant Admin -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-extrabold text-[#16A34A]">2. واجهات مدير المطعم والسلسلة (Restaurant Admin — شاشتان)</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <a href="06-restaurant-dashboard.html" class="block bg-white rounded-[20px] border border-[#EBE1D7] p-5 hover:border-[#16A34A] hover:shadow-md transition-all">
+          <span class="text-xs font-extrabold text-[#16A34A]">06 • Restaurant Dashboard</span>
+          <h3 class="text-base font-extrabold mt-1">الإحصائيات والطلبات الواردة</h3>
+          <p class="text-xs text-[#78716C] mt-1">4 بطاقات KPIs + جدول الطلبات بأزرار القبول والرفض</p>
+        </a>
+        <a href="07-restaurant-menu-branches.html" class="block bg-white rounded-[20px] border border-[#EBE1D7] p-5 hover:border-[#16A34A] hover:shadow-md transition-all">
+          <span class="text-xs font-extrabold text-[#16A34A]">07 • Menu CRUD &amp; Branches</span>
+          <h3 class="text-base font-extrabold mt-1">إدارة المنيو وفروع السلسلة</h3>
+          <p class="text-xs text-[#78716C] mt-1">جدول الوجبات + Modal إضافة/تعديل + بطاقات الفروع</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Role 3: Super Admin & White-Label -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-extrabold text-[#4F46E5]">3. واجهات مدير المنصة والـ White-Label (Super Admin — 3 شاشات)</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <a href="08-super-admin-overview.html" class="block bg-white rounded-[20px] border border-[#EBE1D7] p-5 hover:border-[#4F46E5] hover:shadow-md transition-all">
+          <span class="text-xs font-extrabold text-[#4F46E5]">08 • Super Admin Overview</span>
+          <h3 class="text-base font-extrabold mt-1">إحصائيات المنصة وطلبات الانضمام</h3>
+          <p class="text-xs text-[#78716C] mt-1">مؤشرات المنصة + جدول الانضمام + تخصيص الهوية</p>
+        </a>
+        <a href="09-super-admin-management.html" class="block bg-white rounded-[20px] border border-[#EBE1D7] p-5 hover:border-[#4F46E5] hover:shadow-md transition-all">
+          <span class="text-xs font-extrabold text-[#4F46E5]">09 • Platform Management</span>
+          <h3 class="text-base font-extrabold mt-1">إدارة المطاعم والمستخدمين</h3>
+          <p class="text-xs text-[#78716C] mt-1">تفعيل/إيقاف المطاعم + جدول المستخدمين والأدوار</p>
+        </a>
+        <a href="10-whitelabel-themes-showcase.html" class="block bg-white rounded-[20px] border border-[#EBE1D7] p-5 hover:border-[#4F46E5] hover:shadow-md transition-all">
+          <span class="text-xs font-extrabold text-[#4F46E5]">10 • White-Label Showcase</span>
+          <h3 class="text-base font-extrabold mt-1">معرض الـ 3 هويات البصرية</h3>
+          <p class="text-xs text-[#78716C] mt-1">الافتراضي الدافئ + Flat-Green + Dark Gold</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

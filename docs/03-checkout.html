@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Foodie — إتمام الطلب والدفع</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "canvas-cream": "#FFFAF6",
+            "surface-white": "#FFFFFF",
+            "surface-low": "#FAF2EE",
+            "surface-container": "#F4ECE8",
+            "primary": "#9D4300",
+            "primary-container": "#F97316",
+            "primary-fixed": "#FFDBCA",
+            "on-surface": "#1C1917",
+            "muted-grey": "#78716C",
+            "positive-green": "#16A34A",
+            "indigo-brand": "#4F46E5",
+            "line-warm": "#EBE1D7"
+          },
+          fontFamily: { sans: ["Cairo", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-canvas-cream text-on-surface font-sans min-h-screen flex flex-col">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-line-warm">
+    <div class="h-16 max-w-7xl mx-auto px-6 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-primary-container text-white flex items-center justify-center font-extrabold text-lg shadow-sm">F</span>
+          <span class="text-xl font-extrabold text-primary">فودي</span>
+        </a>
+        <div class="hidden md:flex items-center gap-1.5 bg-surface-low px-3.5 py-1.5 rounded-full text-xs font-semibold text-muted-grey">
+          <span class="material-symbols-outlined text-[16px] text-primary-container">location_on</span>
+          <span>التوصيل إلى: المعادي، القاهرة</span>
+        </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-muted-grey">
+        <a href="index.html" class="hover:text-on-surface transition-colors">الرئيسية</a>
+        <a href="02-restaurant-detail.html" class="hover:text-on-surface transition-colors">المطاعم</a>
+        <a href="04-my-orders.html" class="hover:text-on-surface transition-colors">طلباتي</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="04-my-orders.html" class="relative p-2 rounded-full bg-surface-low hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[22px]">shopping_bag</span>
+          <span class="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-primary-container text-white text-[11px] font-bold flex items-center justify-center">2</span>
+        </a>
+        <a href="05-auth-login-register.html" class="px-4 py-2 rounded-xl bg-primary-container text-white text-sm font-bold hover:bg-primary transition-colors">تسجيل الدخول</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8">
+    <!-- Breadcrumb + Title -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-semibold text-muted-grey mb-1.5">
+          <a href="index.html" class="hover:text-primary-container">الرئيسية</a>
+          <span>/</span>
+          <a href="02-restaurant-detail.html" class="hover:text-primary-container">برجر ستيشن</a>
+          <span>/</span>
+          <span class="text-on-surface font-bold">إتمام الطلب</span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-on-surface">إتمام الطلب والدفع</h1>
+      </div>
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EEF2FF] text-indigo-brand text-xs font-bold border border-indigo-200">
+        <span class="material-symbols-outlined text-[18px]">storefront</span>
+        <span>الطلب من: برجر ستيشن — فرع المعادي</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+      <!-- Right Column: Delivery & Payment Form (7 cols) -->
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Delivery Info Card -->
+        <section class="bg-surface-white rounded-[20px] border border-line-warm p-6 shadow-sm space-y-5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-primary-fixed text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">local_shipping</span>
+            </span>
+            <div>
+              <h2 class="text-lg font-extrabold text-on-surface">بيانات التوصيل والفرع</h2>
+              <p class="text-xs text-muted-grey">تأكد من كتابة العنوان بدقة لضمان سرعة التوصيل</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-bold mb-1.5">الاسم الكامل</label>
+              <input type="text" value="أحمد محمود علي" class="w-full px-4 py-3 rounded-xl bg-canvas-cream border border-line-warm text-sm font-semibold focus:outline-none focus:border-primary-container"/>
+            </div>
+            <div>
+              <label class="block text-sm font-bold mb-1.5">رقم الهاتف</label>
+              <input type="tel" dir="ltr" value="01012345678" class="w-full px-4 py-3 rounded-xl bg-canvas-cream border border-line-warm text-sm font-semibold text-right focus:outline-none focus:border-primary-container"/>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold mb-1.5">الفرع الأقرب للتوصيل</label>
+            <select class="w-full px-4 py-3 rounded-xl bg-[#EEF2FF]/60 border border-indigo-200 text-sm font-bold text-indigo-brand focus:outline-none">
+              <option selected>فرع المعادي — شارع 9 (مفتوح الآن • 25 دقيقة)</option>
+              <option>فرع مدينة نصر — عباس العقاد (35 دقيقة)</option>
+              <option>فرع التجمع الخامس — شارع التسعين (40 دقيقة)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold mb-1.5">العنوان بالتفصيل</label>
+            <input type="text" value="18 شارع 9، المعادي، الدور الثالث، شقة 12" class="w-full px-4 py-3 rounded-xl bg-canvas-cream border border-line-warm text-sm font-semibold focus:outline-none focus:border-primary-container"/>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold mb-1.5">ملاحظات للمطعم أو المندوب (اختياري)</label>
+            <textarea rows="2" placeholder="مثال: بدون مخلل، الاتصال عند الوصول..." class="w-full px-4 py-3 rounded-xl bg-canvas-cream border border-line-warm text-sm font-medium focus:outline-none focus:border-primary-container">بدون مخلل في الساندوتش، والاتصال قبل الوصول بـ 5 دقائق</textarea>
+          </div>
+        </section>
+
+        <!-- Payment Method Card -->
+        <section class="bg-surface-white rounded-[20px] border border-line-warm p-6 shadow-sm space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-green-100 text-positive-green flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">payments</span>
+            </span>
+            <div>
+              <h2 class="text-lg font-extrabold text-on-surface">طريقة الدفع</h2>
+              <p class="text-xs text-muted-grey">اختر الوسيلة المناسبة لإتمام الطلب (وضع MVP التجريبي)</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex items-center gap-3 p-4 rounded-2xl border-2 border-primary-container bg-primary-fixed/25 cursor-pointer">
+              <input type="radio" name="pay" checked class="accent-[#F97316] w-4 h-4"/>
+              <span class="material-symbols-outlined text-primary-container text-[24px]">payments</span>
+              <div>
+                <p class="text-sm font-extrabold text-on-surface">نقدًا عند الاستلام</p>
+                <p class="text-xs text-muted-grey">الدفع كاش لمندوب التوصيل</p>
+              </div>
+            </label>
+
+            <label class="flex items-center gap-3 p-4 rounded-2xl border border-line-warm bg-canvas-cream hover:border-primary-container cursor-pointer">
+              <input type="radio" name="pay" class="accent-[#F97316] w-4 h-4"/>
+              <span class="material-symbols-outlined text-indigo-brand text-[24px]">credit_card</span>
+              <div>
+                <p class="text-sm font-extrabold text-on-surface">بطاقة تجريبية</p>
+                <p class="text-xs text-muted-grey">محاكاة دفع إلكتروني فوري</p>
+              </div>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <!-- Left Column: Sticky Order Summary (5 cols) -->
+      <aside class="lg:col-span-5 bg-surface-white rounded-[20px] border border-line-warm p-6 shadow-sm lg:sticky lg:top-24 space-y-5">
+        <div class="flex items-center justify-between pb-4 border-b border-line-warm">
+          <div>
+            <h3 class="text-lg font-extrabold text-on-surface">ملخص الطلب</h3>
+            <p class="text-xs text-muted-grey">برجر ستيشن • فرع المعادي</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-green-100 text-positive-green text-xs font-bold">توصيل 25 دقيقة</span>
+        </div>
+
+        <!-- Single-Restaurant Protection Notice -->
+        <div class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-surface-low text-xs font-semibold text-primary">
+          <span class="material-symbols-outlined text-[18px]">verified_user</span>
+          <span>حماية السلة: هذا الطلب مخصص لمطعم واحد فقط لضمان دقة التوصيل.</span>
+        </div>
+
+        <!-- Cart Items -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-canvas-cream border border-line-warm">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary font-extrabold">2x</div>
+              <div>
+                <p class="text-sm font-extrabold text-on-surface">دبل تشيز برجر</p>
+                <p class="text-xs text-muted-grey">110 ج.م للقطعة</p>
+              </div>
+            </div>
+            <span class="text-sm font-extrabold text-primary">220 ج.م</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-canvas-cream border border-line-warm">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center text-amber-700 font-extrabold">1x</div>
+              <div>
+                <p class="text-sm font-extrabold text-on-surface">بطاطس مقرمشة بالجبنة</p>
+                <p class="text-xs text-muted-grey">55 ج.م للقطعة</p>
+              </div>
+            </div>
+            <span class="text-sm font-extrabold text-primary">55 ج.م</span>
+          </div>
+        </div>
+
+        <!-- Totals -->
+        <div class="pt-4 border-t border-line-warm space-y-2.5 text-sm">
+          <div class="flex justify-between text-muted-grey font-semibold">
+            <span>المجموع الفرعي</span>
+            <span>275 ج.م</span>
+          </div>
+          <div class="flex justify-between text-muted-grey font-semibold">
+            <span>رسوم التوصيل (فرع المعادي)</span>
+            <span>15 ج.م</span>
+          </div>
+          <div class="flex justify-between text-base font-extrabold text-on-surface pt-2 border-t border-line-warm">
+            <span>الإجمالي النهائي</span>
+            <span class="text-primary-container text-xl">290 ج.م</span>
+          </div>
+        </div>
+
+        <a href="04-my-orders.html" class="w-full py-3.5 rounded-xl bg-primary-container hover:bg-primary text-white font-extrabold text-base flex items-center justify-center gap-2 shadow-md transition-colors">
+          <span class="material-symbols-outlined text-[20px]">check_circle</span>
+          <span>تأكيد وإرسال الطلب • 290 ج.م</span>
+        </a>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

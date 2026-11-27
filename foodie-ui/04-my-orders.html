@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Foodie — طلباتي وتتبع الحالة</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "canvas-cream": "#FFFAF6",
+            "surface-white": "#FFFFFF",
+            "surface-low": "#FAF2EE",
+            "primary": "#9D4300",
+            "primary-container": "#F97316",
+            "primary-fixed": "#FFDBCA",
+            "on-surface": "#1C1917",
+            "muted-grey": "#78716C",
+            "positive-green": "#16A34A",
+            "indigo-brand": "#4F46E5",
+            "line-warm": "#EBE1D7"
+          },
+          fontFamily: { sans: ["Cairo", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-canvas-cream text-on-surface font-sans min-h-screen flex flex-col">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-line-warm">
+    <div class="h-16 max-w-7xl mx-auto px-6 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-primary-container text-white flex items-center justify-center font-extrabold text-lg">F</span>
+          <span class="text-xl font-extrabold text-primary">فودي</span>
+        </a>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-muted-grey">
+        <a href="index.html" class="hover:text-on-surface transition-colors">الرئيسية</a>
+        <a href="02-restaurant-detail.html" class="hover:text-on-surface transition-colors">المطاعم</a>
+        <a href="04-my-orders.html" class="text-primary font-extrabold border-b-2 border-primary-container pb-1">طلباتي</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="03-checkout.html" class="relative p-2 rounded-full bg-surface-low hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[22px]">shopping_bag</span>
+          <span class="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-primary-container text-white text-[11px] font-bold flex items-center justify-center">2</span>
+        </a>
+        <a href="05-auth-login-register.html" class="px-4 py-2 rounded-xl bg-primary-container text-white text-sm font-bold">حسابي</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-6 py-8 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-extrabold">طلباتي وتتبع الحالة</h1>
+        <p class="text-sm text-muted-grey mt-1">تابع حالة طلباتك الحالية لحظة بلحظة من المطبخ حتى باب المنزل</p>
+      </div>
+      <div class="flex items-center gap-2 bg-white p-1.5 rounded-full border border-line-warm">
+        <button class="px-4 py-1.5 rounded-full bg-primary-container text-white text-xs font-bold">الكل (2)</button>
+        <button class="px-4 py-1.5 rounded-full text-muted-grey text-xs font-bold hover:text-on-surface">قيد التنفيذ (1)</button>
+        <button class="px-4 py-1.5 rounded-full text-muted-grey text-xs font-bold hover:text-on-surface">مكتملة (1)</button>
+      </div>
+    </div>
+
+    <!-- Active Order Card with 4-step RTL Tracker -->
+    <article class="bg-white rounded-[20px] border-2 border-primary-container/50 p-6 shadow-sm space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-line-warm">
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl bg-primary-fixed flex items-center justify-center text-primary-container">
+            <span class="material-symbols-outlined text-[30px]">lunch_dining</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h2 class="text-lg font-extrabold">برجر ستيشن</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#EEF2FF] text-indigo-brand text-xs font-bold">فرع المعادي</span>
+              <span dir="ltr" class="px-2.5 py-0.5 rounded-full bg-surface-low text-muted-grey text-xs font-bold">#FD-1042</span>
+            </div>
+            <p class="text-xs text-muted-grey mt-1">2× دبل تشيز برجر، 1× بطاطس مقرمشة بالجبنة • اليوم 06:15 م</p>
+          </div>
+        </div>
+        <div class="text-left">
+          <p class="text-xl font-extrabold text-primary-container">290 ج.م</p>
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-primary-container">
+            <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+            <span>قيد التحضير الآن</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- RTL 4-Step Progress Tracker (Right -> Left) -->
+      <div class="grid grid-cols-4 gap-2 relative pt-2">
+        <!-- Step 1: Done -->
+        <div class="flex flex-col items-center text-center gap-2">
+          <div class="w-11 h-11 rounded-full bg-positive-green text-white flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[20px]">check</span>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-extrabold text-positive-green">1. تم الطلب</p>
+            <p class="text-[11px] text-muted-grey">06:15 م</p>
+          </div>
+        </div>
+
+        <!-- Step 2: Active -->
+        <div class="flex flex-col items-center text-center gap-2">
+          <div class="w-11 h-11 rounded-full bg-primary-container text-white flex items-center justify-center ring-4 ring-primary-fixed shadow-sm">
+            <span class="material-symbols-outlined text-[20px]">skillet</span>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-extrabold text-primary-container">2. قيد التحضير</p>
+            <p class="text-[11px] text-muted-grey">بواسطة الشيف</p>
+          </div>
+        </div>
+
+        <!-- Step 3: Pending -->
+        <div class="flex flex-col items-center text-center gap-2 opacity-50">
+          <div class="w-11 h-11 rounded-full bg-surface-container text-muted-grey flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">two_wheeler</span>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-muted-grey">3. في الطريق</p>
+            <p class="text-[11px] text-muted-grey">متوقع 20 د</p>
+          </div>
+        </div>
+
+        <!-- Step 4: Pending -->
+        <div class="flex flex-col items-center text-center gap-2 opacity-50">
+          <div class="w-11 h-11 rounded-full bg-surface-container text-muted-grey flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">home</span>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-muted-grey">4. تم التوصيل</p>
+            <p class="text-[11px] text-muted-grey">باب العميل</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Completed Past Order Card -->
+    <article class="bg-white rounded-[20px] border border-line-warm p-6 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl bg-green-100 text-positive-green flex items-center justify-center">
+            <span class="material-symbols-outlined text-[30px]">eco</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h2 class="text-lg font-extrabold">جرين بول الصحي</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#EEF2FF] text-indigo-brand text-xs font-bold">فرع الزمالك</span>
+              <span dir="ltr" class="px-2.5 py-0.5 rounded-full bg-surface-low text-muted-grey text-xs font-bold">#FD-1038</span>
+            </div>
+            <p class="text-xs text-muted-grey mt-1">1× سلطة كينوا أفوكادو، 1× عصير ديتوكس • أمس 02:30 م</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="text-left">
+            <p class="text-lg font-extrabold text-on-surface">185 ج.م</p>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-green-100 text-positive-green text-xs font-bold">✓ تم التوصيل</span>
+          </div>
+          <a href="02-restaurant-detail.html" class="px-4 py-2 rounded-xl border border-line-warm hover:border-primary-container text-xs font-extrabold transition-colors">إعادة الطلب</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Empty State Preview Card (for UI Kit / Figma States) -->
+    <section class="bg-white rounded-[20px] border border-dashed border-line-warm p-8 text-center space-y-3">
+      <div class="w-14 h-14 rounded-2xl bg-surface-low text-muted-grey mx-auto flex items-center justify-center">
+        <span class="material-symbols-outlined text-[28px]">receipt_long</span>
+      </div>
+      <h3 class="text-base font-extrabold text-on-surface">حالة الفارغ (Empty State Preview)</h3>
+      <p class="text-xs text-muted-grey max-w-md mx-auto">لا توجد طلبات ملغاة في حسابك حاليًا. يمكنك تصفح المطاعم القريبة وطلب وجبتك المفضلة الآن.</p>
+      <a href="index.html" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-primary-container text-white text-xs font-extrabold">تصفح المطاعم</a>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Foodie — إدارة المنيو والفروع (Restaurant Admin)</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "canvas-cream": "#FFFAF6",
+            "primary": "#9D4300",
+            "primary-container": "#F97316",
+            "primary-fixed": "#FFDBCA",
+            "on-surface": "#1C1917",
+            "muted-grey": "#78716C",
+            "positive-green": "#16A34A",
+            "indigo-brand": "#4F46E5",
+            "line-warm": "#EBE1D7"
+          },
+          fontFamily: { sans: ["Cairo", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-canvas-cream text-on-surface font-sans min-h-screen">
+  <!-- Right RTL Sidebar -->
+  <aside class="fixed right-0 top-0 h-full w-64 bg-[#1C1917] text-white z-50 flex flex-col pt-6 pb-8">
+    <div class="px-6 mb-8 flex items-center gap-3">
+      <span class="w-9 h-9 rounded-xl bg-primary-container text-white flex items-center justify-center font-extrabold text-lg">F</span>
+      <span class="text-lg font-extrabold">فودي • الإدارة</span>
+    </div>
+    <nav class="flex-1 px-4 space-y-1.5">
+      <div class="px-3 py-1.5 text-[11px] font-bold text-stone-400">إدارة المطعم والسلسلة</div>
+      <a href="06-restaurant-dashboard.html" class="flex items-center justify-between px-4 py-2.5 rounded-xl text-stone-200 hover:bg-stone-800 text-sm font-semibold">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>الطلبات الواردة</span></span>
+        <span class="px-2 py-0.5 rounded-full bg-primary-container text-white text-[11px] font-bold">4</span>
+      </a>
+      <a href="07-restaurant-menu-branches.html" class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-primary-container text-white text-sm font-bold">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[20px]">restaurant_menu</span><span>إدارة المنيو</span></span>
+      </a>
+      <a href="#branches" class="flex items-center justify-between px-4 py-2.5 rounded-xl text-stone-200 hover:bg-stone-800 text-sm font-semibold">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[20px]">storefront</span><span>الفروع والإعدادات</span></span>
+      </a>
+      <div class="mt-6 pt-4 border-t border-white/10">
+        <a href="screens-gallery.html" class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-stone-400 hover:text-white hover:bg-stone-800 text-sm font-semibold">
+          <span class="material-symbols-outlined text-[20px]">grid_view</span><span>كل شاشات المشروع</span>
+        </a>
+      </div>
+    </nav>
+  </aside>
+
+  <div class="pr-64">
+    <header class="sticky top-0 h-16 bg-white/90 backdrop-blur-xl border-b border-line-warm px-8 flex items-center justify-between z-40">
+      <h1 class="text-lg font-extrabold">برجر ستيشن — إدارة المنيو والفروع</h1>
+      <button class="px-4 py-2 rounded-xl bg-primary-container text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
+        <span class="material-symbols-outlined text-[18px]">add</span>
+        <span>إضافة وجبة جديدة</span>
+      </button>
+    </header>
+
+    <main class="p-8 space-y-8 max-w-7xl mx-auto">
+      <!-- Section 1: Menu Management CRUD + Add/Edit Modal Preview -->
+      <section class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <!-- Menu Items List (8 cols) -->
+        <div class="xl:col-span-8 bg-white rounded-[20px] border border-line-warm p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-extrabold">قائمة الطعام (Menu CRUD)</h2>
+              <p class="text-xs text-muted-grey mt-0.5">إضافة، تعديل، حذف، وتبديل توفر الوجبات فورًا</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-primary-container text-white text-xs font-bold">الكل (32)</span>
+              <span class="px-3 py-1 rounded-full bg-surface-low text-muted-grey text-xs font-bold">برجر</span>
+              <span class="px-3 py-1 rounded-full bg-surface-low text-muted-grey text-xs font-bold">مقبلات</span>
+              <span class="px-3 py-1 rounded-full bg-surface-low text-muted-grey text-xs font-bold">مشروبات</span>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Row 1 -->
+            <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-canvas-cream border border-line-warm">
+              <div class="flex items-center gap-3.5">
+                <div class="w-14 h-14 rounded-xl bg-primary-fixed text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[28px]">lunch_dining</span>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <p class="text-sm font-extrabold">دبل تشيز برجر</p>
+                    <span class="px-2 py-0.5 rounded-full bg-white border border-line-warm text-[11px] font-bold text-muted-grey">برجر</span>
+                  </div>
+                  <p class="text-xs font-extrabold text-primary-container mt-1">110 ج.م</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="px-3 py-1 rounded-full bg-green-100 text-positive-green text-xs font-bold">متاح</span>
+                <button class="p-2 rounded-lg bg-white border border-line-warm text-muted-grey hover:text-primary-container"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+                <button class="p-2 rounded-lg bg-red-50 border border-red-200 text-red-600"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+              </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-canvas-cream border border-line-warm">
+              <div class="flex items-center gap-3.5">
+                <div class="w-14 h-14 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[28px]">fastfood</span>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <p class="text-sm font-extrabold">بطاطس مقرمشة بالجبنة</p>
+                    <span class="px-2 py-0.5 rounded-full bg-white border border-line-warm text-[11px] font-bold text-muted-grey">مقبلات</span>
+                  </div>
+                  <p class="text-xs font-extrabold text-primary-container mt-1">55 ج.م</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="px-3 py-1 rounded-full bg-green-100 text-positive-green text-xs font-bold">متاح</span>
+                <button class="p-2 rounded-lg bg-white border border-line-warm text-muted-grey hover:text-primary-container"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+                <button class="p-2 rounded-lg bg-red-50 border border-red-200 text-red-600"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+              </div>
+            </div>
+
+            <!-- Row 3 (Unavailable) -->
+            <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-canvas-cream border border-line-warm opacity-75">
+              <div class="flex items-center gap-3.5">
+                <div class="w-14 h-14 rounded-xl bg-stone-200 text-stone-600 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[28px]">local_cafe</span>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <p class="text-sm font-extrabold">ميلك شيك فانيليا</p>
+                    <span class="px-2 py-0.5 rounded-full bg-white border border-line-warm text-[11px] font-bold text-muted-grey">مشروبات</span>
+                  </div>
+                  <p class="text-xs font-extrabold text-muted-grey mt-1">65 ج.م</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="px-3 py-1 rounded-full bg-stone-200 text-stone-600 text-xs font-bold">غير متاح</span>
+                <button class="p-2 rounded-lg bg-white border border-line-warm text-muted-grey hover:text-primary-container"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+                <button class="p-2 rounded-lg bg-red-50 border border-red-200 text-red-600"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add/Edit Dish Modal Card Preview (4 cols) -->
+        <div class="xl:col-span-4 bg-white rounded-[20px] border-2 border-primary-container/40 p-6 shadow-md space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-line-warm">
+            <h3 class="text-base font-extrabold">نموذج إضافة / تعديل وجبة</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary text-[11px] font-bold">Modal</span>
+          </div>
+          <div class="space-y-3 text-sm">
+            <div>
+              <label class="block text-xs font-bold mb-1">اسم الوجبة</label>
+              <input type="text" value="سماش برجر ترافل" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas-cream border border-line-warm text-xs font-bold"/>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold mb-1">السعر (ج.م)</label>
+                <input type="number" value="165" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas-cream border border-line-warm text-xs font-bold"/>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">التصنيف</label>
+                <select class="w-full px-3 py-2.5 rounded-xl bg-canvas-cream border border-line-warm text-xs font-bold">
+                  <option>برجر</option>
+                  <option>مقبلات</option>
+                  <option>مشروبات</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">رابط الصورة</label>
+              <input type="text" dir="ltr" value="https://images.unsplash.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-canvas-cream border border-line-warm text-xs font-medium text-right"/>
+            </div>
+            <label class="flex items-center justify-between p-3 rounded-xl bg-green-50 border border-green-200 cursor-pointer">
+              <span class="text-xs font-extrabold text-positive-green">الوجبة متاحة للطلب الآن</span>
+              <input type="checkbox" checked class="accent-[#16A34A] w-4 h-4"/>
+            </label>
+            <button class="w-full py-2.5 rounded-xl bg-primary-container text-white text-xs font-extrabold">حفظ الوجبة</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Chain Multi-Branch Manager -->
+      <section id="branches" class="bg-white rounded-[20px] border border-line-warm p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold">إدارة فروع السلسلة وإعدادات المطعم</h2>
+            <p class="text-xs text-muted-grey mt-0.5">التحكم في ساعات العمل وحالة كل فرع (مفتوح / مغلق)</p>
+          </div>
+          <button class="px-4 py-2 rounded-xl bg-[#EEF2FF] text-indigo-brand text-xs font-extrabold border border-indigo-200">+ إضافة فرع جديد</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="p-5 rounded-2xl bg-canvas-cream border border-line-warm space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-base">فرع المعادي</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-green-100 text-positive-green text-xs font-bold">مفتوح الآن</span>
+            </div>
+            <p class="text-xs text-muted-grey">18 شارع 9، المعادي • 10 ص – 2 ص</p>
+            <div class="flex items-center justify-between text-xs pt-2 border-t border-line-warm">
+              <span class="font-bold text-on-surface">18 طلب • 3,420 ج.م</span>
+              <a href="06-restaurant-dashboard.html" class="font-extrabold text-primary-container">عرض الطلبات ←</a>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-canvas-cream border border-line-warm space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-base">فرع مدينة نصر</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-green-100 text-positive-green text-xs font-bold">مفتوح الآن</span>
+            </div>
+            <p class="text-xs text-muted-grey">42 عباس العقاد • 11 ص – 3 ص</p>
+            <div class="flex items-center justify-between text-xs pt-2 border-t border-line-warm">
+              <span class="font-bold text-on-surface">15 طلب • 2,520 ج.م</span>
+              <a href="06-restaurant-dashboard.html" class="font-extrabold text-primary-container">عرض الطلبات ←</a>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-canvas-cream border border-line-warm space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-base">فرع التجمع الخامس</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-stone-200 text-stone-700 text-xs font-bold">مغلق حاليًا</span>
+            </div>
+            <p class="text-xs text-muted-grey">شارع التسعين الجنوبي • 12 ظ – 1 ص</p>
+            <div class="flex items-center justify-between text-xs pt-2 border-t border-line-warm">
+              <span class="font-bold text-muted-grey">0 طلبات • 0 ج.م</span>
+              <a href="06-restaurant-dashboard.html" class="font-extrabold text-primary-container">عرض الطلبات ←</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

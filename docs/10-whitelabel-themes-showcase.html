@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Foodie — معرض ثيمات White-Label (CSS Variables)</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ["Cairo", "sans-serif"] } } } };
+  </script>
+</head>
+<body class="bg-[#FFFAF6] text-[#1C1917] font-sans min-h-screen p-8">
+  <div class="max-w-7xl mx-auto space-y-8">
+    <header class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#EBE1D7]">
+      <div>
+        <span class="inline-flex px-3 py-1 rounded-full bg-[#EEF2FF] text-[#4F46E5] text-xs font-extrabold mb-2">CSS Variables + BrandContext</span>
+        <h1 class="text-2xl md:text-3xl font-extrabold">3 هويات بصرية تعمل على نفس الكود (White-Label Themes)</h1>
+      </div>
+      <a href="index.html" class="px-4 py-2.5 rounded-xl bg-[#1C1917] text-white text-xs font-bold">العودة للموقع ←</a>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+      <!-- Theme 1: Default Warm Marketplace -->
+      <section class="bg-white rounded-[24px] border-2 border-[#F97316] p-6 shadow-sm space-y-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold">1. الافتراضي الدافئ</h2>
+            <p class="text-xs font-bold text-[#F97316]">سوق Foodie العام</p>
+          </div>
+          <div class="flex gap-1.5">
+            <span class="w-6 h-6 rounded-full bg-[#F97316] border border-black/10"></span>
+            <span class="w-6 h-6 rounded-full bg-[#FFFAF6] border border-black/10"></span>
+          </div>
+        </div>
+        <!-- Mobile Frame -->
+        <div class="bg-[#FFFAF6] rounded-[24px] border border-[#EBE1D7] p-4 space-y-3.5">
+          <div class="bg-[#F97316] text-white rounded-2xl p-3.5 flex items-center justify-between">
+            <span class="font-extrabold text-sm">فودي • Foodie</span>
+            <span class="text-xs bg-white/20 px-2.5 py-0.5 rounded-full">المعادي</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="px-3 py-1 rounded-full bg-[#F97316] text-white text-[11px] font-bold">برجر</span>
+            <span class="px-3 py-1 rounded-full bg-white border border-[#EBE1D7] text-[11px] font-bold">بيتزا</span>
+            <span class="px-3 py-1 rounded-full bg-white border border-[#EBE1D7] text-[11px] font-bold">صحي</span>
+          </div>
+          <div class="bg-white rounded-[18px] p-3.5 border border-[#EBE1D7] shadow-sm space-y-2">
+            <div class="h-24 rounded-xl bg-[#FFEDD5] flex items-center justify-center text-3xl">🍔</div>
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-sm">برجر ستيشن</span>
+              <span class="text-xs font-bold text-[#16A34A]">4.8 ★</span>
+            </div>
+            <button class="w-full py-2 rounded-xl bg-[#F97316] text-white text-xs font-extrabold">اطلب الآن</button>
+          </div>
+        </div>
+        <p class="text-xs text-[#57534E] font-semibold">برتقالي <span dir="ltr">#F97316</span> + كريمي <span dir="ltr">#FFFAF6</span></p>
+      </section>
+
+      <!-- Theme 2: Flat-Green Healthy Chain -->
+      <section class="bg-white rounded-[24px] border-2 border-[#16A34A] p-6 shadow-sm space-y-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold">2. الأخضر النظيف (Flat-Green)</h2>
+            <p class="text-xs font-bold text-[#16A34A]">سلسلة أكل صحي</p>
+          </div>
+          <div class="flex gap-1.5">
+            <span class="w-6 h-6 rounded-full bg-[#16A34A] border border-black/10"></span>
+            <span class="w-6 h-6 rounded-full bg-white border border-black/20"></span>
+          </div>
+        </div>
+        <div class="bg-white rounded-[24px] border border-slate-200 p-4 space-y-3.5">
+          <div class="bg-[#16A34A] text-white rounded-2xl p-3.5 flex items-center justify-between">
+            <span class="font-extrabold text-sm">جرين بول • فروعنا</span>
+            <span class="text-xs bg-white/20 px-2.5 py-0.5 rounded-full">مفتوح</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="px-3 py-1 rounded-full bg-[#16A34A] text-white text-[11px] font-bold">سلطات</span>
+            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold">بروتين</span>
+            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold">عصائر</span>
+          </div>
+          <div class="bg-slate-50 rounded-[18px] p-3.5 border border-slate-200 space-y-2">
+            <div class="h-24 rounded-xl bg-[#DCFCE7] flex items-center justify-center text-3xl">🥗</div>
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-sm text-slate-900">سلطة كينوا أفوكادو</span>
+              <span class="text-xs font-bold text-[#16A34A]">125 ج.م</span>
+            </div>
+            <button class="w-full py-2 rounded-xl bg-[#16A34A] text-white text-xs font-extrabold">+ أضف للسلة</button>
+          </div>
+        </div>
+        <p class="text-xs text-[#57534E] font-semibold">أخضر <span dir="ltr">#16A34A</span> + أبيض <span dir="ltr">#FFFFFF</span></p>
+      </section>
+
+      <!-- Theme 3: Dark Gold Luxury Grill Chain -->
+      <section class="bg-white rounded-[24px] border-2 border-[#1C1917] p-6 shadow-sm space-y-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold">3. الداكن الفاخر (Dark Gold)</h2>
+            <p class="text-xs font-bold text-[#B45309]">سلسلة مشويات / برجر فاخرة</p>
+          </div>
+          <div class="flex gap-1.5">
+            <span class="w-6 h-6 rounded-full bg-[#121212] border border-black/10"></span>
+            <span class="w-6 h-6 rounded-full bg-[#EAB308] border border-black/10"></span>
+          </div>
+        </div>
+        <div class="bg-[#121212] text-white rounded-[24px] border border-neutral-800 p-4 space-y-3.5">
+          <div class="bg-[#1E1E1E] border border-neutral-700 rounded-2xl p-3.5 flex items-center justify-between">
+            <span class="font-extrabold text-sm text-[#EAB308]">جريل رويال • VIP</span>
+            <span class="text-xs bg-[#EAB308]/20 text-[#EAB308] px-2.5 py-0.5 rounded-full">التجمع</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="px-3 py-1 rounded-full bg-[#EAB308] text-[#121212] text-[11px] font-extrabold">ستيك</span>
+            <span class="px-3 py-1 rounded-full bg-[#262626] text-neutral-300 text-[11px] font-bold">واغيو</span>
+            <span class="px-3 py-1 rounded-full bg-[#262626] text-neutral-300 text-[11px] font-bold">مشويات</span>
+          </div>
+          <div class="bg-[#1F1F1F] rounded-[18px] p-3.5 border border-neutral-700 space-y-2">
+            <div class="h-24 rounded-xl bg-[#2E2510] flex items-center justify-center text-3xl">🥩</div>
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-sm">ريب آي ستيك فاخر</span>
+              <span class="text-xs font-bold text-[#EAB308]">490 ج.م</span>
+            </div>
+            <button class="w-full py-2 rounded-xl bg-[#EAB308] text-[#121212] text-xs font-extrabold">تأكيد الطلب</button>
+          </div>
+        </div>
+        <p class="text-xs text-[#57534E] font-semibold">داكن <span dir="ltr">#121212</span> + ذهبي <span dir="ltr">#EAB308</span></p>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

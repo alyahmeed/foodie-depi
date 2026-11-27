@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head><title>Foodie — الرئيسية واكتشاف المطاعم</title><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"muted-grey":"#78716C","inverse-surface":"#33302d","surface-container-highest":"#e9e1dd","error":"#ba1a1a","on-error":"#ffffff","primary":"#9d4300","tertiary-fixed":"#cde5ff","surface-white":"#FFFFFF","secondary":"#006e2d","on-secondary-fixed-variant":"#005320","tertiary":"#006398","on-surface-variant":"#584237","outline-variant":"#e0c0b1","on-tertiary-fixed":"#001d32","on-primary-fixed":"#341100","surface":"#fff8f5","on-primary":"#ffffff","on-tertiary-fixed-variant":"#004b74","secondary-fixed":"#7ffc97","canvas-cream":"#FFFAF6","on-secondary-fixed":"#002109","on-primary-fixed-variant":"#783200","positive-green":"#16A34A","on-secondary":"#ffffff","on-background":"#1e1b19","on-error-container":"#93000a","background":"#fff8f5","outline":"#8c7164","surface-container-lowest":"#ffffff","on-secondary-container":"#007230","on-primary-container":"#582200","surface-variant":"#e9e1dd","surface-container":"#f4ece8","surface-container-high":"#eee7e3","error-container":"#ffdad6","tertiary-fixed-dim":"#93ccff","surface-dim":"#e0d8d5","primary-fixed":"#ffdbca","surface-tint":"#9d4300","on-tertiary":"#ffffff","inverse-primary":"#ffb690","secondary-fixed-dim":"#62df7d","inverse-on-surface":"#f7efeb","primary-fixed-dim":"#ffb690","surface-container-low":"#faf2ee","secondary-container":"#7cf994","tertiary-container":"#00a2f4","on-surface":"#1e1b19","primary-container":"#f97316","surface-bright":"#fff8f5","on-tertiary-container":"#003554"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-lg":"1.5rem","space-xs":"0.25rem","space-xl":"2rem","space-sm":"0.5rem","space-md":"1rem","gutter":"1.25rem","margin":"1.5rem"},"fontFamily":{"title-lg":["Cairo"],"label-lg":["Cairo"],"headline-lg-mobile":["Cairo"],"headline-sm":["Cairo"],"display-lg-mobile":["Cairo"],"headline-lg":["Cairo"],"body-md":["Cairo"],"label-sm":["Cairo"],"display-lg":["Cairo"],"headline-md":["Cairo"],"label-md":["Cairo"],"title-md":["Cairo"],"body-lg":["Cairo"]},"fontSize":{"title-lg":["18px",{"lineHeight":"26px","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"700"}],"headline-lg-mobile":["24px",{"lineHeight":"34px","fontWeight":"800"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"800"}],"display-lg-mobile":["28px",{"lineHeight":"38px","fontWeight":"800"}],"headline-lg":["32px",{"lineHeight":"44px","fontWeight":"800"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"500"}],"label-sm":["11px",{"lineHeight":"16px","fontWeight":"500"}],"display-lg":["36px",{"lineHeight":"48px","fontWeight":"800"}],"headline-md":["24px",{"lineHeight":"34px","fontWeight":"800"}],"label-md":["12px",{"lineHeight":"18px","fontWeight":"500"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"500"}]}}}};</script></head><body class="bg-canvas-cream font-body-md text-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-md"><a class="flex items-center gap-space-sm" data-path="customer-homepage" href="index.html"><img alt="Foodie Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQnbk52lIjs9Rum-RBRQTja9jIJJqZRnc7z3t736fwyUtbNqSlJIjmG7LllwXYcl4T2dZh00imzhFKuCoEXEmLjar9YjIN6fFlEC2A1d-4IBwsklVdmu9ozP7Ac7Nj4kBo0kJDtIaA7j1Y63uWEq1EeuOy5FFsDnQobh2J1ZkjOCRWe3D6WkWNjDctn3NSYwY_rY36gStYiDtkPwaawxsESKB_RH3RG9WnQQlMJbU"/><span class="font-title-lg text-title-lg text-primary">فودي</span></a><button class="hidden md:flex items-center gap-space-xs bg-surface-container-low hover:bg-surface-container px-space-md py-space-sm rounded-full text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[18px] text-primary-container">location_on</span><span class="font-label-md text-label-md">التوصيل إلى: المعادي، القاهرة</span><span class="material-symbols-outlined text-[16px]">expand_more</span></button></div><nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="text-primary font-bold"><a aria-current="page" class="transition-colors text-primary font-bold" data-path="customer-homepage" href="index.html">الرئيسية</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="restaurant-detail" href="02-restaurant-detail.html">المطاعم</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="checkout-orders" href="04-my-orders.html">طلباتي</a></nav><div class="flex items-center gap-space-md"><a class="relative p-space-sm rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface transition-colors" data-path="checkout-orders" href="04-my-orders.html"><span class="material-symbols-outlined text-[22px]">shopping_bag</span><span class="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm flex items-center justify-center">2</span></a><div class="hidden xl:flex items-center gap-1 bg-surface-container-low border border-[#EBE1D7] p-1 rounded-full text-xs font-bold"><span class="px-3 py-1 rounded-full bg-primary-container text-white">العميل</span><a href="06-restaurant-dashboard.html" class="px-3 py-1 rounded-full text-muted-grey hover:text-on-surface">مدير المطعم</a><a href="08-super-admin-overview.html" class="px-3 py-1 rounded-full text-muted-grey hover:text-[#4F46E5]">صاحب السلسلة</a></div><button class="hidden sm:inline-flex items-center justify-center px-space-md py-space-sm rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors" type="button" onclick="location.href='05-auth-login-register.html'">تسجيل الدخول</button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-canvas-cream"><div class="flex flex-col w-full">
+<!-- Warm Hero Section -->
+<section class="relative w-full overflow-hidden bg-surface-container-low/60 pb-space-xl pt-space-lg">
+<div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-primary-container/10 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-secondary-container/20 blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-margin relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+<!-- Text & Search Column -->
+<div class="lg:col-span-7 flex flex-col items-start gap-space-lg">
+<div class="inline-flex items-center gap-space-xs bg-surface-white px-space-md py-space-xs rounded-full shadow-sm">
+<span class="w-2 h-2 rounded-full bg-positive-green animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">أكثر من 120 مطعم وسلسلة في المعادي جاهزة للتوصيل الآن</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface leading-tight">
+            اطلب أكلك المفضل من أحسن المطاعم والسلاسل
+          </h1>
+<p class="font-body-lg text-body-lg text-muted-grey max-w-2xl">
+            استمتع بأشهى الوجبات الطازجة من مطاعمك المحلية وسلاسلك المفضلة، تصلك ساخنة وفي أسرع وقت أينما كنت.
+          </p>
+<!-- Search Bar -->
+<form class="w-full max-w-2xl bg-surface-white p-space-xs rounded-full shadow-md flex items-center gap-space-sm transition-shadow focus-within:shadow-xl" id="hero-search-form">
+<div class="flex items-center justify-center pr-space-md text-muted-grey">
+<span class="material-symbols-outlined text-[22px]">search</span>
+</div>
+<input class="w-full bg-transparent py-space-sm px-space-xs font-body-md text-body-md text-on-surface placeholder:text-muted-grey focus:outline-none" id="restaurant-search-input" placeholder="ابحث باسم المطعم، السلسلة، أو الوجبة..." type="text"/>
+<button class="shrink-0 bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg px-space-xl py-space-sm rounded-full transition-colors cursor-pointer" type="submit">
+              بحث
+            </button>
+</form>
+<!-- Quick Stats -->
+<div class="flex flex-wrap items-center gap-space-lg pt-space-xs text-muted-grey font-label-md text-label-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-primary-container">bolt</span>
+<span>متوسط التوصيل 25 دقيقة</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-positive-green">verified</span>
+<span>أسعار المطاعم الأصلية</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-primary-container">local_offer</span>
+<span>عروض حصرية يوميًا</span>
+</div>
+</div>
+</div>
+<!-- Hero Visual Collage -->
+<div class="lg:col-span-5 relative hidden lg:block">
+<div class="relative rounded-[24px] overflow-hidden shadow-xl aspect-[4/3] bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Overhead flat-lay food photography of a gourmet burger with melted cheddar cheese, crispy golden fries, artisan wood-fired pizza slices, and fresh sushi rolls on a warm cream marble table, soft natural morning sunlight, appetizing vibrant colors, editorial food styling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbZYKKU5nSs3m2os98TmAJy6jmSLJyqg-j34RXU8rD8gaHPMHQ7s-IIratGiJ0zn-plIhkhmJvphdo40H05LzzaxpLZDzmdLK1bYt6LtuW82bdmGO-9ILlxu-9veEfndJI_GdKncRktLbRBuxnBpU1aOuPjavY1C8G1mtPDxJjS9DS_FZv87wYihL48qYGADJZ6hQgYr8kVCfAgx895jSA8mKBn97eFhXEE452SpI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/40 via-transparent to-transparent"></div>
+<div class="absolute bottom-space-md right-space-md left-space-md bg-surface-white/95 backdrop-blur-md p-space-md rounded-xl shadow-lg flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">local_fire_department</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">عرض اليوم الساخن</div>
+<div class="font-label-md text-label-md text-muted-grey">خصم 25% على أول طلب من برجر ستيشن</div>
+</div>
+</div>
+<span class="bg-positive-green/10 text-positive-green font-label-lg text-label-lg px-space-sm py-space-xs rounded-full">متاح الآن</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Categories & Filters Section -->
+<section class="max-w-7xl mx-auto px-margin w-full pt-space-xl">
+<!-- 6 Horizontal Food Category Pills -->
+<div class="flex items-center justify-between mb-space-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">تصفح حسب التصنيف</h2>
+<span class="font-label-md text-label-md text-muted-grey">اختر المذاق الذي تفضله</span>
+</div>
+<div class="flex items-center gap-space-sm overflow-x-auto pb-space-sm" id="category-pills">
+<button class="category-pill shrink-0 flex items-center gap-space-xs px-space-lg py-space-sm rounded-full bg-primary-container text-on-primary font-label-lg text-label-lg shadow-sm transition-all cursor-pointer" data-category="برجر" type="button">
+<span class="material-symbols-outlined text-[18px]">lunch_dining</span>
+<span>برجر</span>
+</button>
+<button class="category-pill shrink-0 flex items-center gap-space-xs px-space-lg py-space-sm rounded-full bg-surface-white text-on-surface font-label-lg text-label-lg shadow-sm hover:bg-surface-container-low transition-all cursor-pointer" data-category="بيتزا" type="button">
+<span class="material-symbols-outlined text-[18px]">local_pizza</span>
+<span>بيتزا</span>
+</button>
+<button class="category-pill shrink-0 flex items-center gap-space-xs px-space-lg py-space-sm rounded-full bg-surface-white text-on-surface font-label-lg text-label-lg shadow-sm hover:bg-surface-container-low transition-all cursor-pointer" data-category="سوشي" type="button">
+<span class="material-symbols-outlined text-[18px]">set_meal</span>
+<span>سوشي</span>
+</button>
+<button class="category-pill shrink-0 flex items-center gap-space-xs px-space-lg py-space-sm rounded-full bg-surface-white text-on-surface font-label-lg text-label-lg shadow-sm hover:bg-surface-container-low transition-all cursor-pointer" data-category="حلويات" type="button">
+<span class="material-symbols-outlined text-[18px]">cake</span>
+<span>حلويات</span>
+</button>
+<button class="category-pill shrink-0 flex items-center gap-space-xs px-space-lg py-space-sm rounded-full bg-surface-white text-on-surface font-label-lg text-label-lg shadow-sm hover:bg-surface-container-low transition-all cursor-pointer" data-category="مشويات" type="button">
+<span class="material-symbols-outlined text-[18px]">outdoor_grill</span>
+<span>مشويات</span>
+</button>
+<button class="category-pill shrink-0 flex items-center gap-space-xs px-space-lg py-space-sm rounded-full bg-surface-white text-on-surface font-label-lg text-label-lg shadow-sm hover:bg-surface-container-low transition-all cursor-pointer" data-category="صحي" type="button">
+<span class="material-symbols-outlined text-[18px]">eco</span>
+<span>صحي</span>
+</button>
+</div>
+<!-- 3 Filter Chips + Results Count -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md mt-space-lg pb-space-md">
+<div class="flex flex-wrap items-center gap-space-sm" id="filter-chips">
+<button class="filter-chip flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-primary-container text-on-primary font-label-md text-label-md shadow-sm transition-all cursor-pointer" data-filter="top-rated" type="button">
+<span class="material-symbols-outlined text-[16px]">star</span>
+<span>الأعلى تقييمًا</span>
+</button>
+<button class="filter-chip flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-white text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-container-low transition-all cursor-pointer" data-filter="fastest" type="button">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>الأسرع توصيلًا</span>
+</button>
+<button class="filter-chip flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-white text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-container-low transition-all cursor-pointer" data-filter="free-delivery" type="button">
+<span class="material-symbols-outlined text-[16px]">local_shipping</span>
+<span>توصيل مجاني فقط</span>
+</button>
+</div>
+<div class="font-body-md text-body-md text-muted-grey">
+        عرض <span class="font-title-md text-on-surface" id="results-count">6</span> مطاعم وسلاسل مميزة
+      </div>
+</div>
+</section>
+<!-- 3-Column Restaurant & Chains Grid -->
+<section class="max-w-7xl mx-auto px-margin w-full pb-space-xl">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter" id="restaurants-grid">
+<!-- Card 1: برجر ستيشن -->
+<a class="restaurant-card group bg-surface-white rounded-[20px] shadow-[0_4px_20px_-2px_rgba(28,25,23,0.06)] hover:shadow-[0_10px_28px_-4px_rgba(28,25,23,0.1)] hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col" data-category="برجر" data-free="false" data-name="برجر ستيشن" data-path="restaurant-detail" data-rating="4.8" data-time="25" href="#">
+<div class="relative aspect-[16/10] w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Close-up appetizing gourmet double smash burger with melted cheddar cheese, caramelized onions, crisp lettuce, and brioche bun on a rustic wooden board, warm restaurant lighting, shallow depth of field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdfH87Avbs3vRcbwQTGeIdZey4Y_LdRjPeP6NhiEMIsPYT305vsX2Ck2M-UNxX6SKdFYxhkD0ooXEHTFnU8Woy2SYS5OYjXBiOyGwyU_YtPlYd1RlzINAWx2ZcKfRntMD9uFUXFOdVqqYfm9J2TmGPypPzdxhcms7mAlSc65dL61lA1O1bQFE9_Wt6x9lOK83J4at3xhb9D35exzFvO3qg5qoDrJLyvdz08bYZCYc"/>
+<div class="absolute top-space-md right-space-md bg-primary-container text-on-primary font-label-md text-label-md px-space-md py-space-xs rounded-full shadow-sm">
+            الأكثر طلبًا
+          </div>
+<div class="absolute top-space-md left-space-md bg-surface-white/95 backdrop-blur-sm text-on-surface font-label-md text-label-md px-space-sm py-space-xs rounded-full shadow-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[14px] text-primary-container">storefront</span>
+<span>3 فروع</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div>
+<div class="flex items-start justify-between gap-space-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">برجر ستيشن</h3>
+<div class="shrink-0 flex items-center gap-space-xs bg-positive-green/10 text-positive-green px-space-sm py-space-xs rounded-full font-label-lg text-label-lg">
+<span>4.8</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-muted-grey mt-space-xs truncate">برجر أمريكي • بطاطس مقرمشة • مشروبات</p>
+</div>
+<div class="flex items-center justify-between pt-space-sm bg-surface-container-low/50 -mx-space-md -mb-space-md px-space-md py-space-sm">
+<div class="flex items-center gap-space-xs text-muted-grey font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-primary-container">schedule</span>
+<span>25 دقيقة</span>
+</div>
+<div class="font-label-lg text-label-lg text-on-surface">
+              التوصيل: 15 ج.م
+            </div>
+</div>
+</div>
+</a>
+<!-- Card 2: بيتزا هت -->
+<a class="restaurant-card group bg-surface-white rounded-[20px] shadow-[0_4px_20px_-2px_rgba(28,25,23,0.06)] hover:shadow-[0_10px_28px_-4px_rgba(28,25,23,0.1)] hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col" data-category="بيتزا" data-free="true" data-name="بيتزا هت" data-path="restaurant-detail" data-rating="4.7" data-time="30" href="#">
+<div class="relative aspect-[16/10] w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Hot freshly baked pepperoni and mozzarella pan pizza with golden crispy crust and fresh basil leaves, cheese pull moment, warm appetizing studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDiucY2eJ-E2Mazs7BAf2nQTGGn5KuONf1bsMQHbh_6D2dj8Uto4hxpK45demm2A65sfmURFINoX1OkjGb9AFp-7SE-ikTRsJIe_rJTQNgleA6k9DXriyrXGyeovAf3JdYLojJ636nympuVTK-a_MJziBqG3PS42wddqBbYsZShx_qWNvPTSxNGZhdigsbCI4dSTVUM2-u84QHyMnNjrwAlbcPP5k8RWeyyIaSqKQ"/>
+<div class="absolute top-space-md right-space-md bg-positive-green text-on-primary font-label-md text-label-md px-space-md py-space-xs rounded-full shadow-sm">
+            توصيل مجاني
+          </div>
+<div class="absolute top-space-md left-space-md bg-surface-white/95 backdrop-blur-sm text-on-surface font-label-md text-label-md px-space-sm py-space-xs rounded-full shadow-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[14px] text-primary-container">storefront</span>
+<span>5 فروع</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div>
+<div class="flex items-start justify-between gap-space-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">بيتزا هت</h3>
+<div class="shrink-0 flex items-center gap-space-xs bg-positive-green/10 text-positive-green px-space-sm py-space-xs rounded-full font-label-lg text-label-lg">
+<span>4.7</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-muted-grey mt-space-xs truncate">بيتزا إيطالية • باستا • مقبلات</p>
+</div>
+<div class="flex items-center justify-between pt-space-sm bg-surface-container-low/50 -mx-space-md -mb-space-md px-space-md py-space-sm">
+<div class="flex items-center gap-space-xs text-muted-grey font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-primary-container">schedule</span>
+<span>30 دقيقة</span>
+</div>
+<div class="font-label-lg text-label-lg text-positive-green">
+              توصيل مجاني
+            </div>
+</div>
+</div>
+</a>
+<!-- Card 3: سوشي هاوس -->
+<a class="restaurant-card group bg-surface-white rounded-[20px] shadow-[0_4px_20px_-2px_rgba(28,25,23,0.06)] hover:shadow-[0_10px_28px_-4px_rgba(28,25,23,0.1)] hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col" data-category="سوشي" data-free="false" data-name="سوشي هاوس" data-path="restaurant-detail" data-rating="4.9" data-time="35" href="#">
+<div class="relative aspect-[16/10] w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Assorted Japanese sushi platter with salmon nigiri, avocado uramaki rolls, spicy tuna, and pickled ginger arranged on a sleek dark slate plate, crisp high-end food photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwIlMP3ak1cypJGs5a9u-fAKbAtskB-03Mm2i8uJBXZ02fjoWbQvPLtzIJO9sH6yhOZluYUR4wgjCLjVr6wmiZjDsxtZAoFm8qYUUJqm-m9tJldjEMqwdwEAuw0hVOaWWDMFVA2HMFGqG2MulP57eFJ2hUPD49J6_7g4Segf6D_CEUJ3c4KZri-EZiQdAKHegMr2S55dvKasJPhtV_fMPclBHPCwxODwqZDzYV6Lw"/>
+<div class="absolute top-space-md right-space-md bg-primary-container text-on-primary font-label-md text-label-md px-space-md py-space-xs rounded-full shadow-sm">
+            الأكثر طلبًا
+          </div>
+<div class="absolute top-space-md left-space-md bg-surface-white/95 backdrop-blur-sm text-on-surface font-label-md text-label-md px-space-sm py-space-xs rounded-full shadow-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[14px] text-primary-container">storefront</span>
+<span>2 فرع</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div>
+<div class="flex items-start justify-between gap-space-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">سوشي هاوس</h3>
+<div class="shrink-0 flex items-center gap-space-xs bg-positive-green/10 text-positive-green px-space-sm py-space-xs rounded-full font-label-lg text-label-lg">
+<span>4.9</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-muted-grey mt-space-xs truncate">سوشي ياباني • مأكولات بحرية • نودلز</p>
+</div>
+<div class="flex items-center justify-between pt-space-sm bg-surface-container-low/50 -mx-space-md -mb-space-md px-space-md py-space-sm">
+<div class="flex items-center gap-space-xs text-muted-grey font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-primary-container">schedule</span>
+<span>35 دقيقة</span>
+</div>
+<div class="font-label-lg text-label-lg text-on-surface">
+              التوصيل: 20 ج.م
+            </div>
+</div>
+</div>
+</a>
+<!-- Card 4: كشري التحرير -->
+<a class="restaurant-card group bg-surface-white rounded-[20px] shadow-[0_4px_20px_-2px_rgba(28,25,23,0.06)] hover:shadow-[0_10px_28px_-4px_rgba(28,25,23,0.1)] hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col" data-category="مشويات" data-free="true" data-name="كشري التحرير" data-path="restaurant-detail" data-rating="4.8" data-time="20" href="#">
+<div class="relative aspect-[16/10] w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Authentic Egyptian Koshary bowl layered with rice, lentils, pasta, chickpeas, rich spiced tomato sauce, and topped with crispy golden fried onions, warm traditional restaurant setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdKEfVSQHDM8kxl-EKEEp8Gqe396YBQJjE-iswZKBBFAdnm_ay9Hu4raFdZDfrz5AG9njusVtXjlLWZ7NKlACAkF3bFP6z-xwkVov5WxhywFBB3YHV6BAXCfzPfSi4UyZFpjaXs_bzGQ62cESfxyFI27Z6XZbQBuTvGKGVfUUJdCRz21IW6w9fxhoxxwbyxdCJKS2YHf5ukowvcMTMQmUsMK-sToSONWeLcbFUKH0"/>
+<div class="absolute top-space-md right-space-md bg-positive-green text-on-primary font-label-md text-label-md px-space-md py-space-xs rounded-full shadow-sm">
+            توصيل مجاني
+          </div>
+<div class="absolute top-space-md left-space-md bg-surface-white/95 backdrop-blur-sm text-on-surface font-label-md text-label-md px-space-sm py-space-xs rounded-full shadow-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[14px] text-primary-container">storefront</span>
+<span>6 فروع</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div>
+<div class="flex items-start justify-between gap-space-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">كشري التحرير</h3>
+<div class="shrink-0 flex items-center gap-space-xs bg-positive-green/10 text-positive-green px-space-sm py-space-xs rounded-full font-label-lg text-label-lg">
+<span>4.8</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-muted-grey mt-space-xs truncate">أكلات مصرية • كشري • طواجن</p>
+</div>
+<div class="flex items-center justify-between pt-space-sm bg-surface-container-low/50 -mx-space-md -mb-space-md px-space-md py-space-sm">
+<div class="flex items-center gap-space-xs text-muted-grey font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-primary-container">schedule</span>
+<span>20 دقيقة</span>
+</div>
+<div class="font-label-lg text-label-lg text-positive-green">
+              توصيل مجاني
+            </div>
+</div>
+</div>
+</a>
+<!-- Card 5: بافلو برجر -->
+<a class="restaurant-card group bg-surface-white rounded-[20px] shadow-[0_4px_20px_-2px_rgba(28,25,23,0.06)] hover:shadow-[0_10px_28px_-4px_rgba(28,25,23,0.1)] hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col" data-category="برجر" data-free="false" data-name="بافلو برجر" data-path="restaurant-detail" data-rating="4.6" data-time="25" href="#">
+<div class="relative aspect-[16/10] w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Chargrilled beef burger with smoky BBQ sauce, crispy onion rings, bacon, and melted cheese served alongside golden seasoned fries, moody warm food photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXvI8xZbLA3lfGvTsa46c2S1FeZIaaosLIB9IfsjqzDJzYOjlk1dQ26_jbGTnQSlIRoOifG5h2Gc0IVUdVT94FphYDyoSSy30Ccll5kk0mnR2YzJtJNqcH1z2QkrBbLtRle_fIoQemUDvPhofWljyCFaAghZ7A4zqeFGQhyh0VSX4wubg4LXelF_aHfPWQyhRXvJ88-8qTUdgWoI1jeu0mLxW9ThJZ2J1_8b-i9DA"/>
+<div class="absolute top-space-md right-space-md bg-primary-container text-on-primary font-label-md text-label-md px-space-md py-space-xs rounded-full shadow-sm">
+            الأكثر طلبًا
+          </div>
+<div class="absolute top-space-md left-space-md bg-surface-white/95 backdrop-blur-sm text-on-surface font-label-md text-label-md px-space-sm py-space-xs rounded-full shadow-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[14px] text-primary-container">storefront</span>
+<span>4 فروع</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div>
+<div class="flex items-start justify-between gap-space-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">بافلو برجر</h3>
+<div class="shrink-0 flex items-center gap-space-xs bg-positive-green/10 text-positive-green px-space-sm py-space-xs rounded-full font-label-lg text-label-lg">
+<span>4.6</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-muted-grey mt-space-xs truncate">برجر مشوي • دجاج مقرمش • صوصات</p>
+</div>
+<div class="flex items-center justify-between pt-space-sm bg-surface-container-low/50 -mx-space-md -mb-space-md px-space-md py-space-sm">
+<div class="flex items-center gap-space-xs text-muted-grey font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-primary-container">schedule</span>
+<span>25 دقيقة</span>
+</div>
+<div class="font-label-lg text-label-lg text-on-surface">
+              التوصيل: 15 ج.م
+            </div>
+</div>
+</div>
+</a>
+<!-- Card 6: جرين بول الصحي -->
+<a class="restaurant-card group bg-surface-white rounded-[20px] shadow-[0_4px_20px_-2px_rgba(28,25,23,0.06)] hover:shadow-[0_10px_28px_-4px_rgba(28,25,23,0.1)] hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col" data-category="صحي" data-free="true" data-name="جرين بول الصحي" data-path="restaurant-detail" data-rating="4.9" data-time="20" href="#">
+<div class="relative aspect-[16/10] w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Vibrant healthy poke and quinoa salad bowl with grilled chicken breast, fresh avocado slices, cherry tomatoes, edamame, and sesame dressing in a ceramic bowl, bright natural daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgV62zJYuFD8O0_CZT-GgqIcn-5duo5uDKBwe9xrf-Dvhc5EqDgHjacNHd8Rg-YWKw2gClVYyoEhFs-sm5_u4nJ-HBmozhc01tQeQqrDk3k09QFY4cnV64KF6rZfuEikJEHJPHrC4ie12CG1C0CHE1yMDDzhMVrQFDF4BcygUnYWZZ4c_LTrkti9jtVwqcfZBf_tenpx_160_8K8lBnzZHrd3tfGVDrh1haNUtfN8"/>
+<div class="absolute top-space-md right-space-md bg-positive-green text-on-primary font-label-md text-label-md px-space-md py-space-xs rounded-full shadow-sm">
+            توصيل مجاني
+          </div>
+<div class="absolute top-space-md left-space-md bg-surface-white/95 backdrop-blur-sm text-on-surface font-label-md text-label-md px-space-sm py-space-xs rounded-full shadow-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[14px] text-primary-container">storefront</span>
+<span>3 فروع</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div>
+<div class="flex items-start justify-between gap-space-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">جرين بول الصحي</h3>
+<div class="shrink-0 flex items-center gap-space-xs bg-positive-green/10 text-positive-green px-space-sm py-space-xs rounded-full font-label-lg text-label-lg">
+<span>4.9</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-muted-grey mt-space-xs truncate">أكل صحي • سلطات • عصائر طبيعية</p>
+</div>
+<div class="flex items-center justify-between pt-space-sm bg-surface-container-low/50 -mx-space-md -mb-space-md px-space-md py-space-sm">
+<div class="flex items-center gap-space-xs text-muted-grey font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-primary-container">schedule</span>
+<span>20 دقيقة</span>
+</div>
+<div class="font-label-lg text-label-lg text-positive-green">
+              توصيل مجاني
+            </div>
+</div>
+</div>
+</a>
+</div>
+</section>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const categoryPills = document.querySelectorAll('.category-pill');
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const searchInput = document.getElementById('restaurant-search-input');
+    const searchForm = document.getElementById('hero-search-form');
+    const cards = Array.from(document.querySelectorAll('.restaurant-card'));
+    const grid = document.getElementById('restaurants-grid');
+    const resultsCount = document.getElementById('results-count');
+
+    let activeFilter = 'top-rated';
+
+    categoryPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        categoryPills.forEach(p => {
+          p.classList.remove('bg-primary-container', 'text-on-primary');
+          p.classList.add('bg-surface-white', 'text-on-surface');
+        });
+        pill.classList.remove('bg-surface-white', 'text-on-surface');
+        pill.classList.add('bg-primary-container', 'text-on-primary');
+      });
+    });
+
+    function applyFiltersAndSort() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCards = cards.filter(card => {
+        const name = card.dataset.name.toLowerCase();
+        const category = card.dataset.category.toLowerCase();
+        const isFree = card.dataset.free === 'true';
+
+        const matchesSearch = !query || name.includes(query) || category.includes(query);
+        const matchesFree = activeFilter !== 'free-delivery' || isFree;
+
+        return matchesSearch && matchesFree;
+      });
+
+      if (activeFilter === 'top-rated') {
+        visibleCards.sort((a, b) => parseFloat(b.dataset.rating) - parseFloat(a.dataset.rating));
+      } else if (activeFilter === 'fastest') {
+        visibleCards.sort((a, b) => parseInt(a.dataset.time, 10) - parseInt(b.dataset.time, 10));
+      }
+
+      cards.forEach(c => c.classList.add('hidden'));
+      visibleCards.forEach(c => {
+        c.classList.remove('hidden');
+        grid.appendChild(c);
+      });
+
+      resultsCount.textContent = visibleCards.length;
+    }
+
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => {
+          c.classList.remove('bg-primary-container', 'text-on-primary');
+          c.classList.add('bg-surface-white', 'text-on-surface');
+        });
+        chip.classList.remove('bg-surface-white', 'text-on-surface');
+        chip.classList.add('bg-primary-container', 'text-on-primary');
+        activeFilter = chip.dataset.filter;
+        applyFiltersAndSort();
+      });
+    });
+
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      applyFiltersAndSort();
+    });
+
+    searchInput.addEventListener('input', applyFiltersAndSort);
+  });
+</script></main><footer class="w-full bg-surface-container-low py-space-xl mt-space-xl"><div class="max-w-7xl mx-auto px-margin flex flex-col md:flex-row items-center justify-between gap-space-md text-on-surface-variant font-body-md text-body-md"><div class="flex items-center gap-space-sm"><span class="font-title-md text-title-md text-primary">فودي</span><span>- منصة طلب الطعام الأولى</span></div><div>© 2026 فودي. جميع الحقوق محفوظة.</div></div></footer></body></html>

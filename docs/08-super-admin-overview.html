@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Foodie — لوحة صاحب السلسلة والمنصة (Super Admin)</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "canvas-cream": "#FFFAF6",
+            "surface-low": "#FAF2EE",
+            "surface-container": "#F4ECE8",
+            "primary": "#9D4300",
+            "primary-container": "#F97316",
+            "primary-fixed": "#FFDBCA",
+            "on-surface": "#1C1917",
+            "muted-grey": "#78716C",
+            "positive-green": "#16A34A",
+            "indigo-brand": "#4F46E5",
+            "line-warm": "#EBE1D7"
+          },
+          fontFamily: { sans: ["Cairo", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-canvas-cream text-on-surface font-sans min-h-screen">
+  <!-- Super Admin / Chain Owner Sidebar -->
+  <aside class="fixed right-0 top-0 h-full w-64 bg-[#1C1917] text-white z-50 flex flex-col pt-6 pb-8">
+    <div class="px-6 mb-8 flex items-center gap-3">
+      <span class="w-9 h-9 rounded-xl bg-indigo-brand text-white flex items-center justify-center font-extrabold text-lg">F</span>
+      <div>
+        <span class="text-lg font-extrabold block leading-tight">فودي • صاحب السلسلة</span>
+        <span class="text-[11px] text-indigo-300 font-bold">Super Admin Console</span>
+      </div>
+    </div>
+    <nav class="flex-1 px-4 space-y-1.5">
+      <div class="px-3 py-1.5 text-[11px] font-bold text-stone-400">إدارة السلسلة والمنصة</div>
+      <a href="08-super-admin-overview.html" class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-indigo-brand text-white text-sm font-bold">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[20px]">admin_panel_settings</span><span>لوحة صاحب السلسلة</span></span>
+      </a>
+      <a href="09-super-admin-management.html" class="flex items-center justify-between px-4 py-2.5 rounded-xl text-stone-200 hover:bg-stone-800 text-sm font-semibold">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[20px]">store</span><span>المطاعم والمستخدمون</span></span>
+      </a>
+      <a href="#requests-section" class="flex items-center justify-between px-4 py-2.5 rounded-xl text-stone-200 hover:bg-stone-800 text-sm font-semibold">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[20px]">how_to_reg</span><span>طلبات الانضمام</span></span>
+        <span class="px-2 py-0.5 rounded-full bg-indigo-brand text-white text-[11px] font-bold" id="side-pending">3</span>
+      </a>
+      <a href="10-whitelabel-themes-showcase.html" class="flex items-center justify-between px-4 py-2.5 rounded-xl text-stone-200 hover:bg-stone-800 text-sm font-semibold">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[20px]">palette</span><span>معرض ثيمات White-Label</span></span>
+      </a>
+      <div class="mt-6 pt-4 border-t border-white/10 space-y-1">
+        <a href="06-restaurant-dashboard.html" class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-stone-300 hover:text-white hover:bg-stone-800 text-sm font-semibold">
+          <span class="material-symbols-outlined text-[20px]">storefront</span><span>لوحة مدير الفرع</span>
+        </a>
+        <a href="index.html" class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-stone-300 hover:text-white hover:bg-stone-800 text-sm font-semibold">
+          <span class="material-symbols-outlined text-[20px]">public</span><span>موقع العملاء</span>
+        </a>
+        <a href="05-auth-login-register.html" class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-orange-300 hover:bg-stone-800 text-sm font-semibold">
+          <span class="material-symbols-outlined text-[20px]">logout</span><span>تبديل الحساب / خروج</span>
+        </a>
+      </div>
+    </nav>
+  </aside>
+
+  <div class="pr-64">
+    <!-- Top Header with Demo Role Switcher -->
+    <header class="sticky top-0 h-16 bg-white/90 backdrop-blur-xl border-b border-line-warm px-8 flex items-center justify-between z-40">
+      <div class="flex items-center gap-3">
+        <span class="w-2 h-6 rounded-full bg-indigo-brand"></span>
+        <h1 class="text-lg font-extrabold">مركز قيادة صاحب السلسلة والمنصة (Super Admin)</h1>
+      </div>
+      <div class="flex items-center gap-2 bg-canvas-cream border border-line-warm p-1 rounded-full text-xs font-bold">
+        <a href="index.html" class="px-3 py-1 rounded-full text-muted-grey hover:text-on-surface">العميل</a>
+        <a href="06-restaurant-dashboard.html" class="px-3 py-1 rounded-full text-muted-grey hover:text-on-surface">مدير المطعم</a>
+        <span class="px-3 py-1 rounded-full bg-indigo-brand text-white">صاحب السلسلة</span>
+      </div>
+    </header>
+
+    <main class="p-8 space-y-7 max-w-7xl mx-auto">
+      <!-- 1. Platform & Chain KPIs -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+        <div class="bg-white rounded-[20px] border border-line-warm p-5 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-muted-grey">إجمالي المطاعم والفروع</span>
+            <span class="px-2 py-0.5 rounded-full bg-green-100 text-positive-green text-[11px] font-bold">+12%</span>
+          </div>
+          <p class="text-3xl font-extrabold">128 <small class="text-xs font-bold text-muted-grey">مطعم وفرع</small></p>
+        </div>
+
+        <div class="bg-white rounded-[20px] border border-line-warm p-5 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-muted-grey">إجمالي مبيعات المنصة اليوم</span>
+            <span class="px-2 py-0.5 rounded-full bg-green-100 text-positive-green text-[11px] font-bold">مباشر</span>
+          </div>
+          <p class="text-3xl font-extrabold text-positive-green">142,800 <small class="text-xs font-bold text-muted-grey">ج.م</small></p>
+        </div>
+
+        <div class="bg-white rounded-[20px] border border-line-warm p-5 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-muted-grey">طلبات اليوم عبر السلاسل</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#EEF2FF] text-indigo-brand text-[11px] font-bold">ذروة النشاط</span>
+          </div>
+          <p class="text-3xl font-extrabold">1,840</p>
+        </div>
+
+        <div class="bg-[#EEF2FF] rounded-[20px] border border-indigo-200 p-5 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-indigo-brand">طلبات انضمام معلقة</span>
+            <span class="px-2 py-0.5 rounded-full bg-indigo-brand text-white text-[11px] font-bold">مراجعة</span>
+          </div>
+          <p class="text-3xl font-extrabold text-indigo-brand" id="pending-kpi">3</p>
+        </div>
+      </section>
+
+      <!-- 2. Multi-Brand / Chain Live Overview Cards -->
+      <section class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold">متابعة كل مطعم وسلسلة في حسابك</h2>
+            <p class="text-xs text-muted-grey">إحصائيات الفروع والمبيعات والطلبات لكل علامة تجارية لحظيًا</p>
+          </div>
+          <a href="09-super-admin-management.html" class="px-4 py-2 rounded-xl bg-white border border-line-warm text-xs font-extrabold hover:border-indigo-brand">إدارة كل المطاعم (128) ←</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-white rounded-[20px] border border-line-warm p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-10 h-10 rounded-xl bg-primary-fixed text-primary flex items-center justify-center font-extrabold">🍔</span>
+                <div>
+                  <h3 class="font-extrabold text-sm">سلسلة برجر ستيشن</h3>
+                  <span class="text-[11px] text-muted-grey">4 فروع • 3 مفتوحة الآن</span>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-green-100 text-positive-green text-[11px] font-bold">نشط</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center bg-canvas-cream p-3 rounded-xl text-xs">
+              <div><span class="text-muted-grey block">الطلبات</span><strong class="font-extrabold">45</strong></div>
+              <div><span class="text-muted-grey block">المبيعات</span><strong class="font-extrabold text-primary-container">8,450</strong></div>
+              <div><span class="text-muted-grey block">التقييم</span><strong class="font-extrabold">4.8 ★</strong></div>
+            </div>
+            <a href="06-restaurant-dashboard.html" class="block text-center py-2 rounded-xl bg-surface-low hover:bg-primary-fixed/40 text-xs font-extrabold text-primary">فتح تفاصيل الفروع الـ 4</a>
+          </div>
+
+          <div class="bg-white rounded-[20px] border border-line-warm p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-10 h-10 rounded-xl bg-red-100 text-red-700 flex items-center justify-center font-extrabold">🍕</span>
+                <div>
+                  <h3 class="font-extrabold text-sm">سلسلة بيتزا هت مصر</h3>
+                  <span class="text-[11px] text-muted-grey">5 فروع • 5 مفتوحة الآن</span>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-green-100 text-positive-green text-[11px] font-bold">نشط</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center bg-canvas-cream p-3 rounded-xl text-xs">
+              <div><span class="text-muted-grey block">الطلبات</span><strong class="font-extrabold">92</strong></div>
+              <div><span class="text-muted-grey block">المبيعات</span><strong class="font-extrabold text-primary-container">19,600</strong></div>
+              <div><span class="text-muted-grey block">التقييم</span><strong class="font-extrabold">4.7 ★</strong></div>
+            </div>
+            <a href="06-restaurant-dashboard.html" class="block text-center py-2 rounded-xl bg-surface-low hover:bg-primary-fixed/40 text-xs font-extrabold text-primary">فتح تفاصيل الفروع الـ 5</a>
+          </div>
+
+          <div class="bg-white rounded-[20px] border border-line-warm p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-10 h-10 rounded-xl bg-green-100 text-positive-green flex items-center justify-center font-extrabold">🥗</span>
+                <div>
+                  <h3 class="font-extrabold text-sm">سلسلة جرين بول الصحي</h3>
+                  <span class="text-[11px] text-muted-grey">3 فروع • 3 مفتوحة الآن</span>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-green-100 text-positive-green text-[11px] font-bold">نشط</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center bg-canvas-cream p-3 rounded-xl text-xs">
+              <div><span class="text-muted-grey block">الطلبات</span><strong class="font-extrabold">38</strong></div>
+              <div><span class="text-muted-grey block">المبيعات</span><strong class="font-extrabold text-positive-green">6,120</strong></div>
+              <div><span class="text-muted-grey block">التقييم</span><strong class="font-extrabold">4.9 ★</strong></div>
+            </div>
+            <a href="06-restaurant-dashboard.html" class="block text-center py-2 rounded-xl bg-surface-low hover:bg-green-100 text-xs font-extrabold text-positive-green">فتح تفاصيل الفروع الـ 3</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Split Area: Join Requests (7 cols) + White-Label Brand Customizer (5 cols) -->
+      <section id="requests-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Join Requests (Zero Overlap!) -->
+        <div class="lg:col-span-7 bg-white rounded-[20px] border border-line-warm p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-extrabold">طلبات انضمام المطاعم الجديدة</h3>
+              <p class="text-xs text-muted-grey">مراجعة وتفعيل المطاعم والسلاسل المتقدمة</p>
+            </div>
+            <span id="req-badge" class="px-3 py-1 rounded-full bg-[#EEF2FF] text-indigo-brand text-xs font-bold">3 طلبات معلقة</span>
+          </div>
+
+          <div class="hidden sm:grid grid-cols-12 gap-2 px-4 py-2.5 rounded-xl bg-canvas-cream text-xs font-extrabold text-muted-grey">
+            <div class="col-span-4">المطعم / السلسلة</div>
+            <div class="col-span-2 text-center">الفروع</div>
+            <div class="col-span-2 text-center">التصنيف</div>
+            <div class="col-span-4 text-left">الإجراء</div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="req-row grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-3.5 rounded-2xl bg-canvas-cream border border-line-warm">
+              <div class="sm:col-span-4 font-extrabold text-sm">مشويات السلطان <span class="block text-[11px] font-normal text-muted-grey">القاهرة • منذ ساعتين</span></div>
+              <div class="sm:col-span-2 text-center"><span class="px-2.5 py-1 rounded-lg bg-white text-xs font-bold border border-line-warm">3 فروع</span></div>
+              <div class="sm:col-span-2 text-center"><span class="px-2.5 py-1 rounded-lg bg-orange-100 text-primary text-xs font-bold">مشويات</span></div>
+              <div class="sm:col-span-4 flex justify-end gap-2">
+                <button onclick="decideReq(this, true)" class="px-3 py-1.5 rounded-lg bg-positive-green text-white text-xs font-bold whitespace-nowrap">✓ موافقة</button>
+                <button onclick="decideReq(this, false)" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold whitespace-nowrap">✕ رفض</button>
+              </div>
+            </div>
+
+            <div class="req-row grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-3.5 rounded-2xl bg-canvas-cream border border-line-warm">
+              <div class="sm:col-span-4 font-extrabold text-sm">برجر هاوس بلس <span class="block text-[11px] font-normal text-muted-grey">الجيزة • منذ 5 ساعات</span></div>
+              <div class="sm:col-span-2 text-center"><span class="px-2.5 py-1 rounded-lg bg-white text-xs font-bold border border-line-warm">5 فروع</span></div>
+              <div class="sm:col-span-2 text-center"><span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-700 text-xs font-bold">برجر</span></div>
+              <div class="sm:col-span-4 flex justify-end gap-2">
+                <button onclick="decideReq(this, true)" class="px-3 py-1.5 rounded-lg bg-positive-green text-white text-xs font-bold whitespace-nowrap">✓ موافقة</button>
+                <button onclick="decideReq(this, false)" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold whitespace-nowrap">✕ رفض</button>
+              </div>
+            </div>
+
+            <div class="req-row grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-3.5 rounded-2xl bg-canvas-cream border border-line-warm">
+              <div class="sm:col-span-4 font-extrabold text-sm">مرسى البحريات <span class="block text-[11px] font-normal text-muted-grey">الإسكندرية • أمس</span></div>
+              <div class="sm:col-span-2 text-center"><span class="px-2.5 py-1 rounded-lg bg-white text-xs font-bold border border-line-warm">فرع واحد</span></div>
+              <div class="sm:col-span-2 text-center"><span class="px-2.5 py-1 rounded-lg bg-green-100 text-positive-green text-xs font-bold">بحريات</span></div>
+              <div class="sm:col-span-4 flex justify-end gap-2">
+                <button onclick="decideReq(this, true)" class="px-3 py-1.5 rounded-lg bg-positive-green text-white text-xs font-bold whitespace-nowrap">✓ موافقة</button>
+                <button onclick="decideReq(this, false)" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold whitespace-nowrap">✕ رفض</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- White-Label Customizer Studio (5 cols) -->
+        <div class="lg:col-span-5 bg-white rounded-[20px] border border-line-warm p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold">تخصيص الهوية ووضع التشغيل</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#EEF2FF] text-indigo-brand text-[11px] font-bold">White-Label</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 p-1.5 rounded-xl bg-canvas-cream border border-line-warm text-xs font-bold">
+            <button type="button" onclick="setPlatformMode(this, 'السوق العام')" class="mode-btn py-2 rounded-lg bg-white shadow-sm text-indigo-brand">وضع السوق العام</button>
+            <button type="button" onclick="setPlatformMode(this, 'سلسلة خاصة')" class="mode-btn py-2 rounded-lg text-muted-grey">وضع سلسلة خاصة</button>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-muted-grey mb-2">اختر ثيم الهوية (CSS Variables):</label>
+            <div class="grid grid-cols-3 gap-2.5">
+              <button type="button" onclick="previewTheme('#F97316', '#FFFAF6', '#1C1917')" class="p-3 rounded-xl border-2 border-primary-container bg-canvas-cream text-center space-y-1">
+                <span class="w-6 h-6 rounded-full bg-primary-container mx-auto block"></span>
+                <span class="text-[11px] font-extrabold block">برتقالي دافئ</span>
+              </button>
+              <button type="button" onclick="previewTheme('#16A34A', '#FFFFFF', '#0F172A')" class="p-3 rounded-xl border border-line-warm bg-canvas-cream text-center space-y-1 hover:border-positive-green">
+                <span class="w-6 h-6 rounded-full bg-positive-green mx-auto block"></span>
+                <span class="text-[11px] font-extrabold block">Flat-Green</span>
+              </button>
+              <button type="button" onclick="previewTheme('#EAB308', '#121212', '#FFFFFF')" class="p-3 rounded-xl border border-line-warm bg-canvas-cream text-center space-y-1 hover:border-on-surface">
+                <span class="w-6 h-6 rounded-full bg-[#121212] border-2 border-[#EAB308] mx-auto block"></span>
+                <span class="text-[11px] font-extrabold block">Dark Gold</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Mini Preview -->
+          <div id="theme-preview" class="rounded-2xl p-4 border border-line-warm space-y-2 transition-all" style="background:#FFFAF6;color:#1C1917;">
+            <div class="flex items-center justify-between text-xs font-extrabold">
+              <span>معاينة حية: <span id="mode-lbl">السوق العام</span></span>
+              <span id="preview-btn" class="px-3 py-1 rounded-full text-white text-[11px]" style="background:#F97316;">اطلب الآن</span>
+            </div>
+          </div>
+
+          <a href="10-whitelabel-themes-showcase.html" class="w-full py-2.5 rounded-xl bg-indigo-brand text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
+            <span>فتح معرض الثيمات الثلاثة بالكامل</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let pending = 3;
+    function decideReq(btn, ok) {
+      const box = btn.parentElement;
+      box.innerHTML = ok
+        ? '<span class="px-3 py-1 rounded-lg bg-green-100 text-positive-green text-xs font-bold">تمت الموافقة ✓</span>'
+        : '<span class="px-3 py-1 rounded-lg bg-red-100 text-red-700 text-xs font-bold">تم الرفض</span>';
+      pending = Math.max(0, pending - 1);
+      document.getElementById("pending-kpi").textContent = pending;
+      document.getElementById("side-pending").textContent = pending;
+      document.getElementById("req-badge").textContent = `${pending} طلبات معلقة`;
+    }
+    function setPlatformMode(btn, lbl) {
+      document.querySelectorAll(".mode-btn").forEach(b => {
+        b.classList.remove("bg-white", "shadow-sm", "text-indigo-brand");
+        b.classList.add("text-muted-grey");
+      });
+      btn.classList.add("bg-white", "shadow-sm", "text-indigo-brand");
+      btn.classList.remove("text-muted-grey");
+      document.getElementById("mode-lbl").textContent = lbl;
+    }
+    function previewTheme(accent, bg, fg) {
+      const box = document.getElementById("theme-preview");
+      box.style.background = bg;
+      box.style.color = fg;
+      document.getElementById("preview-btn").style.background = accent;
+    }
+  </script>
+</body>
+</html>

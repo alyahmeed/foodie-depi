@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Foodie — تسجيل الدخول وإنشاء الحساب</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "canvas-cream": "#FFFAF6",
+            "primary": "#9D4300",
+            "primary-container": "#F97316",
+            "primary-fixed": "#FFDBCA",
+            "on-surface": "#1C1917",
+            "muted-grey": "#78716C",
+            "positive-green": "#16A34A",
+            "indigo-brand": "#4F46E5",
+            "line-warm": "#EBE1D7"
+          },
+          fontFamily: { sans: ["Cairo", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-canvas-cream text-on-surface font-sans min-h-screen flex items-center justify-center p-4 md:p-6">
+  <div class="max-w-5xl w-full bg-white rounded-[28px] border border-line-warm shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+    <!-- Right Column: Auth Form (7 cols) -->
+    <div class="lg:col-span-7 p-6 sm:p-8 md:p-10 space-y-5">
+      <div class="flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-primary-container text-white flex items-center justify-center font-extrabold text-lg">F</span>
+          <span class="text-xl font-extrabold text-primary">فودي • Foodie</span>
+        </a>
+        <a href="index.html" class="text-xs font-bold text-muted-grey hover:text-primary-container">تصفح كزائر ←</a>
+      </div>
+
+      <!-- Tabs: Login / Register -->
+      <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-canvas-cream border border-line-warm">
+        <button id="tab-login" type="button" onclick="setMode('login')" class="py-2.5 rounded-xl bg-white shadow-sm text-sm font-extrabold text-primary-container transition-all">تسجيل الدخول</button>
+        <button id="tab-register" type="button" onclick="setMode('register')" class="py-2.5 rounded-xl text-sm font-bold text-muted-grey hover:text-on-surface transition-all">إنشاء حساب جديد</button>
+      </div>
+
+      <!-- Role Selector Pills (RBAC) -->
+      <div>
+        <label class="block text-xs font-bold text-muted-grey mb-2">اختر نوع الحساب (الصلاحية):</label>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" onclick="selectRole('customer')" data-role="customer" class="role-card py-2.5 px-3 rounded-xl border-2 border-primary-container bg-primary-fixed/30 text-right transition-all">
+            <span class="block text-xs font-extrabold text-primary">عميل (User)</span>
+            <span class="block text-[10px] text-muted-grey">تصفح وطلب وتتبع</span>
+          </button>
+          <button type="button" onclick="selectRole('admin')" data-role="admin" class="role-card py-2.5 px-3 rounded-xl border border-line-warm bg-canvas-cream text-right hover:border-positive-green transition-all">
+            <span class="block text-xs font-extrabold text-on-surface">مدير مطعم (Admin)</span>
+            <span class="block text-[10px] text-muted-grey">الطلبات والمنيو والفروع</span>
+          </button>
+          <button type="button" onclick="selectRole('superadmin')" data-role="superadmin" class="role-card py-2.5 px-3 rounded-xl border border-line-warm bg-canvas-cream text-right hover:border-indigo-brand transition-all">
+            <span class="block text-xs font-extrabold text-on-surface">صاحب السلسلة (Super)</span>
+            <span class="block text-[10px] text-muted-grey">متابعة كل المطاعم والهوية</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Form Inputs -->
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+        <div id="name-field" class="hidden">
+          <label class="block text-sm font-bold mb-1">الاسم الكامل</label>
+          <input id="input-name" type="text" placeholder="مثال: أحمد محمود علي" class="w-full px-4 py-2.5 rounded-xl bg-canvas-cream border border-line-warm text-sm font-semibold focus:outline-none focus:border-primary-container"/>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold mb-1">البريد الإلكتروني</label>
+          <input id="input-email" type="email" dir="ltr" value="ahmed@foodie.eg" class="w-full px-4 py-2.5 rounded-xl bg-canvas-cream border border-line-warm text-sm font-semibold text-right focus:outline-none focus:border-primary-container"/>
+        </div>
+
+        <div>
+          <div class="flex justify-between mb-1">
+            <label class="text-sm font-bold">كلمة المرور</label>
+            <span class="text-[11px] text-muted-grey">8 أحرف على الأقل</span>
+          </div>
+          <input id="input-password" type="password" dir="ltr" value="12345678" class="w-full px-4 py-2.5 rounded-xl bg-canvas-cream border border-line-warm text-sm font-semibold text-right focus:outline-none focus:border-primary-container"/>
+        </div>
+
+        <!-- Dynamic Inline Validation Error (hidden until triggered) -->
+        <div id="error-box" class="hidden items-center gap-2 px-3.5 py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold">
+          <span class="material-symbols-outlined text-[18px]">error</span>
+          <span id="error-msg">يرجى إدخال كلمة مرور لا تقل عن 8 أحرف.</span>
+        </div>
+
+        <button id="submit-btn" type="submit" class="w-full py-3 rounded-xl bg-primary-container hover:bg-primary text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition-colors cursor-pointer">
+          <span id="submit-text">دخول كعميل إلى المنصة</span>
+          <span class="material-symbols-outlined text-[18px]">login</span>
+        </button>
+      </form>
+
+      <!-- Quick 1-Click Demo Access for Instructor Session -->
+      <div class="pt-3 border-t border-line-warm space-y-2">
+        <p class="text-[11px] font-extrabold text-muted-grey">دخول سريع لعرض الـ Demo أمام المشرف (ضغطة واحدة):</p>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="quickLogin('customer')" class="py-2 px-2 rounded-xl bg-orange-50 text-primary border border-orange-200 text-[11px] font-extrabold hover:bg-orange-100">دخول عميل</button>
+          <button type="button" onclick="quickLogin('admin')" class="py-2 px-2 rounded-xl bg-green-50 text-positive-green border border-green-200 text-[11px] font-extrabold hover:bg-green-100">دخول مدير مطعم</button>
+          <button type="button" onclick="quickLogin('superadmin')" class="py-2 px-2 rounded-xl bg-[#EEF2FF] text-indigo-brand border border-indigo-200 text-[11px] font-extrabold hover:bg-indigo-100">دخول صاحب السلسلة</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Left Column: Dark Charcoal Brand Showcase (5 cols) -->
+    <div class="lg:col-span-5 bg-[#1C1917] text-white p-8 md:p-10 flex flex-col justify-between relative overflow-hidden">
+      <div class="absolute -top-20 -left-20 w-64 h-64 rounded-full bg-primary-container/20 blur-3xl"></div>
+      <div class="relative z-10 space-y-4">
+        <span class="inline-flex px-3.5 py-1 rounded-full bg-[#2D1D14] border border-primary-container text-[#FDBA74] text-xs font-bold">منصة طلب الطعام وإدارة السلاسل</span>
+        <h2 class="text-2xl font-extrabold leading-snug">تحكم كامل في كل مطعم وفرع من شاشة واحدة</h2>
+        <p class="text-sm text-stone-300 leading-relaxed">سجّل دخولك حسب دورك لتجربة رحلة العميل، أو إدارة المنيو والطلبات، أو متابعة كل مطاعم السلسلة وإحصائياتها.</p>
+      </div>
+
+      <div class="relative z-10 space-y-3 my-8">
+        <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#292524] border border-stone-700">
+          <span class="w-8 h-8 rounded-xl bg-primary-container text-white flex items-center justify-center font-bold">1</span>
+          <span class="text-xs font-bold">العميل: تصفح، اختيار الفرع، السلة، وتتبع الطلب</span>
+        </div>
+        <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#292524] border border-stone-700">
+          <span class="w-8 h-8 rounded-xl bg-positive-green text-white flex items-center justify-center font-bold">2</span>
+          <span class="text-xs font-bold">مدير المطعم: قبول الطلبات، المنيو، والفروع</span>
+        </div>
+        <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#292524] border border-stone-700">
+          <span class="w-8 h-8 rounded-xl bg-indigo-brand text-white flex items-center justify-center font-bold">3</span>
+          <span class="text-xs font-bold">صاحب السلسلة (Super Admin): متابعة كل المطاعم والهوية</span>
+        </div>
+      </div>
+
+      <p class="relative z-10 text-[11px] text-stone-400">مبادرة رواد مصر الرقمية • DEPI React Track 2026</p>
+    </div>
+  </div>
+
+  <script>
+    let mode = "login";
+    let role = "customer";
+
+    const ROLE_CONFIG = {
+      customer: {
+        email: "ahmed@foodie.eg",
+        name: "أحمد محمود",
+        btn: "دخول كعميل إلى المنصة",
+        regBtn: "إنشاء حساب عميل جديد",
+        target: "index.html",
+        border: "border-primary-container",
+        bg: "bg-primary-fixed/30",
+        text: "text-primary"
+      },
+      admin: {
+        email: "manager@burgerstation.eg",
+        name: "سارة خالد (مدير المطعم)",
+        btn: "دخول إلى لوحة إدارة المطعم",
+        regBtn: "إنشاء حساب مدير مطعم",
+        target: "06-restaurant-dashboard.html",
+        border: "border-positive-green",
+        bg: "bg-green-50",
+        text: "text-positive-green"
+      },
+      superadmin: {
+        email: "owner@foodie-chain.eg",
+        name: "كريم طارق (صاحب السلسلة)",
+        btn: "دخول إلى لوحة صاحب السلسلة (Super Admin)",
+        regBtn: "إنشاء حساب صاحب سلسلة",
+        target: "08-super-admin-overview.html",
+        border: "border-indigo-brand",
+        bg: "bg-[#EEF2FF]",
+        text: "text-indigo-brand"
+      }
+    };
+
+    function setMode(m) {
+      mode = m;
+      const isLogin = m === "login";
+      document.getElementById("tab-login").className = isLogin
+        ? "py-2.5 rounded-xl bg-white shadow-sm text-sm font-extrabold text-primary-container transition-all"
+        : "py-2.5 rounded-xl text-sm font-bold text-muted-grey hover:text-on-surface transition-all";
+      document.getElementById("tab-register").className = !isLogin
+        ? "py-2.5 rounded-xl bg-white shadow-sm text-sm font-extrabold text-primary-container transition-all"
+        : "py-2.5 rounded-xl text-sm font-bold text-muted-grey hover:text-on-surface transition-all";
+      document.getElementById("name-field").classList.toggle("hidden", isLogin);
+      updateSubmitLabel();
+    }
+
+    function selectRole(r) {
+      role = r;
+      document.querySelectorAll(".role-card").forEach(card => {
+        const cr = card.dataset.role;
+        const cfg = ROLE_CONFIG[cr];
+        card.className = "role-card py-2.5 px-3 rounded-xl text-right transition-all " + (
+          cr === r
+            ? `border-2 ${cfg.border} ${cfg.bg}`
+            : "border border-line-warm bg-canvas-cream"
+        );
+      });
+      document.getElementById("input-email").value = ROLE_CONFIG[r].email;
+      document.getElementById("error-box").classList.add("hidden");
+      updateSubmitLabel();
+    }
+
+    function updateSubmitLabel() {
+      const cfg = ROLE_CONFIG[role];
+      document.getElementById("submit-text").textContent = mode === "login" ? cfg.btn : cfg.regBtn;
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById("input-email").value.trim();
+      const pwd = document.getElementById("input-password").value;
+      const errBox = document.getElementById("error-box");
+      const errMsg = document.getElementById("error-msg");
+
+      if (!email || !email.includes("@")) {
+        errMsg.textContent = "يرجى إدخال بريد إلكتروني صحيح.";
+        errBox.classList.remove("hidden");
+        errBox.classList.add("flex");
+        return;
+      }
+      if (pwd.length < 8) {
+        errMsg.textContent = "كلمة المرور يجب ألا تقل عن 8 أحرف.";
+        errBox.classList.remove("hidden");
+        errBox.classList.add("flex");
+        return;
+      }
+      errBox.classList.add("hidden");
+      const customName = document.getElementById("input-name").value.trim();
+      quickLogin(role, customName || ROLE_CONFIG[role].name);
+    }
+
+    function quickLogin(r, nameOverride) {
+      const cfg = ROLE_CONFIG[r];
+      localStorage.setItem("foodie_user", JSON.stringify({
+        role: r,
+        name: nameOverride || cfg.name,
+        email: cfg.email
+      }));
+      window.location.href = cfg.target;
+    }
+  </script>
+</body>
+</html>
