@@ -142,10 +142,17 @@
     let mode = "login";
     let role = "customer";
 
+    const DEMO_ACCOUNTS = {
+      "user@foodie.eg": { password: "User@2026", role: "customer", name: "أحمد محمود (عميل)", target: "index.html" },
+      "admin@foodie.eg": { password: "Admin@2026", role: "admin", name: "سارة خالد (مدير المطعم)", target: "06-restaurant-dashboard.html" },
+      "super@foodie.eg": { password: "Super@2026", role: "superadmin", name: "كريم طارق (صاحب السلسلة)", target: "08-super-admin-overview.html" }
+    };
+
     const ROLE_CONFIG = {
       customer: {
-        email: "ahmed@foodie.eg",
-        name: "أحمد محمود",
+        email: "user@foodie.eg",
+        password: "User@2026",
+        name: "أحمد محمود (عميل)",
         btn: "دخول كعميل إلى المنصة",
         regBtn: "إنشاء حساب عميل جديد",
         target: "index.html",
@@ -154,7 +161,8 @@
         text: "text-primary"
       },
       admin: {
-        email: "manager@burgerstation.eg",
+        email: "admin@foodie.eg",
+        password: "Admin@2026",
         name: "سارة خالد (مدير المطعم)",
         btn: "دخول إلى لوحة إدارة المطعم",
         regBtn: "إنشاء حساب مدير مطعم",
@@ -164,7 +172,8 @@
         text: "text-positive-green"
       },
       superadmin: {
-        email: "owner@foodie-chain.eg",
+        email: "super@foodie.eg",
+        password: "Super@2026",
         name: "كريم طارق (صاحب السلسلة)",
         btn: "دخول إلى لوحة صاحب السلسلة (Super Admin)",
         regBtn: "إنشاء حساب صاحب سلسلة",
@@ -174,6 +183,9 @@
         text: "text-indigo-brand"
       }
     };
+
+    document.getElementById("input-email").value = ROLE_CONFIG.customer.email;
+    document.getElementById("input-password").value = ROLE_CONFIG.customer.password;
 
     function setMode(m) {
       mode = m;
@@ -200,6 +212,7 @@
         );
       });
       document.getElementById("input-email").value = ROLE_CONFIG[r].email;
+      document.getElementById("input-password").value = ROLE_CONFIG[r].password;
       document.getElementById("error-box").classList.add("hidden");
       updateSubmitLabel();
     }
@@ -211,7 +224,7 @@
 
     function handleAuthSubmit(e) {
       e.preventDefault();
-      const email = document.getElementById("input-email").value.trim();
+      const email = document.getElementById("input-email").value.trim().toLowerCase();
       const pwd = document.getElementById("input-password").value;
       const errBox = document.getElementById("error-box");
       const errMsg = document.getElementById("error-msg");
@@ -228,6 +241,20 @@
         errBox.classList.add("flex");
         return;
       }
+
+      if (mode === "login" && DEMO_ACCOUNTS[email]) {
+        const acc = DEMO_ACCOUNTS[email];
+        if (pwd !== acc.password) {
+          errMsg.textContent = "كلمة المرور غير صحيحة لهذا الحساب.";
+          errBox.classList.remove("hidden");
+          errBox.classList.add("flex");
+          return;
+        }
+        errBox.classList.add("hidden");
+        quickLogin(acc.role, acc.name);
+        return;
+      }
+
       errBox.classList.add("hidden");
       const customName = document.getElementById("input-name").value.trim();
       quickLogin(role, customName || ROLE_CONFIG[role].name);
