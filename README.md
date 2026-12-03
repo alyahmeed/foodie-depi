@@ -153,7 +153,16 @@ npm test
 
 السيرفر يخدم `foodie-app/dist` تلقائيًا لو موجود، وبالتالي الواجهة والـ API على نفس الدومين.
 
-### خيار 2 — نشر منفصل
+### خيار 2 — Vercel (الواجهة + الـ API معًا) ✅ المستخدم حاليًا
+
+- الموقع: https://foodie-app-topaz.vercel.app — أي push على `main` يعمل deploy تلقائي.
+- **Root Directory** في إعدادات المشروع = جذر الريبو (فاضي)، علشان Vercel يقرأ `vercel.json` و`api/`.
+- الواجهة تُبنى من `foodie-app`، والـ API (Express) يعمل كـ Vercel Function من `api/index.ts` تحت `/api`.
+- متغيرات البيئة (Settings → Environment Variables):
+  - `JWT_SECRET` — نص عشوائي طويل (إلزامي للإنتاج).
+  - `MONGODB_URI` — رابط MongoDB Atlas. بدونه يعمل الـ API بتخزين مؤقت في الذاكرة وتُمسح البيانات مع كل تشغيل جديد.
+
+### خيار 3 — نشر منفصل
 
 - **الواجهة:** Vercel / Netlify، واضبط `VITE_API_BASE=https://your-api.example.com/api` قبل البناء.
 - **الـ API:** Render / Railway / VPS، واضبط `MONGODB_URI` و`JWT_SECRET` و`CLIENT_ORIGIN`.
