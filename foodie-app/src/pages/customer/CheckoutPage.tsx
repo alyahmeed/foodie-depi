@@ -70,7 +70,7 @@ export function CheckoutPage() {
       })
       clear()
       showToast(`تم تأكيد طلبك رقم ${order.id} بنجاح 🎉`)
-      navigate('/orders')
+      navigate(`/track/${order.id}`)
     } catch (orderError) {
       setError(orderError instanceof Error ? orderError.message : 'تعذّر إرسال الطلب، حاول مرة أخرى.')
     } finally {

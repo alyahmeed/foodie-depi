@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import {
   Bell,
+  Bike,
   ClipboardList,
   LayoutDashboard,
   LogOut,
@@ -38,6 +39,7 @@ export function DashboardLayout({ variant }: { variant: Variant }) {
         { to: '/admin', label: 'نظرة عامة', icon: LayoutDashboard, end: true },
         { to: '/admin/restaurants', label: 'المطاعم', icon: Store },
         { to: '/admin/users', label: 'المستخدمون', icon: Users },
+        { to: '/admin/couriers', label: 'المناديب', icon: Bike },
         { to: '/admin/requests', label: 'طلبات الانضمام', icon: Inbox, badge: joinRequests.length },
       ]
     : [

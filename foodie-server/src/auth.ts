@@ -13,6 +13,7 @@ export interface AuthedRequest extends Request {
 }
 
 const secret = () => process.env.JWT_SECRET || 'foodie-dev-secret-change-me'
+const roles: Role[] = ['customer', 'restaurant', 'admin', 'courier']
 
 export function signToken(user: User): string {
   return jwt.sign({ sub: user.id, role: user.role }, secret(), { expiresIn: '7d' })
@@ -24,6 +25,7 @@ function readToken(req: Request): TokenPayload | null {
   try {
     const payload = jwt.verify(header.slice(7), secret())
     if (typeof payload === 'string' || !payload.sub || typeof payload.role !== 'string') return null
+    if (!roles.includes(payload.role as Role)) return null
     return { id: String(payload.sub), role: payload.role as Role }
   } catch {
     return null

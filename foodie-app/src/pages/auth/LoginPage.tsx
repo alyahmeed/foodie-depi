@@ -25,6 +25,7 @@ const roleOptions: { role: Role; label: string; caption: string; Icon: typeof Us
   { role: 'customer', label: 'عميل', caption: 'اطلب من مطاعمك المفضلة', Icon: UserRound },
   { role: 'restaurant', label: 'مدير مطعم', caption: 'أدر الطلبات والمنيو', Icon: ChefHat },
   { role: 'admin', label: 'صاحب السلسلة', caption: 'تحكم كامل في المنصة', Icon: Crown },
+  { role: 'courier', label: 'مندوب توصيل', caption: 'استلم ووصّل الطلبات', Icon: Bike },
 ]
 
 export function LoginPage() {
@@ -137,7 +138,7 @@ export function LoginPage() {
           {mode === 'login' && (
             <div className="mt-5">
               <span className="mb-2 block text-[11px] font-extrabold text-muted">اختر نوع الحساب</span>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {roleOptions.map(({ role: optionRole, label, caption, Icon }) => (
                   <button
                     key={optionRole}
@@ -242,7 +243,7 @@ export function LoginPage() {
           {mode === 'login' && (
             <div className="mt-5 rounded-xl border border-dashed border-line bg-surface-white p-3.5">
               <div className="mb-2 text-[10px] font-extrabold text-muted">دخول سريع للتجربة (بدون كتابة بيانات):</div>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {roleOptions.map(({ role: optionRole, label, Icon }) => (
                   <button
                     key={optionRole}

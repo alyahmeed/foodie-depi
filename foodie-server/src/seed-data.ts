@@ -16,6 +16,16 @@ export const demoPasswords = {
   customer: 'User@2026',
   restaurant: 'Admin@2026',
   admin: 'Super@2026',
+  courier: 'Courier@2026',
+}
+
+const ISO = /^\d{4}-\d{2}-\d{2}T/
+
+/** ترتيب الطلبات من الأحدث للأقدم. القيم القديمة النصية (زي "منذ 5 دقائق") تيجي بعد الطلبات الحقيقية. */
+export function byNewest(a: Order, b: Order): number {
+  const aTime = ISO.test(a.createdAt) ? Date.parse(a.createdAt) : 0
+  const bTime = ISO.test(b.createdAt) ? Date.parse(b.createdAt) : 0
+  return bTime - aTime
 }
 
 export function publicUser(user: User): PublicUser {
@@ -261,6 +271,26 @@ export function seedData(): DBShape {
       status: 'موقوف',
       createdAt: new Date().toISOString(),
     },
+    {
+      id: 'u-courier',
+      name: 'محمد السيد',
+      email: 'courier@foodie.eg',
+      passwordHash: bcrypt.hashSync(demoPasswords.courier, 10),
+      role: 'courier',
+      phone: '01011223344',
+      status: 'نشط',
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'u-courier2',
+      name: 'كريم عادل',
+      email: 'courier2@foodie.eg',
+      passwordHash: bcrypt.hashSync(demoPasswords.courier, 10),
+      role: 'courier',
+      phone: '01022334455',
+      status: 'نشط',
+      createdAt: new Date().toISOString(),
+    },
   ]
 
   const orders: Order[] = [
@@ -276,7 +306,10 @@ export function seedData(): DBShape {
         { name: 'بطاطس بالجبنة', qty: 1, price: 40 },
       ],
       total: 230,
-      status: 'new',
+      status: 'readyForPickup',
+      deliveryFee: 15,
+      deliveryCode: '7314',
+      readyAt: new Date().toISOString(),
       createdAt: 'منذ دقيقتين',
     },
     {
@@ -294,6 +327,14 @@ export function seedData(): DBShape {
       ],
       total: 135,
       status: 'onway',
+      deliveryFee: 15,
+      deliveryCode: '4821',
+      courierId: 'u-courier',
+      courierName: 'محمد السيد',
+      courierPhone: '01011223344',
+      courierProgress: 35,
+      acceptedAt: 'منذ 8 دقائق',
+      pickedUpAt: 'منذ 6 دقائق',
       createdAt: 'منذ 12 دقيقة',
     },
     {
@@ -318,6 +359,12 @@ export function seedData(): DBShape {
       items: [{ name: 'بيتزا مارجريتا', qty: 1, price: 140 }],
       total: 140,
       status: 'delivered',
+      deliveryFee: 15,
+      courierId: 'u-courier',
+      courierName: 'محمد السيد',
+      acceptedAt: 'منذ 45 دقيقة',
+      pickedUpAt: 'منذ 42 دقيقة',
+      deliveredAt: 'منذ 40 دقيقة',
       createdAt: 'منذ 40 دقيقة',
     },
     {
@@ -332,6 +379,12 @@ export function seedData(): DBShape {
       items: [{ name: 'سوشي بوكس 12 قطعة', qty: 1, price: 260 }],
       total: 280,
       status: 'delivered',
+      deliveryFee: 15,
+      courierId: 'u-courier',
+      courierName: 'محمد السيد',
+      acceptedAt: 'أمس',
+      pickedUpAt: 'أمس',
+      deliveredAt: 'أمس',
       createdAt: 'أمس',
     },
     {

@@ -1,6 +1,6 @@
-export type Role = 'customer' | 'restaurant' | 'admin'
+export type Role = 'customer' | 'restaurant' | 'admin' | 'courier'
 
-export type OrderStatus = 'new' | 'preparing' | 'onway' | 'delivered' | 'rejected'
+export type OrderStatus = 'new' | 'preparing' | 'readyForPickup' | 'onway' | 'delivered' | 'rejected'
 
 export interface User {
   id: string
@@ -64,6 +64,20 @@ export interface Order {
   items: OrderItem[]
   total: number
   status: OrderStatus
+  deliveryFee?: number
+  /** كود من 4 أرقام يظهر للعميل فقط، ويُطلب من المندوب عند التسليم */
+  deliveryCode?: string
+  courierId?: string
+  courierName?: string
+  courierPhone?: string
+  /** نسبة تقدم الرحلة من المطعم للعميل (0 - 100) */
+  courierProgress?: number
+  courierLocation?: { lat: number; lng: number; updatedAt: string }
+  rating?: { stars: number; comment?: string; at: string }
+  readyAt?: string
+  acceptedAt?: string
+  pickedUpAt?: string
+  deliveredAt?: string
   createdAt: string
 }
 

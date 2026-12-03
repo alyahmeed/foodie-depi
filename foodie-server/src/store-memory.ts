@@ -2,7 +2,7 @@ import bcrypt from 'bcryptjs'
 import { randomUUID } from 'node:crypto'
 import type { CreateUserInput, PlaceOrderInput, Store } from './store-types.js'
 import type { JoinRequest, MenuItem, Order, OrderStatus, PublicUser, Restaurant, User } from './types.js'
-import { publicUser, seedData } from './seed-data.js'
+import { byNewest, publicUser, seedData } from './seed-data.js'
 
 export class MemoryStore implements Store {
   db = seedData()
@@ -60,7 +60,7 @@ export class MemoryStore implements Store {
   }
 
   async createOrder(input: PlaceOrderInput): Promise<Order> {
-    const order: Order = { ...input, id: `FD-${Math.floor(2000 + Math.random() * 8000)}`, createdAt: 'الآن' }
+    const order: Order = { ...input, id: `FD-${Math.floor(2000 + Math.random() * 8000)}`, createdAt: new Date().toISOString() }
     this.db.orders.unshift(order)
     return order
   }
@@ -69,17 +69,75 @@ export class MemoryStore implements Store {
     return this.db.orders.find((o) => o.id === id)
   }
 
-  async getOrders(params: { restaurantId?: string; customerEmail?: string }): Promise<Order[]> {
+  async getOrders(params: {
+    restaurantId?: string
+    customerEmail?: string
+    courierId?: string
+    status?: OrderStatus
+    availableOnly?: boolean
+  }): Promise<Order[]> {
     return this.db.orders.filter((o) => {
       if (params.restaurantId && o.restaurantId !== params.restaurantId) return false
       if (params.customerEmail && o.customerEmail?.toLowerCase() !== params.customerEmail.toLowerCase()) return false
+      if (params.courierId && o.courierId !== params.courierId) return false
+      if (params.status && o.status !== params.status) return false
+      if (params.availableOnly && (o.status !== 'readyForPickup' || o.courierId)) return false
       return true
-    })
+    }).sort(byNewest)
   }
 
   async updateOrderStatus(id: string, status: OrderStatus): Promise<Order | undefined> {
     const order = this.db.orders.find((o) => o.id === id)
-    if (order) order.status = status
+    if (!order) return undefined
+    const now = new Date().toISOString()
+    order.status = status
+    if (status === 'readyForPickup' && !order.readyAt) order.readyAt = now
+    if (status === 'delivered' && !order.deliveredAt) order.deliveredAt = now
+    return order
+  }
+
+  async claimOrder(id: string, courier: { id: string; name: string; phone?: string }): Promise<Order | undefined> {
+    const order = this.db.orders.find(
+      (o) => o.id === id && o.status === 'readyForPickup' && !o.courierId,
+    )
+    if (!order) return undefined
+    const now = new Date().toISOString()
+    order.status = 'onway'
+    order.courierId = courier.id
+    order.courierName = courier.name
+    order.courierPhone = courier.phone
+    order.courierProgress = 0
+    order.acceptedAt = now
+    order.pickedUpAt = now
+    return order
+  }
+
+  async patchOrder(id: string, patch: Partial<Order>): Promise<Order | undefined> {
+    const order = this.db.orders.find((o) => o.id === id)
+    if (!order) return undefined
+    Object.assign(order, patch)
+    return order
+  }
+
+  async markOrderDelivered(id: string, courierId: string): Promise<Order | undefined> {
+    const order = this.db.orders.find((o) => o.id === id && o.courierId === courierId && o.status === 'onway')
+    if (!order) return undefined
+    order.status = 'delivered'
+    order.deliveredAt = new Date().toISOString()
+    return order
+  }
+
+  async releaseOrder(id: string, courierId: string): Promise<Order | undefined> {
+    const order = this.db.orders.find((o) => o.id === id && o.courierId === courierId && o.status === 'onway')
+    if (!order) return undefined
+    delete order.courierId
+    delete order.courierName
+    delete order.courierPhone
+    delete order.courierProgress
+    delete order.courierLocation
+    delete order.acceptedAt
+    delete order.pickedUpAt
+    order.status = 'readyForPickup'
     return order
   }
 

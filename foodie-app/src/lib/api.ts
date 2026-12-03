@@ -3,8 +3,10 @@ import type {
   MenuItem,
   Order,
   OrderStatus,
+  CourierStats,
   PlatformRestaurant,
   Role,
+  TrackInfo,
 } from '../types'
 
 const TOKEN_KEY = 'foodie.token.v1'
@@ -122,6 +124,27 @@ export const api = {
   }) => request<Order>('/orders', { method: 'POST', body: JSON.stringify(input) }),
 
   getOrders: () => request<Order[]>('/orders'),
+
+  getAvailableOrders: () => request<Order[]>('/orders/available'),
+
+  getMyDeliveries: () => request<Order[]>('/orders/mine'),
+
+  claimOrder: (id: string) => request<Order>(`/orders/${id}/claim`, { method: 'POST' }),
+
+  deliverOrder: (id: string, code: string) =>
+    request<Order>(`/orders/${id}/deliver`, { method: 'POST', body: JSON.stringify({ code }) }),
+
+  updateCourierLocation: (id: string, input: { progress?: number; lat?: number; lng?: number }) =>
+    request<Order>(`/orders/${id}/location`, { method: 'POST', body: JSON.stringify(input) }),
+
+  trackOrder: (id: string) => request<TrackInfo>(`/orders/${encodeURIComponent(id)}/track`),
+
+  rateOrder: (id: string, stars: number, comment?: string) =>
+    request<Order>(`/orders/${id}/rate`, { method: 'POST', body: JSON.stringify({ stars, comment }) }),
+
+  getCouriers: () => request<CourierStats[]>('/couriers'),
+
+  releaseOrder: (id: string) => request<Order>(`/orders/${id}/release`, { method: 'POST' }),
 
   updateOrderStatus: (id: string, status: OrderStatus) =>
     request<Order>(`/orders/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),

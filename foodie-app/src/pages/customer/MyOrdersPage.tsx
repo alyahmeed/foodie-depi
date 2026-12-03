@@ -1,26 +1,29 @@
-import { useMemo, useState } from 'react'
-import { Bike, CheckCircle2, ChefHat, Clock3, MapPin, Receipt, RotateCcw } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { Bike, KeyRound, MapPin, Navigation, Receipt, RotateCcw, Star } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { OrderStepper } from '../../components/delivery/OrderTimeline'
+import { StarRating } from '../../components/delivery/StarRating'
 import { EmptyState } from '../../components/EmptyState'
 import { StatusBadge, statusMeta } from '../../components/StatusBadge'
 import { useData } from '../../context/DataContext'
-import { money } from '../../lib/format'
-import type { Order, OrderStatus } from '../../types'
-
-const steps: { status: OrderStatus; label: string; Icon: typeof Clock3 }[] = [
-  { status: 'new', label: 'تم الطلب', Icon: Clock3 },
-  { status: 'preparing', label: 'قيد التحضير', Icon: ChefHat },
-  { status: 'onway', label: 'في الطريق', Icon: Bike },
-  { status: 'delivered', label: 'تم التوصيل', Icon: CheckCircle2 },
-]
+import { money, timeLabel } from '../../lib/format'
+import type { Order } from '../../types'
 
 type Filter = 'all' | 'active' | 'done'
 
 export function MyOrdersPage() {
-  const { orders } = useData()
+  const { orders, refresh } = useData()
   const [filter, setFilter] = useState<Filter>('all')
 
   const mine = useMemo(() => orders.filter((order) => order.mine), [orders])
+  const hasActive = mine.some((order) => !['delivered', 'rejected'].includes(order.status))
+
+  // تحديث تلقائي لحالة الطلبات الجارية.
+  useEffect(() => {
+    if (!hasActive) return
+    const timer = window.setInterval(() => void refresh(), 8000)
+    return () => window.clearInterval(timer)
+  }, [hasActive, refresh])
   const visible = useMemo(() => {
     if (filter === 'active') return mine.filter((order) => !['delivered', 'rejected'].includes(order.status))
     if (filter === 'done') return mine.filter((order) => ['delivered', 'rejected'].includes(order.status))
@@ -77,8 +80,8 @@ export function MyOrdersPage() {
 }
 
 function OrderCard({ order }: { order: Order }) {
-  const currentIndex = steps.findIndex((step) => step.status === order.status)
   const rejected = order.status === 'rejected'
+  const active = !['delivered', 'rejected'].includes(order.status)
 
   return (
     <article className="card p-5">
@@ -89,7 +92,7 @@ function OrderCard({ order }: { order: Order }) {
             <span className="text-sm font-bold text-muted">· {order.restaurantName}</span>
           </div>
           <div className="mt-1 text-[11px] font-bold text-muted">
-            {order.createdAt} · {order.items.map((item) => `${item.qty}× ${item.name}`).join('، ')}
+            {timeLabel(order.createdAt)} · {order.items.map((item) => `${item.qty}× ${item.name}`).join('، ')}
           </div>
         </div>
         <StatusBadge status={order.status} />
@@ -100,29 +103,19 @@ function OrderCard({ order }: { order: Order }) {
           تم رفض الطلب من المطعم. يمكنك المحاولة مرة أخرى أو اختيار مطعم آخر.
         </div>
       ) : (
-        <div className="mt-5 flex flex-wrap items-center gap-y-3">
-          {steps.map((step, index) => {
-            const done = currentIndex >= index
-            return (
-              <div key={step.status} className="flex flex-1 items-center gap-2">
-                <div className="flex items-center gap-2">
-                  <span
-                    className={`grid h-8 w-8 shrink-0 place-items-center rounded-full ${
-                      done ? 'bg-positive text-white' : 'bg-surface-low text-muted'
-                    }`}
-                  >
-                    <step.Icon className="h-4 w-4" />
-                  </span>
-                  <span className={`whitespace-nowrap text-[11px] font-extrabold ${done ? 'text-positive' : 'text-muted'}`}>
-                    {step.label}
-                  </span>
-                </div>
-                {index < steps.length - 1 && (
-                  <span className={`mx-2 hidden h-0.5 flex-1 sm:block ${currentIndex > index ? 'bg-positive' : 'bg-line'}`} />
-                )}
-              </div>
-            )
-          })}
+        <div className="mt-5">
+          <OrderStepper status={order.status} />
+        </div>
+      )}
+
+      {active && order.deliveryCode && (
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-primary-soft px-4 py-2.5">
+          <span className="flex items-center gap-1.5 text-[11px] font-extrabold text-primary">
+            <KeyRound className="h-3.5 w-3.5" /> كود التسليم — اديه للمندوب عند الاستلام
+          </span>
+          <span dir="ltr" className="text-lg font-black tracking-[0.35em] text-primary">
+            {order.deliveryCode}
+          </span>
         </div>
       )}
 
@@ -132,11 +125,25 @@ function OrderCard({ order }: { order: Order }) {
             <MapPin className="h-3.5 w-3.5" /> {order.address}
           </div>
           <div className="flex items-center gap-1.5">
-            <Bike className="h-3.5 w-3.5" /> {statusMeta[order.status].label}
+            <Bike className="h-3.5 w-3.5" />
+            {order.courierName && order.status === 'onway'
+              ? `${order.courierName} في الطريق إليك`
+              : statusMeta[order.status].label}
           </div>
+          {order.rating && (
+            <div className="flex items-center gap-1.5">
+              تقييمك: <StarRating value={order.rating.stars} size="sm" />
+            </div>
+          )}
         </div>
-        <div className="flex items-center gap-3">
-          <span className="text-base font-black">{money(order.total)}</span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="me-1 text-base font-black">{money(order.total)}</span>
+          {!rejected && (
+            <Link to={`/track/${order.id}`} className={`btn btn-sm ${active ? 'btn-primary' : 'btn-ghost'}`}>
+              {active ? <Navigation className="h-3.5 w-3.5" /> : <Star className="h-3.5 w-3.5" />}
+              {active ? 'تتبع الطلب' : order.rating ? 'التفاصيل' : 'قيّم التوصيل'}
+            </Link>
+          )}
           <Link to={`/restaurant/${order.restaurantId}`} className="btn btn-ghost btn-sm">
             <RotateCcw className="h-3.5 w-3.5" /> إعادة الطلب
           </Link>

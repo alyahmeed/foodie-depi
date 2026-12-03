@@ -26,7 +26,7 @@ export function RestaurantOverviewPage() {
   )
 
   const newOrders = restaurantOrders.filter((order) => order.status === 'new')
-  const activeOrders = restaurantOrders.filter((order) => ['new', 'preparing', 'onway'].includes(order.status))
+  const activeOrders = restaurantOrders.filter((order) => ['new', 'preparing', 'readyForPickup', 'onway'].includes(order.status))
   const delivered = restaurantOrders.filter((order) => order.status === 'delivered')
   const revenue = delivered.reduce((sum, order) => sum + order.total, 0)
   const menu = menuItems.filter((item) => item.restaurantId === restaurantId)

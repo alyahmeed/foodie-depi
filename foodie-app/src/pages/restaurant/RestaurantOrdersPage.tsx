@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react'
-import { Bike, Check, ChefHat, ClipboardList, Phone, Printer, X } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { Bike, Check, ChefHat, ClipboardList, PackageCheck, Phone, Printer, X } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { PageHeader } from '../../components/DashboardLayout'
 import { EmptyState } from '../../components/EmptyState'
 import { StatusBadge, statusMeta } from '../../components/StatusBadge'
@@ -15,6 +16,7 @@ const tabs: { id: Tab; label: string }[] = [
   { id: 'all', label: 'الكل' },
   { id: 'new', label: 'جديدة' },
   { id: 'preparing', label: 'قيد التحضير' },
+  { id: 'readyForPickup', label: 'بانتظار المندوب' },
   { id: 'onway', label: 'في الطريق' },
   { id: 'delivered', label: 'مكتملة' },
   { id: 'rejected', label: 'مرفوضة' },
@@ -22,10 +24,16 @@ const tabs: { id: Tab; label: string }[] = [
 
 export function RestaurantOrdersPage() {
   const { user } = useAuth()
-  const { orders, updateOrderStatus } = useData()
+  const { orders, updateOrderStatus, refresh } = useData()
   const { showToast } = useToast()
   const [tab, setTab] = useState<Tab>('all')
   const restaurantId = user?.restaurantId ?? 'r1'
+
+  // متابعة لحظية لاستلام المناديب وتقدّم التوصيل.
+  useEffect(() => {
+    const timer = window.setInterval(() => void refresh(), 8000)
+    return () => window.clearInterval(timer)
+  }, [refresh])
 
   const restaurantOrders = useMemo(
     () => orders.filter((order) => order.restaurantId === restaurantId),
@@ -132,20 +140,21 @@ export function RestaurantOrdersPage() {
                     {order.status === 'preparing' && (
                       <button
                         type="button"
-                        onClick={() => change(order.id, 'onway', 'الطلب في الطريق للعميل')}
+                        onClick={() => change(order.id, 'readyForPickup', 'الطلب جاهز — تم إبلاغ المناديب')}
                         className="btn btn-primary btn-sm"
                       >
-                        <Bike className="h-3.5 w-3.5" /> خرج للتوصيل
+                        <PackageCheck className="h-3.5 w-3.5" /> جاهز للاستلام
                       </button>
                     )}
+                    {order.status === 'readyForPickup' && (
+                      <span className="pill bg-warning-soft text-warning">
+                        <Bike className="h-3.5 w-3.5" /> بانتظار مندوب يستلم الطلب
+                      </span>
+                    )}
                     {order.status === 'onway' && (
-                      <button
-                        type="button"
-                        onClick={() => change(order.id, 'delivered', 'تم تسليم الطلب بنجاح')}
-                        className="btn btn-primary btn-sm"
-                      >
-                        <Check className="h-3.5 w-3.5" /> تم التوصيل
-                      </button>
+                      <Link to={`/track/${order.id}`} className="pill bg-indigo-soft text-indigo hover:underline">
+                        <Bike className="h-3.5 w-3.5" /> مع {order.courierName ?? 'المندوب'} · {order.courierProgress ?? 0}%
+                      </Link>
                     )}
                     {['delivered', 'rejected'].includes(order.status) && (
                       <span className="pill bg-surface-low text-muted">

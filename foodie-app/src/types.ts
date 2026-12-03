@@ -1,6 +1,6 @@
-export type Role = 'customer' | 'restaurant' | 'admin'
+export type Role = 'customer' | 'restaurant' | 'admin' | 'courier'
 
-export type OrderStatus = 'new' | 'preparing' | 'onway' | 'delivered' | 'rejected'
+export type OrderStatus = 'new' | 'preparing' | 'readyForPickup' | 'onway' | 'delivered' | 'rejected'
 
 export interface Restaurant {
   id: string
@@ -58,8 +58,66 @@ export interface Order {
   items: OrderItem[]
   total: number
   status: OrderStatus
+  deliveryFee?: number
+  deliveryCode?: string
+  courierId?: string
+  courierName?: string
+  courierPhone?: string
+  courierProgress?: number
+  courierLocation?: { lat: number; lng: number; updatedAt: string }
+  rating?: OrderRating
+  readyAt?: string
+  acceptedAt?: string
+  pickedUpAt?: string
+  deliveredAt?: string
   createdAt: string
   mine?: boolean
+}
+
+export interface OrderRating {
+  stars: number
+  comment?: string
+  at: string
+}
+
+export interface TrackInfo {
+  id: string
+  status: OrderStatus
+  restaurantId: string
+  restaurantName: string
+  restaurantImage?: string
+  items: OrderItem[]
+  total: number
+  deliveryFee: number
+  createdAt: string
+  readyAt?: string
+  acceptedAt?: string
+  pickedUpAt?: string
+  deliveredAt?: string
+  courierName?: string
+  courierPhone?: string
+  courierProgress: number
+  courierLocation?: { lat: number; lng: number; updatedAt: string }
+  rating?: OrderRating
+  etaMinutes: number
+  address?: string
+  customerName?: string
+  deliveryCode?: string
+  canRate: boolean
+}
+
+export interface CourierStats {
+  id: string
+  name: string
+  email: string
+  phone?: string
+  status: string
+  activeOrderId?: string
+  activeProgress: number
+  delivered: number
+  earnings: number
+  rating: number | null
+  ratingsCount: number
 }
 
 export interface PlatformRestaurant extends Restaurant {

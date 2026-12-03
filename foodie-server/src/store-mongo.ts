@@ -3,7 +3,7 @@ import bcrypt from 'bcryptjs'
 import { randomUUID } from 'node:crypto'
 import type { CreateUserInput, PlaceOrderInput, Store } from './store-types.js'
 import type { JoinRequest, MenuItem, Order, OrderStatus, PublicUser, Restaurant, User } from './types.js'
-import { publicUser, seedData } from './seed-data.js'
+import { byNewest, publicUser, seedData } from './seed-data.js'
 import { JoinRequestModel, MenuItemModel, OrderModel, RestaurantModel, UserModel } from './models.js'
 
 type Doc = Record<string, unknown> & { _id: string; __v?: number }
@@ -18,7 +18,16 @@ function toEntity<T>(doc: Doc | null): T | undefined {
 class MongoStore implements Store {
   async seedIfEmpty(): Promise<void> {
     const users = await UserModel.estimatedDocumentCount()
-    if (users > 0) return
+    if (users > 0) {
+      // قاعدة بيانات قديمة: تأكد من وجود حسابات المناديب بدون حذف أي بيانات.
+      for (const courier of seedData().users.filter((user) => user.role === 'courier')) {
+        if (await UserModel.exists({ email: courier.email })) continue
+        const { id, ...rest } = courier
+        await UserModel.create({ _id: id, ...rest })
+        console.log(`🚴 تمت إضافة حساب المندوب: ${courier.email}`)
+      }
+      return
+    }
     const data = seedData()
     const strip = (items: { id: string }[]) => items.map(({ id, ...rest }) => ({ _id: id, ...rest }))
     await Promise.all([
@@ -89,7 +98,7 @@ class MongoStore implements Store {
   }
 
   async createOrder(input: PlaceOrderInput): Promise<Order> {
-    const order: Order = { ...input, id: `FD-${Math.floor(2000 + Math.random() * 8000)}`, createdAt: 'الآن' }
+    const order: Order = { ...input, id: `FD-${Math.floor(2000 + Math.random() * 8000)}`, createdAt: new Date().toISOString() }
     const { id, ...rest } = order
     await OrderModel.create({ _id: id, ...rest })
     return order
@@ -99,17 +108,97 @@ class MongoStore implements Store {
     return toEntity<Order>(await OrderModel.findById(id).lean<Doc>())
   }
 
-  async getOrders(params: { restaurantId?: string; customerEmail?: string }): Promise<Order[]> {
-    const query: Record<string, string> = {}
+  async getOrders(params: {
+    restaurantId?: string
+    customerEmail?: string
+    courierId?: string
+    status?: OrderStatus
+    availableOnly?: boolean
+  }): Promise<Order[]> {
+    const query: Record<string, unknown> = {}
     if (params.restaurantId) query.restaurantId = params.restaurantId
     if (params.customerEmail) query.customerEmail = params.customerEmail.toLowerCase()
+    if (params.courierId) query.courierId = params.courierId
+    if (params.status) query.status = params.status
+    if (params.availableOnly) {
+      query.status = 'readyForPickup'
+      query.$or = [{ courierId: { $exists: false } }, { courierId: '' }]
+    }
     const docs = await OrderModel.find(query).lean<Doc[]>()
-    return docs.map((doc) => toEntity<Order>(doc)!).filter(Boolean)
+    return docs.map((doc) => toEntity<Order>(doc)!).filter(Boolean).sort(byNewest)
   }
 
   async updateOrderStatus(id: string, status: OrderStatus): Promise<Order | undefined> {
+    const now = new Date().toISOString()
+    const update: Record<string, unknown> = { status }
+    if (status === 'readyForPickup') update.readyAt = now
+    if (status === 'delivered') update.deliveredAt = now
     return toEntity<Order>(
-      await OrderModel.findByIdAndUpdate(id, { $set: { status } }, { returnDocument: 'after' }).lean<Doc>(),
+      await OrderModel.findByIdAndUpdate(id, { $set: update }, { returnDocument: 'after' }).lean<Doc>(),
+    )
+  }
+
+  async claimOrder(id: string, courier: { id: string; name: string; phone?: string }): Promise<Order | undefined> {
+    const now = new Date().toISOString()
+    return toEntity<Order>(
+      await OrderModel.findOneAndUpdate(
+        {
+          _id: id,
+          status: 'readyForPickup',
+          $or: [{ courierId: { $exists: false } }, { courierId: '' }],
+        },
+        {
+          $set: {
+            status: 'onway',
+            courierId: courier.id,
+            courierName: courier.name,
+            courierPhone: courier.phone ?? '',
+            courierProgress: 0,
+            acceptedAt: now,
+            pickedUpAt: now,
+          },
+        },
+        { returnDocument: 'after' },
+      ).lean<Doc>(),
+    )
+  }
+
+  async patchOrder(id: string, patch: Partial<Order>): Promise<Order | undefined> {
+    const { id: _ignored, ...rest } = patch
+    void _ignored
+    return toEntity<Order>(
+      await OrderModel.findByIdAndUpdate(id, { $set: rest }, { returnDocument: 'after' }).lean<Doc>(),
+    )
+  }
+
+  async markOrderDelivered(id: string, courierId: string): Promise<Order | undefined> {
+    return toEntity<Order>(
+      await OrderModel.findOneAndUpdate(
+        { _id: id, courierId, status: 'onway' },
+        { $set: { status: 'delivered', deliveredAt: new Date().toISOString() } },
+        { returnDocument: 'after' },
+      ).lean<Doc>(),
+    )
+  }
+
+  async releaseOrder(id: string, courierId: string): Promise<Order | undefined> {
+    return toEntity<Order>(
+      await OrderModel.findOneAndUpdate(
+        { _id: id, courierId, status: 'onway' },
+        {
+          $set: { status: 'readyForPickup' },
+          $unset: {
+            courierId: '',
+            courierName: '',
+            courierPhone: '',
+            courierProgress: '',
+            courierLocation: '',
+            acceptedAt: '',
+            pickedUpAt: '',
+          },
+        },
+        { returnDocument: 'after' },
+      ).lean<Doc>(),
     )
   }
 

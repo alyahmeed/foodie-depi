@@ -31,12 +31,34 @@ async function smoke() {
   const updated = await store.updateOrderStatus(order.id, 'preparing')
   if (updated?.status !== 'preparing') throw new Error('Order status update failed')
 
+  const ready = await store.updateOrderStatus(order.id, 'readyForPickup')
+  if (ready?.status !== 'readyForPickup') throw new Error('Ready-for-pickup transition failed')
+
+  const courier = await store.findUserByEmail('courier@foodie.eg')
+  if (!courier || courier.role !== 'courier') throw new Error('Demo courier not found')
+  const available = await store.getOrders({ status: 'readyForPickup', availableOnly: true })
+  if (!available.some((item) => item.id === order.id)) throw new Error('Order missing from available pool')
+
+  const claimed = await store.claimOrder(order.id, { id: courier.id, name: courier.name })
+  if (claimed?.status !== 'onway' || claimed.courierId !== courier.id || !claimed.acceptedAt) {
+    throw new Error('Courier claim failed')
+  }
+  if (await store.claimOrder(order.id, { id: courier.id, name: courier.name })) {
+    throw new Error('Double claim should not be allowed')
+  }
+
+  const delivered = await store.markOrderDelivered(order.id, courier.id)
+  if (delivered?.status !== 'delivered' || !delivered.deliveredAt) throw new Error('Courier delivery failed')
+  const mine = await store.getOrders({ courierId: courier.id })
+  if (!mine.some((item) => item.id === order.id)) throw new Error('Delivered order missing from courier history')
+
   console.log('✅ Smoke test passed:', {
     user: user.email,
+    courier: courier.email,
     restaurants: restaurants.length,
     menuItems: menu.length,
-    order: updated.id,
-    status: updated.status,
+    order: delivered.id,
+    status: delivered.status,
   })
   await disconnectDB()
 }

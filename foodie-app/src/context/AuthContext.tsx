@@ -46,6 +46,12 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
     label: 'صاحب السلسلة',
     user: { id: 'u-admin', name: 'سارة خالد', email: 'super@foodie.eg', role: 'admin', phone: '01555666777' },
   },
+  {
+    email: 'courier@foodie.eg',
+    password: 'Courier@2026',
+    label: 'مندوب توصيل',
+    user: { id: 'u-courier', name: 'محمد السيد', email: 'courier@foodie.eg', role: 'courier', phone: '01011223344' },
+  },
 ]
 
 type LoginResult = { ok: true; user: AuthUser } | { ok: false; error: string }
@@ -180,10 +186,12 @@ export const roleHome: Record<Role, string> = {
   customer: '/',
   restaurant: '/restaurant-dashboard',
   admin: '/admin',
+  courier: '/courier',
 }
 
 export const roleLabel: Record<Role, string> = {
   customer: 'عميل',
   restaurant: 'مدير مطعم',
   admin: 'صاحب السلسلة',
+  courier: 'مندوب توصيل',
 }

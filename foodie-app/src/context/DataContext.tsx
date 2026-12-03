@@ -64,6 +64,7 @@ const roleLabels: Record<string, string> = {
   customer: 'عميل',
   restaurant: 'مطعم',
   admin: 'Super Admin',
+  courier: 'مندوب',
 }
 
 function loadStored<T>(key: string, fallback: T): T {
@@ -232,9 +233,13 @@ export function DataProvider({ children }: { children: ReactNode }) {
       setOrders((current) => current.map((order) => (order.id === id ? { ...order, ...updated } : order)))
       setApiOnline(true)
     } catch (error) {
-      if (!(error instanceof ApiError) || error.status !== 0) console.warn('فشل تحديث حالة الطلب', error)
+      if (!(error instanceof ApiError) || error.status !== 0) {
+        console.warn('فشل تحديث حالة الطلب', error)
+        // السيرفر رفض التغيير (مثلًا انتقال غير مسموح) — رجّع الحالة الحقيقية.
+        void refresh()
+      }
     }
-  }, [])
+  }, [refresh])
 
   const addMenuItem = useCallback(
     async (input: {

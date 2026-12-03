@@ -16,6 +16,7 @@ const roles = [
   { role: 'customer' as const, label: 'العميل' },
   { role: 'restaurant' as const, label: 'مدير المطعم' },
   { role: 'admin' as const, label: 'صاحب السلسلة' },
+  { role: 'courier' as const, label: 'المندوب' },
 ]
 
 export function TopBar() {
@@ -76,6 +77,9 @@ export function TopBar() {
           </button>
           <NavLink to="/orders" className={navLinkClass}>
             طلباتي
+          </NavLink>
+          <NavLink to="/track" className={navLinkClass}>
+            تتبع طلب
           </NavLink>
         </nav>
 
@@ -166,6 +170,9 @@ export function TopBar() {
             </button>
             <NavLink to="/orders" onClick={() => setMenuOpen(false)} className={navLinkClass}>
               طلباتي
+            </NavLink>
+            <NavLink to="/track" onClick={() => setMenuOpen(false)} className={navLinkClass}>
+              تتبع طلب
             </NavLink>
             <div className="my-2 h-px bg-line" />
             <span className="px-3 pb-1 text-[10px] font-extrabold text-muted">تبديل الدور (ديمو)</span>
