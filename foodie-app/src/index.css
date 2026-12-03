@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+  ::selection {
+    @apply bg-primary-container text-white;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-extrabold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-primary-container text-white shadow-[0_10px_24px_-10px_rgba(249,115,22,0.8)] hover:-translate-y-0.5 hover:bg-primary;
+  }
+  .btn-dark {
+    @apply bg-ink text-white hover:-translate-y-0.5 hover:bg-black;
+  }
+  .btn-ghost {
+    @apply border border-line bg-surface-white text-ink hover:border-primary-container hover:text-primary;
+  }
+  .btn-sm {
+    @apply rounded-lg px-3 py-1.5 text-xs;
+  }
+  .card {
+    @apply rounded-card border border-line bg-surface-white shadow-card;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-surface-white px-4 py-2.5 text-sm font-semibold text-ink outline-none transition focus:border-primary-container focus:ring-4 focus:ring-primary-soft;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-extrabold text-ink;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-extrabold leading-4;
+  }
+  .chip {
+    @apply inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border border-line bg-surface-white px-4 py-2 text-xs font-extrabold text-muted transition-all hover:border-primary-container hover:text-primary;
+  }
+  .chip-active {
+    @apply border-primary-container bg-primary-container text-white hover:border-primary-container hover:text-white;
+  }
+  .table-wrap {
+    @apply overflow-x-auto;
+  }
+  .data-table {
+    @apply w-full min-w-[640px] border-collapse text-sm;
+  }
+  .data-table th {
+    @apply whitespace-nowrap border-b border-line bg-surface-low px-4 py-3 text-start text-[11px] font-extrabold text-muted;
+  }
+  .data-table td {
+    @apply border-b border-line px-4 py-3.5 align-middle font-semibold;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

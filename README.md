@@ -2,16 +2,148 @@
 
 مشروع تخرج ضمن مبادرة **رواد مصر الرقمية (DEPI) — مسار React**.
 
-## 🔗 الروابط المباشرة
-- **الموقع التفاعلي (Live UI):** https://alyahmeed.github.io/foodie-depi/
-- **صفحة التسجيل والدخول (3 أدوار):** https://alyahmeed.github.io/foodie-depi/05-auth-login-register.html
-- **لوحة مدير المطعم والفروع:** https://alyahmeed.github.io/foodie-depi/06-restaurant-dashboard.html
-- **لوحة صاحب السلسلة / السوبر أدمن:** https://alyahmeed.github.io/foodie-depi/08-super-admin-overview.html
-- **معرض كل الشاشات (10 شاشات):** https://alyahmeed.github.io/foodie-depi/screens-gallery.html
+النسخة الحالية **Full-Stack**: واجهة React عربية بالكامل RTL، متصلة بـ **Node.js / Express / MongoDB** مع مصادقة JWT وصلاحيات منفصلة للأدوار الثلاثة.
 
-## 📁 محتويات المستودع
-- `foodie-ui/` و `docs/`: جميع شاشات الـ UI الكاملة (RTL + Cairo + Tailwind CSS) للأدوار الثلاثة (`Customer`، `Restaurant Admin`، `Super Admin / Chain Owner`).
-- `Foodie-DEPI-Presentation-RTL.pptx`: العرض التقديمي الشامل (14 شريحة) لاجتماع المتابعة.
-- `DESIGN.md`: نظام التصميم والألوان والخطوط (`#F97316`، `#FFFAF6`، `#1C1917`، `#16A34A`، `#4F46E5`).
-- `FOODIE-PROMPT.md` و `FOODIE-STITCH-PROMPT.md`: برومبتات توليد الواجهات.
-- `Foodie-Meeting-Plan-968bdf98.docx` و `Ta'am Platform — Project Documentation.pdf`: خطة الاجتماع والتوثيق.
+## 🚀 التشغيل السريع
+
+### 1) المتطلبات
+
+- Node.js 20+
+- MongoDB 7+ (اختياري — يوجد Fallback في الذاكرة)
+
+### 2) تشغيل الـ API
+
+```bash
+cd foodie-server
+npm install
+copy .env.example .env      # على macOS/Linux: cp .env.example .env
+npm run dev
+```
+
+يعمل الـ API على `http://localhost:4000`، وفحص الحالة على:
+
+```text
+http://localhost:4000/api/health
+```
+
+> لو MongoDB غير متاح، السيرفر يشتغل تلقائيًا بتخزين مؤقت في الذاكرة بدل ما يقف.
+
+### 3) تشغيل الواجهة
+
+```bash
+cd foodie-app
+npm install
+npm run dev
+```
+
+افتح `http://localhost:5173`. الواجهة بتوجّه طلبات `/api` تلقائيًا للـ API أثناء التطوير.
+
+## 👥 حسابات الديمو
+
+| الدور | البريد | كلمة المرور |
+| --- | --- | --- |
+| عميل | `user@foodie.eg` | `User@2026` |
+| مدير مطعم | `admin@foodie.eg` | `Admin@2026` |
+| صاحب السلسلة / Super Admin | `super@foodie.eg` | `Super@2026` |
+
+يوجد دخول سريع بضغطة واحدة من صفحة `/login`، وتبديل سريع للأدوار من الشريط العلوي.
+
+### إعادة زرع بيانات الديمو
+
+```bash
+cd foodie-server
+npm run seed:reset
+```
+
+> هذا الأمر **يحذف كل البيانات الحالية** في قاعدة `foodie` ثم يعيد زرع المطاعم والمنيو والطلبات وطلبات الانضمام.
+
+## 🧱 التقنيات
+
+| الطبقة | التقنية |
+| --- | --- |
+| الواجهة | Vite + React 19 + TypeScript + Tailwind CSS + React Router |
+| الحالة | Context API (Auth / Data / Cart / Toast) |
+| السيرفر | Node.js + Express 5 + TypeScript |
+| قاعدة البيانات | MongoDB + Mongoose |
+| المصادقة | JWT + bcryptjs |
+| التخزين الاحتياطي | In-Memory Store عند تعذّر MongoDB |
+
+## 🎯 نطاق المشروع
+
+| الدور | أهم الصلاحيات |
+| --- | --- |
+| **العميل** | تصفح المطاعم والبحث والفلترة، منيو وتقييمات، سلة، إتمام طلب، تتبع الطلبات |
+| **مدير المطعم** | إدارة الطلبات وتحديث حالتها، المنيو (إضافة/تعديل/إيقاف)، الفروع، الإعدادات |
+| **صاحب السلسلة (Super Admin)** | إدارة المطاعم (تفعيل/إيقاف)، المستخدمون، طلبات الانضمام، مؤشرات المنصة |
+
+## 🔌 أهم مسارات الـ API
+
+| المسار | الوظيفة |
+| --- | --- |
+| `POST /api/auth/register` | تسجيل عميل جديد |
+| `POST /api/auth/login` | تسجيل الدخول وإرجاع JWT |
+| `GET /api/auth/me` | بيانات المستخدم الحالي |
+| `GET /api/restaurants` | المطاعم النشطة |
+| `GET /api/menu?restaurantId=r1` | منيو مطعم |
+| `POST /api/orders` | إنشاء طلب |
+| `GET /api/orders` | طلبات المستخدم حسب دوره |
+| `PATCH /api/orders/:id/status` | تحديث حالة الطلب |
+| `GET /api/users` | المستخدمون (Super Admin) |
+| `GET /api/join-requests` | طلبات الانضمام (Super Admin) |
+| `POST /api/join-requests` | إرسال طلب انضمام مطعم جديد |
+
+التفاصيل الكاملة في [`foodie-server/README.md`](foodie-server/README.md).
+
+## 📁 بنية المستودع
+
+```text
+foodie-app/       واجهة React + TypeScript
+foodie-server/    API بـ Express + MongoDB
+foodie-ui/        شاشات HTML للنسخة الأولى (مرجع بصري)
+docs/             مستندات التصميم والاجتماع
+vercel.json       إعداد نشر الواجهة على Vercel
+```
+
+## 🧪 البناء والاختبار
+
+```bash
+# الواجهة
+cd foodie-app
+npm run build
+
+# السيرفر
+cd foodie-server
+npm run build
+npm test
+```
+
+## ☁️ النشر
+
+### خيار 1 — خدمة واحدة (الأسهل)
+
+1. ابنِ الواجهة: `cd foodie-app && npm run build`
+2. شغّل السيرفر: `cd foodie-server && npm run build && npm start`
+
+السيرفر يخدم `foodie-app/dist` تلقائيًا لو موجود، وبالتالي الواجهة والـ API على نفس الدومين.
+
+### خيار 2 — نشر منفصل
+
+- **الواجهة:** Vercel / Netlify، واضبط `VITE_API_BASE=https://your-api.example.com/api` قبل البناء.
+- **الـ API:** Render / Railway / VPS، واضبط `MONGODB_URI` و`JWT_SECRET` و`CLIENT_ORIGIN`.
+
+ملف `vercel.json` في الجذر يجهّز بناء الواجهة من `foodie-app`.
+
+## 🔗 نسخة HTML السابقة (مرجع بصري)
+
+- **الموقع التفاعلي:** https://alyahmeed.github.io/foodie-depi/
+- **صفحة التسجيل والدخول:** https://alyahmeed.github.io/foodie-depi/05-auth-login-register.html
+- **لوحة مدير المطعم:** https://alyahmeed.github.io/foodie-depi/06-restaurant-dashboard.html
+- **لوحة السوبر أدمن:** https://alyahmeed.github.io/foodie-depi/08-super-admin-overview.html
+- **معرض الشاشات:** https://alyahmeed.github.io/foodie-depi/screens-gallery.html
+
+## 🛣️ الخطوات التالية
+
+1. رفع الصور الحقيقية للمطاعم والأصناف (Cloudinary / S3).
+2. بوابات دفع حقيقية بدل الدفع التجريبي.
+3. إشعارات لحظية للطلبات (WebSocket / Push).
+4. اختبارات E2E ووحدات أوسع للـ API.
