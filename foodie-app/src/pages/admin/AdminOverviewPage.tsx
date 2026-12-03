@@ -80,7 +80,7 @@ export function AdminOverviewPage() {
               <TrendingUp className="h-3.5 w-3.5" /> +18%
             </span>
           </div>
-          <div className="flex h-48 items-end justify-between gap-2 sm:gap-4">
+          <div className="flex h-48 items-stretch justify-between gap-2 sm:gap-4">
             {weeks.map((week) => (
               <div key={week.label} className="flex flex-1 flex-col items-center gap-2">
                 <span className="text-[10px] font-black text-muted">{week.value}</span>
