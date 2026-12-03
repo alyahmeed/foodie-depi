@@ -1,9 +1,8 @@
 import { useState } from 'react'
-import { ChevronDown, LogOut, MapPin, Menu, ShoppingBag, X } from 'lucide-react'
+import { ChevronDown, LayoutDashboard, LogOut, MapPin, Menu, ShoppingBag, X } from 'lucide-react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { roleHome, roleLabel, useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
-import { useToast } from '../context/ToastContext'
 import { initial } from '../lib/format'
 import { Logo } from './Logo'
 
@@ -12,17 +11,9 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     isActive ? 'bg-primary-soft text-primary' : 'text-muted hover:text-ink'
   }`
 
-const roles = [
-  { role: 'customer' as const, label: 'العميل' },
-  { role: 'restaurant' as const, label: 'مدير المطعم' },
-  { role: 'admin' as const, label: 'صاحب السلسلة' },
-  { role: 'courier' as const, label: 'المندوب' },
-]
-
 export function TopBar() {
-  const { user, logout, quickLogin } = useAuth()
+  const { user, logout } = useAuth()
   const { count, openCart } = useCart()
-  const { showToast } = useToast()
   const location = useLocation()
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -36,17 +27,6 @@ export function TopBar() {
       window.setTimeout(() => {
         document.getElementById('restaurants')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }, 120)
-    }
-  }
-
-  const switchRole = async (role: (typeof roles)[number]['role']) => {
-    try {
-      const account = await quickLogin(role)
-      showToast(`دخول تجريبي: ${roleLabel[role]}`)
-      setMenuOpen(false)
-      navigate(roleHome[account.role])
-    } catch (error) {
-      showToast(error instanceof Error ? error.message : 'تعذّر تبديل الدور', 'info')
     }
   }
 
@@ -98,24 +78,14 @@ export function TopBar() {
             )}
           </button>
 
-          <div className="hidden items-center gap-1 rounded-full border border-line bg-surface-low p-1 text-[11px] font-extrabold xl:flex">
-            {roles.map((entry) => (
-              <button
-                key={entry.role}
-                type="button"
-                onClick={() => void switchRole(entry.role)}
-                className={`rounded-full px-3 py-1.5 transition ${
-                  user?.role === entry.role
-                    ? entry.role === 'admin'
-                      ? 'bg-indigo text-white'
-                      : 'bg-primary-container text-white'
-                    : 'text-muted hover:text-ink'
-                }`}
-              >
-                {entry.label}
-              </button>
-            ))}
-          </div>
+          {user && user.role !== 'customer' && (
+            <Link
+              to={roleHome[user.role]}
+              className="hidden items-center gap-1.5 rounded-xl bg-ink px-3.5 py-2.5 text-xs font-extrabold text-white transition hover:bg-black md:inline-flex"
+            >
+              <LayoutDashboard className="h-4 w-4" /> لوحة التحكم
+            </Link>
+          )}
 
           {user ? (
             <div className="flex items-center gap-2">
@@ -175,23 +145,6 @@ export function TopBar() {
               تتبع طلب
             </NavLink>
             <div className="my-2 h-px bg-line" />
-            <span className="px-3 pb-1 text-[10px] font-extrabold text-muted">تبديل الدور (ديمو)</span>
-            <div className="flex flex-wrap gap-1.5 px-2">
-              {roles.map((entry) => (
-                <button
-                  key={entry.role}
-                  type="button"
-                  onClick={() => void switchRole(entry.role)}
-                  className={`rounded-full border px-3 py-1.5 text-[11px] font-extrabold transition ${
-                    user?.role === entry.role
-                      ? 'border-primary-container bg-primary-soft text-primary'
-                      : 'border-line text-muted'
-                  }`}
-                >
-                  {entry.label}
-                </button>
-              ))}
-            </div>
             <div className="mt-2 flex items-center gap-2 px-2">
               {user ? (
                 <button
