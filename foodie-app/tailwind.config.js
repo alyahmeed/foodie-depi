@@ -1,40 +1,53 @@
 /** @type {import('tailwindcss').Config} */
+// هوية Foodie: لون «كركديه» أساسي على خلفيات محايدة، وزعفران للتقييمات.
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        canvas: '#FFFAF6',
-        surface: '#FFF8F5',
+        canvas: '#FAFAF9',
+        surface: '#F7F6F5',
         'surface-white': '#FFFFFF',
-        'surface-low': '#FAF2EE',
-        'surface-container': '#F4ECE8',
-        ink: '#1E1B19',
-        muted: '#78716C',
-        line: '#EBE1D7',
-        primary: '#9D4300',
-        'primary-container': '#F97316',
-        'primary-soft': '#FFF1E7',
-        positive: '#16A34A',
-        'positive-soft': '#DCFCE7',
-        indigo: '#4F46E5',
-        'indigo-soft': '#EEF2FF',
-        warning: '#D97706',
-        'warning-soft': '#FEF3C7',
-        danger: '#DC2626',
-        'danger-soft': '#FEE2E2',
+        'surface-low': '#F4F2F1',
+        'surface-container': '#ECE9E7',
+        ink: '#1C1517',
+        muted: '#6F6669',
+        line: '#E8E3E1',
+        // primary = نسخة أغمق للنصوص والـ hover، primary-container = لون البراند الأساسي
+        primary: '#86123B',
+        'primary-container': '#A3184A',
+        'primary-soft': '#FBEEF2',
+        saffron: '#E8A317',
+        'saffron-soft': '#FDF5E1',
+        positive: '#12805C',
+        'positive-soft': '#E4F3EC',
+        indigo: '#2F55C9',
+        'indigo-soft': '#ECF1FD',
+        warning: '#B45309',
+        'warning-soft': '#FDF1DC',
+        danger: '#D92D20',
+        'danger-soft': '#FDECEA',
       },
       fontFamily: {
-        sans: ['Cairo', 'system-ui', 'sans-serif'],
+        sans: ['"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
+        display: ['Alexandria', '"IBM Plex Sans Arabic"', 'sans-serif'],
+      },
+      // أوزان أهدى: الكود القديم يستخدم black/extrabold بكثرة، فنخفّفها مركزيًا.
+      fontWeight: {
+        semibold: '500',
+        bold: '500',
+        extrabold: '600',
+        black: '700',
       },
       borderRadius: {
-        card: '20px',
-        hero: '28px',
+        card: '16px',
+        hero: '24px',
       },
       boxShadow: {
-        card: '0 4px 20px -2px rgba(28,25,23,0.06)',
-        cardHover: '0 16px 38px -10px rgba(28,25,23,0.18)',
-        glow: '0 14px 30px -10px rgba(249,115,22,0.55)',
+        card: '0 1px 2px rgba(28,21,23,0.04)',
+        cardHover: '0 10px 28px -14px rgba(28,21,23,0.22)',
+        glow: 'none',
+        float: '0 18px 40px -18px rgba(28,21,23,0.35)',
       },
       keyframes: {
         'fade-in': {
@@ -45,15 +58,15 @@ export default {
           from: { transform: 'translateX(-100%)' },
           to: { transform: 'translateX(0)' },
         },
-        'rise': {
-          from: { opacity: '0', transform: 'translateY(14px)' },
+        rise: {
+          from: { opacity: '0', transform: 'translateY(10px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
       },
       animation: {
-        'fade-in': 'fade-in .25s ease-out',
+        'fade-in': 'fade-in .2s ease-out',
         'slide-in': 'slide-in .3s cubic-bezier(.4,0,.2,1)',
-        rise: 'rise .35s ease-out both',
+        rise: 'rise .3s ease-out both',
       },
     },
   },

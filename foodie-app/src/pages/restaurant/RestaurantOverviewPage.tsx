@@ -54,7 +54,7 @@ export function RestaurantOverviewPage() {
   return (
     <div>
       <PageHeader
-        title={`أهلًا، ${user?.name ?? 'مدير المطعم'} 👋`}
+        title={`أهلًا، ${user?.name ?? 'مدير المطعم'}`}
         subtitle="نظرة سريعة على أداء مطعمك اليوم"
         action={
           <Link to="/restaurant-dashboard/orders" className="btn btn-primary btn-sm">
@@ -165,12 +165,12 @@ export function RestaurantOverviewPage() {
             </Link>
           </section>
 
-          <section className="rounded-card bg-gradient-to-l from-primary-container to-rose-500 p-5 text-white">
+          <section className="rounded-card bg-ink p-5 text-white">
             <h2 className="text-sm font-black">الطلبات النشطة</h2>
-            <p className="mt-1 text-[11px] font-bold text-white/85">
+            <p className="mt-1 text-xs leading-6 text-white/70">
               لديك {activeOrders.length} طلب قيد التنفيذ الآن. تابعها واضغط على تحديث الحالة.
             </p>
-            <Link to="/restaurant-dashboard/orders" className="btn btn-sm mt-4 w-full bg-white text-primary hover:bg-white/90">
+            <Link to="/restaurant-dashboard/orders" className="btn btn-sm mt-4 w-full bg-white text-ink hover:bg-surface-container">
               متابعة الآن
             </Link>
           </section>

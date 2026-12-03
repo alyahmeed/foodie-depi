@@ -86,7 +86,7 @@ export function AdminOverviewPage() {
                 <span className="text-[10px] font-black text-muted">{week.value}</span>
                 <div className="flex w-full flex-1 items-end">
                   <div
-                    className="w-full rounded-t-lg bg-gradient-to-t from-indigo to-indigo/50 transition-all hover:from-primary-container hover:to-primary-container/60"
+                    className="w-full rounded-t-md bg-primary-container/85 transition-colors hover:bg-primary-container"
                     style={{ height: `${(week.value / maxWeek) * 100}%` }}
                   />
                 </div>

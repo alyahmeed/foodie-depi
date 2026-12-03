@@ -191,7 +191,7 @@ function TrackDetails({ id }: { id: string }) {
                   </div>
                   <div className="h-2 overflow-hidden rounded-full bg-surface-low">
                     <div
-                      className="h-full rounded-full bg-gradient-to-l from-primary-container to-amber-400 transition-all duration-1000"
+                      className="h-full rounded-full bg-primary-container transition-all duration-1000"
                       style={{ width: `${info.courierProgress}%` }}
                     />
                   </div>

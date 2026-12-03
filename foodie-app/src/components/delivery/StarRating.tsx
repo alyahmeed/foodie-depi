@@ -14,7 +14,7 @@ export function StarRating({
     <div className="flex items-center gap-0.5" dir="ltr" aria-label={`${value} من 5`}>
       {[1, 2, 3, 4, 5].map((star) => {
         const icon = (
-          <Star className={`${box} ${star <= value ? 'fill-amber-400 text-amber-400' : 'text-line'}`} />
+          <Star className={`${box} ${star <= value ? 'fill-saffron text-saffron' : 'text-line'}`} />
         )
         return onChange ? (
           <button

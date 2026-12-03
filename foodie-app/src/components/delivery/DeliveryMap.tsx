@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import { Bike, House, Store } from 'lucide-react'
 import type { OrderStatus } from '../../types'
 
 // مسار الرحلة من المطعم (بداية) إلى العميل (نهاية) على خريطة مبسّطة.
@@ -34,7 +35,7 @@ export function DeliveryMap({
   }, [value])
 
   return (
-    <div className={`relative overflow-hidden rounded-2xl bg-[#F3EEE8] ${className}`}>
+    <div className={`relative overflow-hidden rounded-2xl bg-[#F1EFEC] ${className}`}>
       <svg viewBox="0 0 480 270" className="block h-full w-full" role="img" aria-label="خريطة تتبع المندوب">
         {/* بلوكات المباني */}
         {Array.from({ length: 6 }).map((_, col) =>
@@ -46,12 +47,12 @@ export function DeliveryMap({
               width={62}
               height={48}
               rx={8}
-              fill={(col + row) % 5 === 0 ? '#DCEFD9' : '#FBF8F4'}
+              fill={(col + row) % 5 === 0 ? '#E2EEE5' : '#FAF9F7'}
             />
           )),
         )}
         {/* نهر صغير للزينة */}
-        <path d="M 0 250 C 120 230, 220 270, 480 236 L 480 270 L 0 270 Z" fill="#D6E8F5" />
+        <path d="M 0 250 C 120 230, 220 270, 480 236 L 480 270 L 0 270 Z" fill="#DCE7F2" />
 
         {/* المسار الكامل */}
         <path d={ROUTE} fill="none" stroke="#FFFFFF" strokeWidth={14} strokeLinecap="round" />
@@ -59,7 +60,7 @@ export function DeliveryMap({
           ref={pathRef}
           d={ROUTE}
           fill="none"
-          stroke="#E7DED5"
+          stroke="#DDD7D3"
           strokeWidth={6}
           strokeLinecap="round"
           strokeDasharray="2 10"
@@ -68,7 +69,7 @@ export function DeliveryMap({
         <path
           d={ROUTE}
           fill="none"
-          stroke="#F97316"
+          stroke="#A3184A"
           strokeWidth={6}
           strokeLinecap="round"
           pathLength={100}
@@ -82,34 +83,28 @@ export function DeliveryMap({
           {!moving && (
             <circle
               r={24}
-              fill="#F97316"
+              fill="#A3184A"
               opacity={0.18}
               className="animate-ping"
               style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
             />
           )}
-          <circle r={17} fill="#FFFFFF" stroke="#F97316" strokeWidth={3} />
-          <text textAnchor="middle" dominantBaseline="central" fontSize={16}>
-            🏪
-          </text>
+          <circle r={17} fill="#FFFFFF" stroke="#A3184A" strokeWidth={3} />
+          <Store x={-9} y={-9} width={18} height={18} color="#A3184A" strokeWidth={2.2} />
         </g>
 
         {/* العميل */}
         <g transform={`translate(${END.x} ${END.y})`}>
-          <circle r={17} fill="#FFFFFF" stroke="#16A34A" strokeWidth={3} />
-          <text textAnchor="middle" dominantBaseline="central" fontSize={16}>
-            🏠
-          </text>
+          <circle r={17} fill="#FFFFFF" stroke="#12805C" strokeWidth={3} />
+          <House x={-9} y={-9} width={18} height={18} color="#12805C" strokeWidth={2.2} />
         </g>
 
         {/* المندوب */}
         {moving && (
           <g style={{ transform: `translate(${point.x}px, ${point.y}px)`, transition: 'transform 1s ease' }}>
-            {status === 'onway' && <circle r={26} fill="#4F46E5" opacity={0.15} className="animate-pulse" />}
-            <circle r={18} fill="#4F46E5" stroke="#FFFFFF" strokeWidth={3} />
-            <text textAnchor="middle" dominantBaseline="central" fontSize={17}>
-              🛵
-            </text>
+            {status === 'onway' && <circle r={26} fill="#2F55C9" opacity={0.15} className="animate-pulse" />}
+            <circle r={18} fill="#2F55C9" stroke="#FFFFFF" strokeWidth={3} />
+            <Bike x={-10} y={-10} width={20} height={20} color="#FFFFFF" strokeWidth={2.2} />
           </g>
         )}
       </svg>

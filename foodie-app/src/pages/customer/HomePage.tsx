@@ -1,25 +1,25 @@
 import { useMemo, useState } from 'react'
 import {
+  Banknote,
   Bike,
   CakeSlice,
-  Flame,
   Fish,
+  Flame,
   Leaf,
+  MapPinned,
   Pizza,
   Sandwich,
   Search,
   ShieldCheck,
-  Sparkles,
   Star,
   Store,
-  Tag,
   UtensilsCrossed,
   Zap,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { DeliveryMap } from '../../components/delivery/DeliveryMap'
 import { RestaurantCard } from '../../components/RestaurantCard'
 import { useData } from '../../context/DataContext'
-import { asset } from '../../lib/format'
 
 const categories = [
   { label: 'الكل', Icon: UtensilsCrossed },
@@ -33,8 +33,8 @@ const categories = [
 
 const filters = [
   { id: 'top-rated', label: 'الأعلى تقييمًا', Icon: Star },
-  { id: 'fastest', label: 'الأسرع توصيلًا', Icon: Zap },
-  { id: 'free-delivery', label: 'توصيل مجاني فقط', Icon: Bike },
+  { id: 'fastest', label: 'الأسرع', Icon: Zap },
+  { id: 'free-delivery', label: 'توصيل مجاني', Icon: Bike },
 ] as const
 
 type FilterId = (typeof filters)[number]['id']
@@ -69,20 +69,18 @@ export function HomePage() {
 
   return (
     <div>
-      <section className="relative overflow-hidden border-b border-line bg-surface-low/70 pb-12 pt-8">
-        <div className="pointer-events-none absolute -start-24 -top-24 h-96 w-96 rounded-full bg-primary-container/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -end-24 h-80 w-80 rounded-full bg-emerald-300/20 blur-3xl" />
-        <div className="container-page relative z-10 grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full bg-surface-white px-4 py-2 text-[11px] font-extrabold text-muted shadow-sm">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-positive" />
-              أكثر من 120 مطعم وسلسلة في المعادي جاهزة للتوصيل الآن
-            </span>
-            <h1 className="mt-5 text-4xl font-black leading-[1.25] tracking-tight sm:text-5xl">
-              اطلب أكلك المفضل من <span className="text-primary-container">أحسن المطاعم</span> والسلاسل
+      <section className="border-b border-line bg-surface-white">
+        <div className="container-page grid items-center gap-12 py-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:py-16">
+          <div>
+            <p className="flex items-center gap-2 text-sm text-muted">
+              <span className="h-2 w-2 rounded-full bg-positive" />
+              {restaurants.length} مطاعم بتوصّل للمعادي دلوقتي
+            </p>
+            <h1 className="mt-4 max-w-2xl text-balance text-[38px] font-bold leading-[1.3] text-ink sm:text-[48px]">
+              أكلك المفضل من مطاعم القاهرة، لحد باب بيتك.
             </h1>
-            <p className="mt-4 max-w-2xl text-sm font-semibold leading-8 text-muted sm:text-base">
-              استمتع بأشهى الوجبات الطازجة من مطاعمك المحلية وسلاسلك المفضلة، تصلك ساخنة وفي أسرع وقت أينما كنت.
+            <p className="mt-4 max-w-lg text-base leading-8 text-muted">
+              اختار مطعمك، اطلب في دقيقة، وتابع المندوب على الخريطة لحد ما يوصل.
             </p>
 
             <form
@@ -90,68 +88,75 @@ export function HomePage() {
                 event.preventDefault()
                 scrollToRestaurants()
               }}
-              className="mt-7 flex w-full max-w-2xl items-center gap-2 rounded-full bg-surface-white p-1.5 shadow-md transition focus-within:shadow-xl"
+              className="mt-8 flex max-w-xl items-center gap-2 rounded-2xl border border-line bg-surface-white p-1.5 transition focus-within:border-primary-container focus-within:ring-4 focus-within:ring-primary-soft"
             >
               <Search className="ms-3 h-5 w-5 shrink-0 text-muted" />
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="ابحث باسم المطعم، السوشي، أو نوع الأكل..."
-                className="min-w-0 flex-1 bg-transparent py-2 text-sm font-semibold outline-none placeholder:text-muted"
+                placeholder="ابحث عن مطعم أو أكلة..."
+                aria-label="ابحث عن مطعم أو أكلة"
+                className="min-w-0 flex-1 bg-transparent py-2.5 text-[15px] outline-none placeholder:text-muted/70"
               />
-              <button type="submit" className="btn btn-primary rounded-full px-7">
-                بحث
+              <button type="submit" className="btn btn-primary h-11 px-6">
+                ابحث
               </button>
             </form>
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-extrabold text-muted">
-              <span className="flex items-center gap-1.5">
-                <Zap className="h-4 w-4 text-primary-container" /> متوسط التوصيل 25 دقيقة
-              </span>
-              <span className="flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-positive" /> أسعار المطاعم الأصلية
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Tag className="h-4 w-4 text-primary-container" /> عروض حصرية يوميًا
-              </span>
+            <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
+              <span className="text-muted">الأكثر طلبًا:</span>
+              {['برجر', 'بيتزا', 'سوشي', 'مشويات'].map((label) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => {
+                    setCategory(label)
+                    scrollToRestaurants()
+                  }}
+                  className="rounded-full bg-surface-low px-3 py-1 text-ink transition-colors hover:bg-surface-container"
+                >
+                  {label}
+                </button>
+              ))}
             </div>
           </div>
 
-          <div className="relative hidden lg:col-span-5 lg:block">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-hero shadow-xl">
-              <img src={asset('home-2.jpg')} alt="تشكيلة طعام من مطاعم Foodie" className="h-full w-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
-              <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-2xl bg-surface-white/95 p-3.5 shadow-lg backdrop-blur">
-                <div className="flex items-center gap-2.5">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary-soft text-primary-container">
-                    <Flame className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <div className="text-sm font-black">عرض اليوم الساخن</div>
-                    <div className="text-[11px] font-bold text-muted">خصم 25% على أول طلب من برجر ستيشن</div>
-                  </div>
-                </div>
-                <span className="pill bg-positive-soft text-positive">متاح الآن</span>
-              </div>
-            </div>
-          </div>
+          <HeroOrderCard />
         </div>
       </section>
 
-      <section id="restaurants" className="container-page scroll-mt-24 pt-10">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+      <section id="restaurants" className="container-page scroll-mt-20 pt-12">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="text-xl font-black">تصفح حسب التصنيف</h2>
-            <p className="mt-1 text-xs font-bold text-muted">اختر المذاق الذي تفضله</p>
+            <h2 className="text-2xl font-bold">المطاعم القريبة منك</h2>
+            <p className="mt-1 text-sm text-muted">
+              {visible.length === restaurants.length ? `${visible.length} مطاعم` : `${visible.length} من ${restaurants.length} مطاعم`}
+            </p>
           </div>
-          <span className="text-xs font-extrabold text-muted">عرض {visible.length} مطاعم وسلاسل مميزة</span>
+          <div role="group" aria-label="ترتيب المطاعم" className="flex rounded-xl border border-line bg-surface-white p-1 text-xs">
+            {filters.map(({ id, label, Icon }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={filter === id}
+                onClick={() => setFilter(id)}
+                className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition-colors ${
+                  filter === id ? 'bg-surface-low font-semibold text-ink' : 'text-muted hover:text-ink'
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5" />
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-2">
+        <div className="no-scrollbar mt-5 flex items-center gap-2 overflow-x-auto pb-1">
           {categories.map(({ label, Icon }) => (
             <button
               key={label}
               type="button"
+              aria-pressed={category === label}
               onClick={() => setCategory(label)}
               className={`chip ${category === label ? 'chip-active' : ''}`}
             >
@@ -161,24 +166,7 @@ export function HomePage() {
           ))}
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          {filters.map(({ id, label, Icon }) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setFilter(id)}
-              className={`chip text-[11px] ${filter === id ? 'chip-active' : ''}`}
-            >
-              <Icon className="h-3.5 w-3.5" />
-              {label}
-            </button>
-          ))}
-          <span className="ms-auto text-xs font-extrabold text-muted">
-            {visible.length} نتيجة
-          </span>
-        </div>
-
-        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
           {visible.map((restaurant) => (
             <RestaurantCard key={restaurant.id} restaurant={restaurant} />
           ))}
@@ -186,11 +174,9 @@ export function HomePage() {
 
         {visible.length === 0 && (
           <div className="rounded-card border border-dashed border-line bg-surface-white py-16 text-center">
-            <div className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-primary-soft text-primary-container">
-              <Search className="h-6 w-6" />
-            </div>
-            <h3 className="text-lg font-black">لا توجد نتائج مطابقة</h3>
-            <p className="mt-1 text-sm font-semibold text-muted">جرّب كلمة بحث أخرى أو غيّر التصنيف.</p>
+            <Search className="mx-auto mb-3 h-7 w-7 text-muted" />
+            <h3 className="text-lg font-bold">مفيش مطاعم بالاسم ده</h3>
+            <p className="mt-1 text-sm text-muted">جرّب كلمة تانية أو اختار تصنيف مختلف.</p>
             <button
               type="button"
               onClick={() => {
@@ -200,45 +186,68 @@ export function HomePage() {
               }}
               className="btn btn-ghost btn-sm mt-4"
             >
-              إعادة ضبط البحث
+              اعرض كل المطاعم
             </button>
           </div>
         )}
       </section>
 
-      <section className="container-page mt-12">
-        <div className="grid gap-4 sm:grid-cols-3">
+      <section className="container-page mt-20">
+        <div className="grid gap-8 border-t border-line pt-10 sm:grid-cols-3">
           {[
-            { Icon: Zap, title: 'توصيل سريع', text: 'متوسط 25 دقيقة من المطعم لباب بيتك.' },
-            { Icon: ShieldCheck, title: 'دفع آمن', text: 'ادفع نقدًا أو بالبطاقة عند الاستلام.' },
-            { Icon: Sparkles, title: 'جودة مضمونة', text: 'مطاعم موثقة وتقييمات حقيقية من العملاء.' },
+            { Icon: MapPinned, title: 'تتبع على الخريطة', text: 'تشوف المندوب وهو جاي، ومعاك وقت الوصول المتوقع.' },
+            { Icon: ShieldCheck, title: 'كود تسليم لكل طلب', text: 'الطلب مايتقفلش غير لما تدي المندوب الكود بتاعك.' },
+            { Icon: Banknote, title: 'ادفع عند الاستلام', text: 'كاش أو بطاقة، بنفس أسعار المطعم من غير زيادة.' },
           ].map(({ Icon, title, text }) => (
-            <div key={title} className="card flex items-start gap-3 p-5">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary-container">
-                <Icon className="h-5 w-5" />
-              </span>
-              <div>
-                <h3 className="text-sm font-black">{title}</h3>
-                <p className="mt-1 text-xs font-semibold leading-6 text-muted">{text}</p>
-              </div>
+            <div key={title}>
+              <Icon className="h-6 w-6 text-primary-container" strokeWidth={1.75} />
+              <h3 className="mt-3 text-base font-bold">{title}</h3>
+              <p className="mt-1 text-sm leading-7 text-muted">{text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="container-page mt-10">
-        <div className="flex flex-wrap items-center justify-between gap-5 rounded-hero bg-gradient-to-l from-ink to-stone-700 p-7 text-white">
+      <section className="container-page mt-16">
+        <div className="flex flex-wrap items-center justify-between gap-6 rounded-hero bg-ink px-8 py-9 text-white">
           <div>
-            <h3 className="text-xl font-black">عندك مطعم أو سلسلة؟</h3>
-            <p className="mt-1 text-sm font-semibold text-white/70">
-              انضم لمنصة Foodie ووصل لعملاء جدد مع لوحة إدارة كاملة للطلبات والمنيو.
+            <h3 className="text-xl font-bold">عندك مطعم؟</h3>
+            <p className="mt-1.5 max-w-md text-sm leading-7 text-white/65">
+              اعرض المنيو بتاعك على Foodie، واستقبل الطلبات وتابعها من لوحة واحدة.
             </p>
           </div>
-          <Link to="/join" className="btn bg-white text-ink hover:bg-primary-soft">
-            <Store className="h-4 w-4" /> انضم كمطعم
+          <Link to="/join" className="btn bg-white text-ink hover:bg-surface-container">
+            <Store className="h-4 w-4" /> قدّم طلب انضمام
           </Link>
         </div>
       </section>
+    </div>
+  )
+}
+
+/** كارت الطلب الحي في الـ hero: نفس خريطة التتبع اللي العميل بيشوفها بعد الطلب. */
+function HeroOrderCard() {
+  return (
+    <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+      <div className="rounded-hero border border-line bg-surface-white p-3 shadow-float">
+        <DeliveryMap status="onway" progress={62} className="aspect-[16/10]" />
+        <div className="flex items-center gap-3 px-2 pb-2 pt-4">
+          <span className="grid h-10 w-10 place-items-center rounded-full bg-indigo-soft text-indigo">
+            <Bike className="h-5 w-5" />
+          </span>
+          <div className="min-w-0 flex-1 leading-snug">
+            <div className="text-sm font-semibold">محمد في الطريق إليك</div>
+            <div className="text-xs text-muted">برجر ستيشن · 2 برجر دبل جبنة</div>
+          </div>
+          <div className="text-end leading-tight">
+            <div className="font-display text-2xl font-bold text-ink">8</div>
+            <div className="text-[11px] text-muted">دقائق</div>
+          </div>
+        </div>
+        <div className="mx-2 mb-2 h-1.5 overflow-hidden rounded-full bg-surface-low">
+          <div className="h-full w-[62%] rounded-full bg-primary-container" />
+        </div>
+      </div>
     </div>
   )
 }

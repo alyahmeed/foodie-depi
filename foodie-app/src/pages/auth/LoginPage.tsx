@@ -19,6 +19,7 @@ import {
 } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { DeliveryMap } from '../../components/delivery/DeliveryMap'
+import { Logo } from '../../components/Logo'
 import { DEMO_ACCOUNTS, roleHome, useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import type { Role } from '../../types'
@@ -114,14 +115,7 @@ export function LoginPage() {
       {/* ===== النموذج ===== */}
       <div className="flex flex-col px-5 py-8 sm:px-10 lg:px-16">
         <div className="flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2.5">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-primary-container to-rose-500 text-white shadow-glow">
-              <ChefHat className="h-5 w-5" />
-            </span>
-            <span className="text-2xl font-black text-ink">
-              Foodie<span className="text-primary-container">.</span>
-            </span>
-          </Link>
+          <Logo />
           <Link
             to="/"
             className="flex items-center gap-1.5 rounded-full border border-line bg-surface-white px-3.5 py-2 text-[11px] font-extrabold text-muted transition hover:border-primary-container hover:text-primary"
@@ -131,8 +125,8 @@ export function LoginPage() {
         </div>
 
         <div className="mx-auto my-auto w-full max-w-[430px] py-10">
-          <h1 className="text-[28px] font-black leading-tight">
-            {mode === 'login' ? 'أهلًا بعودتك 👋' : 'أنشئ حسابك في دقيقة'}
+          <h1 className="text-[28px] font-bold leading-tight">
+            {mode === 'login' ? 'أهلًا بعودتك' : 'أنشئ حسابك في دقيقة'}
           </h1>
           <p className="mt-1.5 text-sm font-semibold text-muted">
             {mode === 'login'
@@ -169,7 +163,7 @@ export function LoginPage() {
                       aria-pressed={active}
                       className={`flex flex-col items-center rounded-2xl border px-2 py-3 text-center transition ${
                         active
-                          ? 'border-primary-container bg-primary-soft shadow-[0_8px_20px_-12px_rgba(249,115,22,0.8)]'
+                          ? 'border-primary-container bg-primary-soft '
                           : 'border-line bg-surface-white hover:border-primary-container/50'
                       }`}
                     >
@@ -354,12 +348,9 @@ function Field({
 /** لوحة بصرية متجهة (بدون صور) — واضحة على أي مقاس شاشة. */
 function BrandPanel() {
   return (
-    <div className="relative hidden overflow-hidden bg-ink lg:block">
-      {/* توهّج ونقاط خلفية */}
-      <div className="absolute -start-32 -top-32 h-[420px] w-[420px] rounded-full bg-primary-container/40 blur-[110px]" />
-      <div className="absolute -bottom-40 -end-24 h-[460px] w-[460px] rounded-full bg-rose-500/30 blur-[120px]" />
+    <div className="relative hidden overflow-hidden bg-primary-container lg:block">
       <div
-        className="absolute inset-0 opacity-[0.07]"
+        className="absolute inset-0 opacity-[0.08]"
         style={{
           backgroundImage: 'radial-gradient(circle, #fff 1px, transparent 1px)',
           backgroundSize: '22px 22px',
@@ -367,13 +358,13 @@ function BrandPanel() {
       />
 
       <div className="relative flex h-full flex-col justify-between p-12 xl:p-16">
-        <div className="flex items-center gap-2 self-start rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-extrabold text-white/80 backdrop-blur">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-positive" /> +120 مطعم شريك في القاهرة والجيزة
+        <div className="flex items-center gap-2 self-start rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs text-white/90">
+          <span className="h-2 w-2 rounded-full bg-saffron" /> +120 مطعم شريك في القاهرة والجيزة
         </div>
 
         <div className="relative mx-auto w-full max-w-[460px] py-10">
           {/* كارت التتبع */}
-          <div className="relative rotate-[-2deg] rounded-[26px] bg-surface-white p-3 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)]">
+          <div className="relative rotate-[-2deg] rounded-[26px] bg-surface-white p-3 shadow-[0_40px_80px_-30px_rgba(40,0,15,0.6)]">
             <DeliveryMap status="onway" progress={64} className="aspect-[16/9]" />
             <div className="flex items-center gap-3 px-2 pb-1 pt-3.5">
               <span className="grid h-10 w-10 place-items-center rounded-full bg-indigo text-sm font-black text-white">م</span>
@@ -403,7 +394,7 @@ function BrandPanel() {
           <div className="absolute -bottom-2 -end-6 flex rotate-[3deg] items-center gap-2 rounded-2xl bg-surface-white px-3.5 py-2.5 shadow-xl">
             <div className="flex" dir="ltr">
               {[1, 2, 3, 4, 5].map((star) => (
-                <Star key={star} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                <Star key={star} className="h-3.5 w-3.5 fill-saffron text-saffron" />
               ))}
             </div>
             <span className="text-xs font-black text-ink">«وصل سخن وفي ميعاده»</span>
@@ -411,12 +402,10 @@ function BrandPanel() {
         </div>
 
         <div>
-          <h2 className="max-w-md text-[40px] font-black leading-[1.2] text-white">
+          <h2 className="max-w-md text-[38px] font-bold leading-[1.3] text-white">
             كل مطاعمك المفضلة،
             <br />
-            <span className="bg-gradient-to-l from-amber-300 to-primary-container bg-clip-text text-transparent">
-              لحد باب البيت.
-            </span>
+            لحد باب البيت.
           </h2>
           <div className="mt-7 grid max-w-lg grid-cols-3 gap-3">
             {[
@@ -424,8 +413,8 @@ function BrandPanel() {
               { Icon: Store, value: '+120', label: 'مطعم وسلسلة' },
               { Icon: Clock3, value: 'لحظي', label: 'تتبع الطلب' },
             ].map(({ Icon, value, label }) => (
-              <div key={label} className="rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 backdrop-blur">
-                <Icon className="mb-1.5 h-4 w-4 text-primary-container" />
+              <div key={label} className="rounded-xl border border-white/15 bg-white/[0.08] px-4 py-3">
+                <Icon className="mb-1.5 h-4 w-4 text-saffron" />
                 <div className="text-lg font-black text-white">{value}</div>
                 <div className="text-[11px] font-bold text-white/55">{label}</div>
               </div>

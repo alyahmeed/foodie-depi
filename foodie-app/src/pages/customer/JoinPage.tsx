@@ -49,7 +49,7 @@ export function JoinPage() {
 
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_360px]">
         <section className="card overflow-hidden">
-          <div className="border-b border-line bg-gradient-to-l from-primary-soft to-surface-white px-6 py-6">
+          <div className="border-b border-line px-6 py-6">
             <span className="pill bg-primary-soft text-primary">
               <Store className="h-3.5 w-3.5" /> انضم كمطعم
             </span>
@@ -152,7 +152,7 @@ export function JoinPage() {
         </section>
 
         <aside className="space-y-4">
-          <div className="rounded-card bg-gradient-to-br from-ink to-stone-700 p-5 text-white">
+          <div className="rounded-card bg-ink p-5 text-white">
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-primary-container">
               <ChefHat className="h-5 w-5" />
             </span>

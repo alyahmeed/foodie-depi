@@ -15,6 +15,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { roleLabel, useAuth } from '../context/AuthContext'
 import { useData } from '../context/DataContext'
 import { initial } from '../lib/format'
+import { LogoMark, Wordmark } from './Logo'
 
 type Variant = 'restaurant' | 'admin'
 
@@ -50,53 +51,44 @@ export function DashboardLayout({ variant }: { variant: Variant }) {
         { to: '/restaurant-dashboard/settings', label: 'الإعدادات', icon: Settings },
       ]
 
-  const sidebarBg = isAdmin ? 'bg-[#1E1B4B]' : 'bg-ink'
-  const activeBg = isAdmin ? 'bg-indigo' : 'bg-primary-container'
+  const home = isAdmin ? '/admin' : '/restaurant-dashboard'
+  const signOut = () => {
+    logout()
+    navigate('/login')
+  }
 
   return (
-    <div className="min-h-screen bg-canvas lg:grid lg:grid-cols-[252px_minmax(0,1fr)]">
-      <aside className={`${sidebarBg} flex flex-col text-white lg:sticky lg:top-0 lg:h-screen`}>
-        <div className="flex items-center justify-between px-4 pb-2 pt-4 lg:px-5">
-          <Link to={isAdmin ? '/admin' : '/restaurant-dashboard'} className="flex items-center gap-2.5">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-primary-container">
-              <UtensilsCrossed className="h-5 w-5" />
-            </span>
-            <span className="leading-tight">
-              <span className="block text-xl font-black tracking-tight">
-                Foodie<span className="text-primary-container">.</span>
-              </span>
-              <span className="block text-[10px] font-bold text-white/55">
-                {isAdmin ? 'لوحة المنصة' : 'لوحة المطعم'}
-              </span>
+    <div className="min-h-screen bg-canvas lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+      <aside className="flex flex-col border-b border-line bg-surface-white lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-e">
+        <div className="flex h-16 items-center justify-between px-5">
+          <Link to={home} className="flex items-center gap-2" aria-label="الرئيسية">
+            <LogoMark className="h-8 w-8" />
+            <span className="leading-none">
+              <Wordmark className="text-lg" />
+              <span className="mt-1 block text-[11px] text-muted">{isAdmin ? 'إدارة المنصة' : 'لوحة المطعم'}</span>
             </span>
           </Link>
-          <Link
-            to="/"
-            className="rounded-lg bg-white/10 px-3 py-1.5 text-[10px] font-extrabold text-white/80 transition hover:bg-white/20"
-          >
+          <Link to="/" className="text-xs text-muted transition-colors hover:text-ink">
             الموقع
           </Link>
         </div>
 
-        <nav className="no-scrollbar flex gap-1 overflow-x-auto px-3 py-3 lg:flex-col lg:overflow-visible lg:py-5">
-          <div className="hidden px-2 pb-1 text-[10px] font-extrabold text-white/35 lg:block">
-            {isAdmin ? 'الإدارة العامة' : 'إدارة المطعم'}
-          </div>
+        <nav className="no-scrollbar flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:overflow-visible lg:pt-4">
           {nav.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-extrabold transition ${
-                  isActive ? `${activeBg} text-white` : 'text-white/60 hover:bg-white/10 hover:text-white'
+                `flex shrink-0 items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${
+                  isActive ? 'bg-primary-soft font-semibold text-primary' : 'text-muted hover:bg-surface-low hover:text-ink'
                 }`
               }
             >
-              <item.icon className="h-[18px] w-[18px]" />
+              <item.icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
               <span className="whitespace-nowrap">{item.label}</span>
               {item.badge ? (
-                <span className="ms-auto grid h-5 min-w-5 place-items-center rounded-full bg-white px-1 text-[10px] font-black text-ink">
+                <span className="ms-auto grid h-5 min-w-5 place-items-center rounded-full bg-primary-container px-1.5 text-[11px] font-semibold text-white">
                   {item.badge}
                 </span>
               ) : null}
@@ -104,62 +96,52 @@ export function DashboardLayout({ variant }: { variant: Variant }) {
           ))}
         </nav>
 
-        <div className="mt-auto hidden border-t border-white/10 p-4 lg:block">
-          <div className="mb-3 flex items-center gap-2.5">
-            <div className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-xs font-black">
+        <div className="mt-auto hidden border-t border-line p-4 lg:block">
+          <div className="flex items-center gap-2.5">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-primary-soft text-sm font-semibold text-primary">
               {initial(user?.name ?? '')}
+            </span>
+            <div className="min-w-0 flex-1 leading-tight">
+              <div className="truncate text-sm font-semibold">{user?.name}</div>
+              <div className="text-xs text-muted">{user ? roleLabel[user.role] : ''}</div>
             </div>
-            <div className="min-w-0 leading-tight">
-              <div className="truncate text-xs font-extrabold">{user?.name}</div>
-              <div className="text-[10px] font-bold text-white/50">{user ? roleLabel[user.role] : ''}</div>
-            </div>
+            <button
+              type="button"
+              onClick={signOut}
+              aria-label="تسجيل الخروج"
+              title="تسجيل الخروج"
+              className="grid h-8 w-8 place-items-center rounded-lg text-muted transition-colors hover:bg-danger-soft hover:text-danger"
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => {
-              logout()
-              navigate('/login')
-            }}
-            className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/15 py-2 text-[11px] font-extrabold text-white/70 transition hover:border-white/30 hover:text-white"
-          >
-            <LogOut className="h-3.5 w-3.5" /> تسجيل الخروج
-          </button>
         </div>
       </aside>
 
       <div className="min-w-0">
         <header className="flex h-16 items-center gap-3 border-b border-line bg-surface-white px-5 sm:px-8">
           <div className="leading-tight">
-            <div className="text-sm font-black">{isAdmin ? 'لوحة Super Admin' : 'لوحة تحكم المطعم'}</div>
-            <div className="text-[11px] font-bold text-muted">
-              {isAdmin ? 'إدارة منصة Foodie والمطاعم والمستخدمين' : 'برجر ستيشن — إدارة الطلبات والمنيو'}
+            <div className="text-sm font-semibold">{isAdmin ? 'Foodie — إدارة المنصة' : 'برجر ستيشن'}</div>
+            <div className="text-xs text-muted">
+              {isAdmin ? 'المطاعم والمستخدمين والمناديب' : 'الطلبات والمنيو والفروع'}
             </div>
           </div>
-          <div className="ms-auto flex items-center gap-2">
+          <div className="ms-auto flex items-center gap-1">
             <button
               type="button"
-              aria-label="إشعارات"
-              className="grid h-9 w-9 place-items-center rounded-lg border border-line text-muted transition hover:border-primary-container hover:text-primary"
+              aria-label="الإشعارات"
+              className="grid h-9 w-9 place-items-center rounded-lg text-muted transition-colors hover:bg-surface-low hover:text-ink"
             >
-              <Bell className="h-4 w-4" />
+              <Bell className="h-[18px] w-[18px]" />
             </button>
             <button
               type="button"
-              onClick={() => {
-                logout()
-                navigate('/login')
-              }}
+              onClick={signOut}
               aria-label="تسجيل الخروج"
-              className="grid h-9 w-9 place-items-center rounded-lg border border-line text-muted transition hover:border-danger hover:text-danger lg:hidden"
+              className="grid h-9 w-9 place-items-center rounded-lg text-muted transition-colors hover:bg-danger-soft hover:text-danger lg:hidden"
             >
-              <LogOut className="h-4 w-4" />
+              <LogOut className="h-[18px] w-[18px]" />
             </button>
-            <div className="hidden items-center gap-2 rounded-full bg-surface-low py-1 pe-3 ps-1 sm:flex">
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-amber-300 to-primary-container text-[11px] font-black text-white">
-                {initial(user?.name ?? '')}
-              </span>
-              <span className="text-[11px] font-extrabold">{user?.name}</span>
-            </div>
           </div>
         </header>
 
@@ -183,8 +165,8 @@ export function PageHeader({
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="text-2xl font-black tracking-tight">{title}</h1>
-        {subtitle && <p className="mt-1 text-xs font-bold text-muted">{subtitle}</p>}
+        <h1 className="text-2xl font-bold">{title}</h1>
+        {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
       </div>
       {action}
     </div>

@@ -88,7 +88,7 @@ export function RestaurantDetailPage() {
           <div className="mb-2 flex flex-wrap items-center gap-2">
             {restaurant.badge && <span className="pill bg-primary-container text-white">{restaurant.badge}</span>}
             <span className="pill bg-white/20 text-white backdrop-blur">
-              <Star className="h-3.5 w-3.5 fill-current text-amber-300" /> {restaurant.rating} ({restaurant.reviews} تقييم)
+              <Star className="h-3.5 w-3.5 fill-saffron text-saffron" /> {restaurant.rating} ({restaurant.reviews} تقييم)
             </span>
           </div>
           <h1 className="text-3xl font-black sm:text-4xl">{restaurant.name}</h1>

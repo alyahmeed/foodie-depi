@@ -96,7 +96,7 @@ export function AdminUsersPage() {
                 <tr key={user.id}>
                   <td>
                     <div className="flex items-center gap-2.5">
-                      <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-amber-300 to-primary-container text-[11px] font-black text-white">
+                      <span className="grid h-9 w-9 place-items-center rounded-full bg-primary-soft text-[12px] font-semibold text-primary">
                         {initial(user.name)}
                       </span>
                       <span className="text-xs font-black">{user.name}</span>

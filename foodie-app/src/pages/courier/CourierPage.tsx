@@ -454,7 +454,7 @@ function ActiveDelivery({
           </div>
           <div className="h-2 overflow-hidden rounded-full bg-surface-low">
             <div
-              className="h-full rounded-full bg-gradient-to-l from-indigo to-primary-container transition-all duration-700"
+              className="h-full rounded-full bg-primary-container transition-all duration-700"
               style={{ width: `${progress}%` }}
             />
           </div>
