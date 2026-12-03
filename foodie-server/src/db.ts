@@ -3,6 +3,13 @@ import mongoose from 'mongoose'
 export let useMemory = false
 
 export async function connectDB(): Promise<void> {
+  if (mongoose.connection.readyState === 1) return
+  if (!process.env.MONGODB_URI && process.env.VERCEL) {
+    // على Vercel بدون قاعدة بيانات: استخدم التخزين المؤقت مباشرة بدل انتظار localhost.
+    useMemory = true
+    console.warn('⚠️  MONGODB_URI غير مضبوط على Vercel — يعمل السيرفر بالتخزين المؤقت في الذاكرة.')
+    return
+  }
   const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/foodie'
   mongoose.set('strictQuery', true)
   try {
