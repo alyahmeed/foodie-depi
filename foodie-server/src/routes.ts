@@ -6,7 +6,6 @@ import { currentUser, optionalAuth, requireAuth, requireRole, signToken } from '
 import type { AuthedRequest } from './auth.js'
 import { publicUser } from './seed-data.js'
 import { getStore, getStoreKind } from './store.js'
-import { JoinRequestModel, MenuItemModel, OrderModel, UserModel } from './models.js'
 import type { JoinRequest, MenuItem, Order, OrderItem, OrderStatus, Restaurant, User } from './types.js'
 
 const router = Router()
@@ -441,16 +440,6 @@ router.patch('/restaurants/:id/status', requireAuth, requireRole('admin'), async
   const restaurant = await getStore().toggleRestaurantStatus(param(req.params.id))
   if (!restaurant) return fail(res, 404, 'المطعم غير موجود.')
   res.json(restaurant as Restaurant)
-})
-
-// مؤقت: تنظيف بيانات التيست (أدمن فقط).
-router.post('/admin/clear-test-data', requireAuth, requireRole('admin'), async (_req, res) => {
-  if (getStoreKind() !== 'mongodb') return fail(res, 409, 'MongoDB only')
-  const orders = await OrderModel.deleteMany({})
-  const dishes = await MenuItemModel.deleteMany({ name: 'صنف تيست' })
-  const users = await UserModel.deleteMany({ email: /@test\.eg$/ })
-  const requests = await JoinRequestModel.deleteMany({ name: 'مطعم تيست' })
-  res.json({ orders: orders.deletedCount, dishes: dishes.deletedCount, users: users.deletedCount, requests: requests.deletedCount })
 })
 
 export { router }
