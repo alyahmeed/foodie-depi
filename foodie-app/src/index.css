@@ -53,8 +53,8 @@ html.dark .bg-white { background-color: rgb(var(--c-surface-white)); }
 html.dark [class*="bg-white/"] { background-color: rgb(var(--c-surface-white) / 0.88); }
 html.dark .text-black { color: rgb(var(--c-ink)); }
 html.dark img { opacity: 0.92; }
-html.dark .bg-ink { background-color: rgb(var(--c-line)); }
-html.dark .bg-ink:hover, html.dark .hover\:bg-black:hover { background-color: rgb(var(--c-primary-container)); }
+html.dark .bg-ink, html.dark .btn-dark, html.dark .chip-active { background-color: rgb(var(--c-line)); }
+html.dark .bg-ink:hover, html.dark .btn-dark:hover, html.dark .hover\:bg-black:hover { background-color: rgb(var(--c-primary-container)); }
 
 
 @layer base {
