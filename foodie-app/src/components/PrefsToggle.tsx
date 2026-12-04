@@ -17,7 +17,7 @@ export default function PrefsToggle() {
     'flex h-10 items-center gap-1.5 rounded-full border border-line bg-surface-white px-3 text-sm font-semibold text-ink shadow-float transition hover:border-primary-container'
 
   return (
-    <div className="fixed bottom-4 left-4 z-[60] flex gap-2" dir="ltr">
+    <div className="fixed bottom-4 end-4 z-[60] flex gap-2">
       <button type="button" onClick={toggleTheme} className={btn} aria-label={theme === 'dark' ? 'Light mode' : 'Dark mode'}>
         {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
       </button>
